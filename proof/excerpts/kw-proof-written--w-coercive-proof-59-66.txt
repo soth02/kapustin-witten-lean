@@ -1,0 +1,8 @@
+Let u satisfy `Core` (A2:13-15) and fix t. Then v := u(t,·) is C^∞ with compact support in X (the t-slice of the
+compact tsupport ⊆ half-space), so v ∈ C_c^∞(X;ℝ^24) ⊂ C3 (real coefficients; R139:33). By HID-2 (R139:30-33),
+Jᵀ·`transverseAt` d u (t,x) = (Hv)(x) for all x, with H = Σ K_k∂_k + V exactly the R086:27 formula on the §2
+background; on C3 the 086R bounded extension H : E3 → L2 used by 088 (R088:28) and 115 (R115:37) is this formula.
+J is the slot reshaping J(v)(r,k) = v_{3r+k} of `timeDerivative` (ATS:20-23), a bijection of coordinates, hence a
+pointwise isometry for the Euclidean norm of `OutputL2` (OL2:11-12); `normalize` (ATS:17-18) is a signed row
+permutation, also an isometry (R138:34). SYM's H0 is written in the identification in which this same J is the identity
+(R140:29; 140 PROOF §5 cites the same ATS:20-23), so the SYM operator H̃ = JᵀH0 equals the HID-2 operator H.

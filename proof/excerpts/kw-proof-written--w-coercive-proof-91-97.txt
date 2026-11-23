@@ -1,0 +1,7 @@
+v = u(t,·) for each t and integrate: ∫‖u(t)‖²_E3 dt ≤ c²∫‖Hu(t)‖² dt. With (N1), (N3) and C0 := max(1, c):
+
+‖`coreElement` 0 u hu‖² ≤ ‖∂_t u‖² + c²∫‖Hu(t)‖² dt ≤ C0²(‖∂_t u‖² + ∫‖Hu(t)‖² dt) = C0²‖`staticCoreOutput` d hs.1 0 u hu‖².
+
+Square roots give `CoreLowerBound` d hs.1 0 C0 with C0 ≥ 1 > 0. The existential is introduced after d, hd, hs
+(M3I:17-19); C0 depends on d only. This is the accepted 138 conditional (R138:39) with SYM (140) and HID (139)
+supplied; §2 additionally closes the background item that R138:42-43 left open.

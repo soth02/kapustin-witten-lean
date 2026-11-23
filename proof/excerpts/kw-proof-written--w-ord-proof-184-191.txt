@@ -1,0 +1,8 @@
+## 6. Consumer: hORD [K wrapper, Written application]
+
+`KWGmZero.hORD_of_zeroProfile` (Z353:22-53; accepted Lean, standard axioms; review :17-25) takes `hres0` with binder
+Z353:24-44 as its only explicit argument and concludes `∀ nu : ℝ, KWA3OrdinaryCalculusImport.OrdinaryCalculus nu`.
+Applying it to §5 gives that conclusion in the Written lane under hIR4, CL364, CL367 and the standing facts. The analytic
+construction ran only for `0<nu<1/4`; the all-real-`nu` form is the wrapper's literal output.
+
+Remark (outside the primary event): 1013 §7's same-Gm projection to `HRes0NoUextNoCutReg` applies verbatim to §5's

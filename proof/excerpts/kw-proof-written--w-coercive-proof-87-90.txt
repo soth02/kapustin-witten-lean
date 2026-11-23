@@ -1,0 +1,4 @@
+## 5. Assembly (the accepted 138 conditional with both residuals discharged)
+
+By §2 the 115 setting holds, so ker_E3 H = {0} (R115:29-39). By 088 (d) (R088:34) there is c < ∞ with
+‖v‖_E3 ≤ c‖Hv‖_2 for all v ∈ C3. Here c depends only on the background, i.e. on d (hd, hs are proofs). Apply it to

@@ -1,0 +1,9 @@
+## 1. First discriminator: both CutReg use-sites of T1013 [W]
+
+T1013 contains exactly two CutReg occurrences, both bound to U68K (CutReg from the MW package plus hIR4):
+
+| site | T1013 location | object | requirement |
+|---|---|---|---|
+| S1 | §2 (:82-87) and §5 (:171-180) | first conjunct `KWCut443.CutReg k (-1+nu/2)`, passed to A3J as its `hCut : KWCut443.CutReg k lambda` (A3J PROOF:23) | CutReg at `k`, `lam=-1+nu/2` |
+| S2 | §4c step 5 (:155-161) | `u = ρ(h) ∈ KsetS1 k (PhysLm0 k) lam`, h the uncut homogeneous difference | `u ∈ HmuS1cut k mu` at the same `k, lam` and the quadruple's `mu ∈ (lam,1)` |
+

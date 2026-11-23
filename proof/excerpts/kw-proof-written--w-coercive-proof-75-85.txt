@@ -1,0 +1,11 @@
+(N2) By ATS:67-68, §3 and weight 1 at ν = 0 (R138 (b-internal)): `normalize`(`staticLinear` d u) = J(∂_t u) + J(Hu),
+so ‖`staticCoreOutput` d hs.1 0 u hu‖² = ‖∂_t u + Hu‖²_{L2(ℝ×X;ℝ^24)} (also R139:49).
+Expand: ‖∂_t u + Hu‖² = ‖∂_t u‖² + ∫_ℝ‖Hu(t)‖² dt + 2∫_ℝ⟨∂_t u(t), Hu(t)⟩_{L2(X)} dt.
+Let f(t) := ⟨u(t), Hu(t)⟩_{L2(X)}. H has t-independent coefficients (K_k constant, SYM-1; V depends on the
+t-independent background only, §2 (v)), continuous on X (R140 F5, `ScalarSmooth`), so ∂_t(Hu) = H(∂_t u); u and ∂_t u
+are smooth and supported in one fixed compact subset of ℝ×X, so f is C^1 with
+f′(t) = ⟨∂_t u(t), Hu(t)⟩ + ⟨u(t), H∂_t u(t)⟩ = 2⟨∂_t u(t), Hu(t)⟩,
+the last step by SYM (R140:25-29) with v = u(t), w = ∂_t u(t) ∈ C_c^∞(X;ℝ^24). f has compact support in t, so the cross
+term is ∫_ℝ f′(t) dt = 0, and
+
+(N3) ‖`staticCoreOutput` d hs.1 0 u hu‖² = ‖∂_t u‖² + ∫_ℝ ‖Hu(t)‖²_{L2(X)} dt.

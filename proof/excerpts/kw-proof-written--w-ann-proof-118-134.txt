@@ -1,0 +1,17 @@
+## 4. Numbered retained-premise census
+
+“Carried” means retained at the reviewed scope, not proved anew. “Supplier”
+means the specified conclusion is already proved there. No row is an added
+assumption disguised as a new name. Dependence on proof-valued hd and hs
+is logical availability, not different operators chosen by different proofs.
+
+1. Original d:Data, hd:ValidData d, hsFull:ScalarData d (contract317 target,
+   initial paragraph; 1017:6; 1020:11–20). Carried. d is arbitrary; hd and
+   hsFull are proofs depending on d. Joint existence is not constructed.
+2. Coherent Delta4 operator convention (1411:150–151; REVIEW1411 C8:81).
+   Carried defining fact; angular, independent of d/hd/hsFull. No MW root
+   convention is retained as a spectral premise.
+3. (H1) domain H1_0 and self-adjointness, (H2) compact resolvent, (H3) fixed
+   real eigenbasis with finite eigenspaces (1411:17–19). Retained supplier
+   scopes, independent of physical d/hd/hsFull; the gap is proved relative
+   to them, not to a newly supplied physical realization.

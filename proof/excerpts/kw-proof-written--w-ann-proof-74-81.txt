@@ -1,0 +1,8 @@
+The remaining physical proof is unchanged: 871's sphere-first polar map,
+Tonelli, and r_k(Phi)=R, y(Phi)=Rb identify the extended integrals, before
+ordinary integration. The strong density is r_k||z||^2/y^2, so its polar
+factor is R^-1*b^-2*||Rz||^2. Since 0<y<=r_k on the physical half-space,
+I_height<=I_strong. Finiteness precedes Integrable. The exterior r_k>=rho/2
+includes the boundary level; its contribution is bounded by
+(2/rho)||z||^2. This proves exactly Theorem5.1 with the original bound
+J_k<=c_delta^2 E_z^2+(2/rho)||z||^2. It does not give global height masses.

@@ -1,0 +1,3 @@
+  against the pinned GT PDF (sha256 92a09b11...):
+    KWEHead511.E2a480 is implied by GT Thm 9.11 (p.235-236), with L = Δ, p = 4, Ω' = B_r ⊂⊂ Ω = B_R,
+      the 294 norm dictionary and the ⊤-split: FAITHFUL.

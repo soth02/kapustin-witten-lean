@@ -1,0 +1,2926 @@
+{
+  "routes": {
+    "curvature": {
+      "title": "Adjoint curvature",
+      "kind": "lean",
+      "endpoint": "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target",
+      "summary": "A scalar on the reference two-knot geometry supplies the datum. A curvature inequality for the physical adjoint supplies the zero-annihilator step of the minimum.",
+      "scope": "The corrected proof walk reaches 174,822 declarations, uses the three standard axioms and excludes the spatial hDOM providers. Physical residual stability enters through fixed-radius uniqueness. The separate error-bound theorem is a further result.",
+      "root": "curv-goal",
+      "review": {
+        "label": "Partial theorem admission",
+        "summary": "Review 4325 verified the existential and its error estimate. Review 4327 accepted the corrected path for both. The coordinator found the new provenance report still needs to be bound to the theorem review. The adjoint-curvature supplier remains partial (4324). The stability and uniqueness suppliers have corrected-path approval (4326).",
+        "job_ids": [
+          4325,
+          4327,
+          4324,
+          4326
+        ]
+      },
+      "excluded": [
+        {
+          "declaration": "Input2Unconditional.domain",
+          "detail": "The corrected endpoint walk excludes this spatial domain supplier. The curvature proof derives the needed adjoint pairing from estimates at the two knots.",
+          "sources": [
+            "kw-proof-lean/lean-curv-walk",
+            "kw-proof-lean/lean-curv-log"
+          ]
+        },
+        {
+          "declaration": "Input2Unconditional.static_zero_annihilator",
+          "detail": "The hDOM-based zero-annihilator theorem is explicitly excluded. The curvature assembly uses annihilator_of_acceleration.",
+          "sources": [
+            "kw-proof-lean/lean-curv-walk",
+            "kw-proof-lean/lean-curv-log"
+          ]
+        },
+        {
+          "declaration": "Input2KnotRecovery.mass_from_angular",
+          "detail": "The walk excludes this theorem for positive deficiency vectors. KWAdjointCurvature.mass_from_angular supplies inverse-radius control for every adjoint vector.",
+          "sources": [
+            "kw-proof-lean/lean-curv-walk",
+            "kw-proof-lean/lean-curv-log"
+          ]
+        },
+        {
+          "declaration": "KWThreeInputsUnconditional.minimum_target",
+          "detail": "The walk excludes the three-input minimum used by the direct route. The curvature endpoint invokes KWAdjointCurvature.minimum_target.",
+          "sources": [
+            "kw-proof-lean/lean-curv-walk",
+            "kw-proof-lean/lean-curv-log"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "curv-goal",
+          "title": "One datum satisfies the original goal",
+          "declaration": "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target",
+          "detail": "Choose the scalar supplied by reference, set datum = withScalar scalar, and give Lean the validity proof, scalar proof and curvature minimum for that very datum. The stored type matches the historical existential.",
+          "sources": [
+            "kw-proof-lean/lean-curv-goal",
+            "kw-proof-lean/lean-curv-type",
+            "kw-proof-lean/lean-curv-type-log",
+            "kw-proof-lean/lean-spec"
+          ],
+          "needs": [
+            "curv-scalar",
+            "curv-valid",
+            "curv-minimum"
+          ],
+          "steps": [
+            {
+              "id": "ref",
+              "title": "Choose one reference scalar",
+              "needs": [],
+              "source": "kw-proof-lean/lean-curv-goal",
+              "lines": [
+                9,
+                10
+              ]
+            },
+            {
+              "id": "datum",
+              "title": "Define the datum with that scalar",
+              "needs": [
+                "ref"
+              ],
+              "source": "kw-proof-lean/lean-curv-goal",
+              "lines": [
+                10,
+                12
+              ]
+            },
+            {
+              "id": "scalar",
+              "title": "Extract its scalar-data proof",
+              "needs": [
+                "ref"
+              ],
+              "source": "kw-proof-lean/lean-curv-goal",
+              "lines": [
+                12,
+                14
+              ]
+            },
+            {
+              "id": "valid",
+              "title": "Establish geometric validity",
+              "needs": [
+                "ref"
+              ],
+              "source": "kw-proof-lean/lean-curv-goal",
+              "lines": [
+                16,
+                18
+              ]
+            },
+            {
+              "id": "minimum",
+              "title": "Evaluate the curvature minimum at the datum",
+              "needs": [
+                "datum"
+              ],
+              "source": "kw-proof-lean/lean-curv-goal",
+              "lines": [
+                16,
+                18
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Introduce the witness with all three properties",
+              "needs": [
+                "scalar",
+                "valid",
+                "minimum"
+              ],
+              "source": "kw-proof-lean/lean-curv-goal",
+              "lines": [
+                16,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-scalar",
+          "title": "Construct the reference scalar",
+          "declaration": "KWExistentialSource.reference",
+          "detail": "Solve the Dirichlet problem on boxes, pass to a weak solution on the half-space and recover the classical equation with a signed test. The resulting u on the reference geometry satisfies smoothness, the scalar equation S1, the global logarithmic bound S2 and the compact ordinary-boundary limit S3. Here Classical.choose selects u and scalar_data extracts its ScalarData proof.",
+          "sources": [
+            "kw-proof-lean/lean-ref",
+            "kw-proof-lean/lean-test",
+            "kw-proof-lean/lean-curv-goal",
+            "kw-proof-lean/lean-spec"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "box",
+              "title": "Solve the weak Dirichlet problem on boxes",
+              "needs": [],
+              "source": "kw-proof-lean/lean-ref",
+              "lines": [
+                11,
+                16
+              ]
+            },
+            {
+              "id": "smoothbox",
+              "title": "Gain interior regularity on each box",
+              "needs": [
+                "box"
+              ],
+              "source": "kw-proof-lean/lean-ref",
+              "lines": [
+                14,
+                20
+              ]
+            },
+            {
+              "id": "strongbox",
+              "title": "Recover the classical box equation",
+              "needs": [
+                "smoothbox",
+                "signed"
+              ],
+              "source": "kw-proof-lean/lean-ref",
+              "lines": [
+                19,
+                22
+              ]
+            },
+            {
+              "id": "weak",
+              "title": "Pass from boxes to a half-space solution",
+              "needs": [
+                "strongbox"
+              ],
+              "source": "kw-proof-lean/lean-ref",
+              "lines": [
+                25,
+                28
+              ]
+            },
+            {
+              "id": "smooth",
+              "title": "Bootstrap the half-space solution to smoothness",
+              "needs": [
+                "weak"
+              ],
+              "source": "kw-proof-lean/lean-ref",
+              "lines": [
+                27,
+                29
+              ]
+            },
+            {
+              "id": "signed",
+              "title": "Identify the Laplacian by two signed tests",
+              "needs": [],
+              "source": "kw-proof-lean/lean-test",
+              "lines": [
+                61,
+                71
+              ]
+            },
+            {
+              "id": "eq",
+              "title": "Recover the pointwise scalar equation",
+              "needs": [
+                "weak",
+                "smooth",
+                "signed"
+              ],
+              "source": "kw-proof-lean/lean-ref",
+              "lines": [
+                33,
+                38
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Package smoothness, equation, bounds and barriers",
+              "needs": [
+                "smooth",
+                "eq",
+                "weak"
+              ],
+              "source": "kw-proof-lean/lean-ref",
+              "lines": [
+                36,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-valid",
+          "title": "Verify the two-knot geometry",
+          "declaration": "KWDataExist212.withScalar_valid",
+          "detail": "Replacing only the scalar field of the admissible two-knot datum preserves its geometry. The fixture supplies ValidData (withScalar u) for every u. The separate scalar proof supplies the equation and bounds for the chosen u.",
+          "sources": [
+            "kw-proof-lean/lean-valid",
+            "kw-proof-lean/lean-curv-goal",
+            "kw-proof-lean/lean-valid-geom"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "profiles",
+              "title": "Verify smooth, compactly supported profiles",
+              "needs": [],
+              "source": "kw-proof-lean/lean-valid-geom",
+              "lines": [
+                81,
+                82
+              ]
+            },
+            {
+              "id": "planar",
+              "title": "Check both planar cutoff conditions",
+              "needs": [],
+              "source": "kw-proof-lean/lean-valid-geom",
+              "lines": [
+                83,
+                88
+              ]
+            },
+            {
+              "id": "height",
+              "title": "Check the height transition bands",
+              "needs": [],
+              "source": "kw-proof-lean/lean-valid-geom",
+              "lines": [
+                89,
+                94
+              ]
+            },
+            {
+              "id": "fixture",
+              "title": "Assemble validity for the two-knot geometry",
+              "needs": [
+                "profiles",
+                "planar",
+                "height"
+              ],
+              "source": "kw-proof-lean/lean-valid-geom",
+              "lines": [
+                77,
+                94
+              ]
+            },
+            {
+              "id": "field",
+              "title": "Replace the scalar field in the fixture",
+              "needs": [],
+              "source": "kw-proof-lean/lean-valid",
+              "lines": [
+                12,
+                14
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Retain validity for the chosen scalar",
+              "needs": [
+                "field",
+                "fixture"
+              ],
+              "source": "kw-proof-lean/lean-valid",
+              "lines": [
+                26,
+                28
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-minimum",
+          "title": "Supply the minimum on this datum",
+          "declaration": "KWAdjointCurvature.minimum_target",
+          "detail": "Apply minimum_of_acceleration to d with physical_acceleration d as its supplier. The minimum takes ValidData d and ScalarData d as premises. The existential provides proofs of both for its witness.",
+          "sources": [
+            "kw-proof-lean/lean-curv-min",
+            "kw-proof-lean/lean-spec"
+          ],
+          "needs": [
+            "curv-assembly",
+            "curv-acceleration"
+          ]
+        },
+        {
+          "id": "curv-acceleration",
+          "title": "Prove the adjoint curvature inequality",
+          "declaration": "KWAdjointCurvature.physical_acceleration",
+          "detail": "The intervening theorem diagonal uses both knot masses in localized integration by parts. Polarizing that diagonal identity gives symmetry on the physical adjoint graph and hence 0 ≤ ‖y‖² + Re⟨x, Ay⟩ whenever Ax = y.",
+          "sources": [
+            "kw-proof-lean/lean-pairing",
+            "kw-proof-lean/lean-curve"
+          ],
+          "needs": [
+            "curv-mass"
+          ],
+          "steps": [
+            {
+              "id": "plus",
+              "title": "Control knot 0",
+              "needs": [],
+              "source": "kw-proof-lean/lean-pairing",
+              "lines": [
+                25,
+                26
+              ]
+            },
+            {
+              "id": "minus",
+              "title": "Control knot 1",
+              "needs": [],
+              "source": "kw-proof-lean/lean-pairing",
+              "lines": [
+                25,
+                26
+              ]
+            },
+            {
+              "id": "diag",
+              "title": "Integrate by parts at the common radius",
+              "needs": [
+                "plus",
+                "minus"
+              ],
+              "source": "kw-proof-lean/lean-pairing",
+              "lines": [
+                27,
+                31
+              ]
+            },
+            {
+              "id": "sum",
+              "title": "Test the diagonal at x + y",
+              "needs": [
+                "diag"
+              ],
+              "source": "kw-proof-lean/lean-pairing",
+              "lines": [
+                36,
+                41
+              ]
+            },
+            {
+              "id": "rot",
+              "title": "Test the diagonal at x + i y",
+              "needs": [
+                "diag"
+              ],
+              "source": "kw-proof-lean/lean-pairing",
+              "lines": [
+                36,
+                43
+              ]
+            },
+            {
+              "id": "sym",
+              "title": "Recover the mixed adjoint pairing",
+              "needs": [
+                "sum",
+                "rot",
+                "diag"
+              ],
+              "source": "kw-proof-lean/lean-pairing",
+              "lines": [
+                46,
+                55
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Deduce the nonnegative acceleration",
+              "needs": [
+                "sym"
+              ],
+              "source": "kw-proof-lean/lean-curve",
+              "lines": [
+                14,
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-mass",
+          "title": "Control the mass at each knot",
+          "declaration": "KWAdjointCurvature.knot_mass",
+          "detail": "For each of the two knot centers, choose a radius before u. The inverse-radius integral is finite for every u in the spatial adjoint domain. The angular graph gap and Hardy bound apply to the polar profiles of u and its actual adjoint image.",
+          "sources": [
+            "kw-proof-lean/lean-pairing",
+            "kw-proof-lean/lean-curv-mass"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "graph",
+              "title": "Choose the angular graph and its Hardy bound",
+              "needs": [],
+              "source": "kw-proof-lean/lean-pairing",
+              "lines": [
+                15,
+                19
+              ]
+            },
+            {
+              "id": "gap",
+              "title": "Use the original angular gap",
+              "needs": [
+                "graph"
+              ],
+              "source": "kw-proof-lean/lean-pairing",
+              "lines": [
+                17,
+                20
+              ]
+            },
+            {
+              "id": "family",
+              "title": "Construct the localized multiplier family",
+              "needs": [
+                "graph"
+              ],
+              "source": "kw-proof-lean/lean-curv-mass",
+              "lines": [
+                49,
+                56
+              ]
+            },
+            {
+              "id": "profiles",
+              "title": "Put the adjoint vector and image in polar coordinates",
+              "needs": [],
+              "source": "kw-proof-lean/lean-curv-mass",
+              "lines": [
+                57,
+                61
+              ]
+            },
+            {
+              "id": "weak",
+              "title": "Test the closed polar weak equation",
+              "needs": [
+                "family"
+              ],
+              "source": "kw-proof-lean/lean-curv-mass",
+              "lines": [
+                63,
+                66
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Deduce the physical inverse-radius mass",
+              "needs": [
+                "gap",
+                "profiles",
+                "weak"
+              ],
+              "source": "kw-proof-lean/lean-curv-mass",
+              "lines": [
+                59,
+                66
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-assembly",
+          "title": "Choose constants before the amplitude",
+          "declaration": "KWAdjointCurvature.minimum_of_acceleration",
+          "detail": "Combine the core bound with the annihilator to obtain the unweighted inverse, transfer it to a small weight, and solve. Choose ε, C, ρ and r with Cρ ≤ r before s. Every |s₀| + |s₁| < ρ gives valid geometry, a Good correction and fixed-radius uniqueness.",
+          "sources": [
+            "kw-proof-lean/lean-curv-min",
+            "kw-proof-lean/lean-spec"
+          ],
+          "needs": [
+            "curv-core",
+            "curv-annihilator",
+            "curv-weak",
+            "curv-good",
+            "curv-ordinary",
+            "curv-unique"
+          ],
+          "steps": [
+            {
+              "id": "bound",
+              "title": "Get coercivity and select the weight",
+              "needs": [],
+              "source": "kw-proof-lean/lean-curv-min",
+              "lines": [
+                16,
+                21
+              ]
+            },
+            {
+              "id": "inv",
+              "title": "Build the inverse at weight zero",
+              "needs": [
+                "bound"
+              ],
+              "source": "kw-proof-lean/lean-curv-min",
+              "lines": [
+                20,
+                23
+              ]
+            },
+            {
+              "id": "weight",
+              "title": "Transfer the inverse to the selected weight",
+              "needs": [
+                "inv",
+                "bound"
+              ],
+              "source": "kw-proof-lean/lean-curv-min",
+              "lines": [
+                21,
+                25
+              ]
+            },
+            {
+              "id": "scalar",
+              "title": "Assemble the scalar estimates",
+              "needs": [],
+              "source": "kw-proof-lean/lean-curv-min",
+              "lines": [
+                17,
+                19
+              ]
+            },
+            {
+              "id": "weak",
+              "title": "Construct the weak solution",
+              "needs": [
+                "weight",
+                "scalar"
+              ],
+              "source": "kw-proof-lean/lean-curv-min",
+              "lines": [
+                23,
+                25
+              ]
+            },
+            {
+              "id": "good",
+              "title": "Prepare regularity and ordinary trace",
+              "needs": [
+                "scalar",
+                "bound"
+              ],
+              "source": "kw-proof-lean/lean-curv-min",
+              "lines": [
+                26,
+                31
+              ]
+            },
+            {
+              "id": "unique",
+              "title": "Obtain the fixed uniqueness radius",
+              "needs": [],
+              "source": "kw-proof-lean/lean-curv-min",
+              "lines": [
+                32,
+                35
+              ]
+            },
+            {
+              "id": "radius",
+              "title": "Choose a common amplitude radius",
+              "needs": [
+                "weak",
+                "good",
+                "unique"
+              ],
+              "source": "kw-proof-lean/lean-curv-min",
+              "lines": [
+                33,
+                40
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Prove existence and uniqueness for each small bend",
+              "needs": [
+                "radius",
+                "weak",
+                "good",
+                "unique"
+              ],
+              "source": "kw-proof-lean/lean-curv-min",
+              "lines": [
+                40,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-core",
+          "title": "Input 1 · bound the static core",
+          "declaration": "Input1Unconditional.core_lower_bound",
+          "detail": "Interior regularity feeds the first-order coercivity theorem. On each valid scalar datum it gives C₀ > 0 and the original unweighted lower bound on the static core.",
+          "sources": [
+            "kw-proof-lean/lean-core",
+            "kw-proof-lean/lean-curv-min",
+            "kw-proof-lean/lean-hreg-use"
+          ],
+          "needs": [
+            "curv-hreg"
+          ],
+          "steps": [
+            {
+              "id": "test",
+              "title": "Test the integral eigen-equation",
+              "needs": [],
+              "source": "kw-proof-lean/lean-hreg-use",
+              "lines": [
+                9,
+                12
+              ]
+            },
+            {
+              "id": "weak",
+              "title": "Lift the local weak equation",
+              "needs": [
+                "test"
+              ],
+              "source": "kw-proof-lean/lean-hreg-use",
+              "lines": [
+                12,
+                14
+              ]
+            },
+            {
+              "id": "regular",
+              "title": "Supply interior regularity",
+              "needs": [],
+              "source": "kw-proof-lean/lean-core",
+              "lines": [
+                12,
+                15
+              ]
+            },
+            {
+              "id": "exclude",
+              "title": "Force each candidate eigenvector to vanish",
+              "needs": [
+                "test",
+                "weak",
+                "regular"
+              ],
+              "source": "kw-proof-lean/lean-hreg-use",
+              "lines": [
+                9,
+                14
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Obtain the positive core bound",
+              "needs": [
+                "regular",
+                "exclude"
+              ],
+              "source": "kw-proof-lean/lean-hreg-use",
+              "lines": [
+                18,
+                22
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-hreg",
+          "title": "hReg · interior regularity",
+          "declaration": "Input1Unconditional.interior_regularity",
+          "detail": "For any finite rank, an elliptic first-order system with constant principal coefficients and smooth potential has a smooth representative for each locally square-integrable weak solution on the open spatial half-space. Localized Fourier decay gives the representative. The core lower-bound theorem takes this proved assertion as its hReg argument.",
+          "sources": [
+            "kw-proof-lean/lean-hreg",
+            "kw-proof-lean/lean-hreg-type",
+            "kw-proof-lean/lean-hreg-use",
+            "kw-proof-lean/lean-core"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "cut",
+              "title": "Localize with a test cutoff",
+              "needs": [],
+              "source": "kw-proof-lean/lean-hreg",
+              "lines": [
+                16,
+                17
+              ]
+            },
+            {
+              "id": "decay",
+              "title": "Prove rapid Fourier decay",
+              "needs": [
+                "cut"
+              ],
+              "source": "kw-proof-lean/lean-hreg",
+              "lines": [
+                17,
+                18
+              ]
+            },
+            {
+              "id": "moments",
+              "title": "Bound the weighted Fourier moments",
+              "needs": [
+                "decay"
+              ],
+              "source": "kw-proof-lean/lean-hreg",
+              "lines": [
+                18,
+                20
+              ]
+            },
+            {
+              "id": "recover",
+              "title": "Reconstruct the smooth local field",
+              "needs": [
+                "moments"
+              ],
+              "source": "kw-proof-lean/lean-hreg",
+              "lines": [
+                19,
+                21
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Glue local representatives on the half-space",
+              "needs": [
+                "recover"
+              ],
+              "source": "kw-proof-lean/lean-hreg",
+              "lines": [
+                13,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-annihilator",
+          "title": "Input 2 from the curvature inequality",
+          "declaration": "KWAdjointCurvature.annihilator_of_acceleration",
+          "detail": "Given the curvature inequality, weak_zero mollifies the weak adjoint equation in time. The squared norm is convex, nonnegative and integrable on the whole line, so it vanishes. Injectivity of the time representation gives the required zero annihilator.",
+          "sources": [
+            "kw-proof-lean/lean-pairing",
+            "kw-proof-lean/lean-curve"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "time",
+              "title": "Represent the annihilator as a time field",
+              "needs": [],
+              "source": "kw-proof-lean/lean-pairing",
+              "lines": [
+                62,
+                67
+              ]
+            },
+            {
+              "id": "moll",
+              "title": "Smooth in time and identify two derivatives",
+              "needs": [
+                "time"
+              ],
+              "source": "kw-proof-lean/lean-curve",
+              "lines": [
+                58,
+                64
+              ]
+            },
+            {
+              "id": "graph",
+              "title": "Place the smoothed pair in the adjoint graph",
+              "needs": [
+                "time"
+              ],
+              "source": "kw-proof-lean/lean-curve",
+              "lines": [
+                65,
+                70
+              ]
+            },
+            {
+              "id": "convex",
+              "title": "Use acceleration to get convex squared norm",
+              "needs": [
+                "moll",
+                "graph"
+              ],
+              "source": "kw-proof-lean/lean-curve",
+              "lines": [
+                71,
+                73
+              ]
+            },
+            {
+              "id": "zero",
+              "title": "Use integrability to force the norm to vanish",
+              "needs": [
+                "convex",
+                "time"
+              ],
+              "source": "kw-proof-lean/lean-curve",
+              "lines": [
+                72,
+                78
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Return to the original annihilator by injectivity",
+              "needs": [
+                "zero"
+              ],
+              "source": "kw-proof-lean/lean-pairing",
+              "lines": [
+                65,
+                69
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-weak",
+          "title": "Produce the weak solution",
+          "declaration": "KWA3WeakExistence.conditional_weak_solution",
+          "detail": "The assembly passes the weighted inverse and scalar estimates to this theorem. It returns valid bent geometry and a weak solution X whose energy-space norm is bounded by a constant times the amplitude.",
+          "sources": [
+            "kw-proof-lean/lean-weak",
+            "kw-proof-lean/lean-curv-min"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "data",
+              "title": "Build contraction data from the weighted inverse",
+              "needs": [],
+              "source": "kw-proof-lean/lean-weak",
+              "lines": [
+                21,
+                23
+              ]
+            },
+            {
+              "id": "radii",
+              "title": "Choose a uniform forcing and contraction radius",
+              "needs": [
+                "data",
+                "geometry"
+              ],
+              "source": "kw-proof-lean/lean-weak",
+              "lines": [
+                25,
+                38
+              ]
+            },
+            {
+              "id": "geometry",
+              "title": "Obtain valid small-bend geometry",
+              "needs": [],
+              "source": "kw-proof-lean/lean-weak",
+              "lines": [
+                23,
+                24
+              ]
+            },
+            {
+              "id": "fixed",
+              "title": "Solve the nonlinear graph equation",
+              "needs": [
+                "data",
+                "radii"
+              ],
+              "source": "kw-proof-lean/lean-weak",
+              "lines": [
+                47,
+                51
+              ]
+            },
+            {
+              "id": "weak",
+              "title": "Interpret the graph solution as a weak solution",
+              "needs": [
+                "fixed"
+              ],
+              "source": "kw-proof-lean/lean-weak",
+              "lines": [
+                49,
+                53
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Package geometry, solution and linear norm bound",
+              "needs": [
+                "geometry",
+                "weak",
+                "fixed"
+              ],
+              "source": "kw-proof-lean/lean-weak",
+              "lines": [
+                49,
+                53
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-good",
+          "title": "Recover a physical Good correction",
+          "declaration": "KWA3BranchGood.branch_good_from_named_inputs",
+          "detail": "The assembly passes this theorem Input 3, ordinary_calculus at the selected weight, together with interior smoothing and scalar estimates. Applied to X, it gives the smooth correction, gauge and KW equations, energy bound, and all five boundary conclusions O1, O2, K1, H1 and E1.",
+          "sources": [
+            "kw-proof-lean/lean-good",
+            "kw-proof-lean/lean-ord",
+            "kw-proof-lean/lean-curv-min",
+            "kw-proof-lean/lean-spec"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "entry",
+              "title": "Build compact interior Hölder estimates",
+              "needs": [],
+              "source": "kw-proof-lean/lean-good",
+              "lines": [
+                33,
+                37
+              ]
+            },
+            {
+              "id": "smooth",
+              "title": "Supply interior smoothing at small amplitude",
+              "needs": [],
+              "source": "kw-proof-lean/lean-good",
+              "lines": [
+                38,
+                45
+              ]
+            },
+            {
+              "id": "rep",
+              "title": "Choose the smooth physical representative",
+              "needs": [
+                "entry",
+                "smooth"
+              ],
+              "source": "kw-proof-lean/lean-good",
+              "lines": [
+                44,
+                45
+              ]
+            },
+            {
+              "id": "energy",
+              "title": "Bound its unweighted energy",
+              "needs": [
+                "rep"
+              ],
+              "source": "kw-proof-lean/lean-good",
+              "lines": [
+                46,
+                51
+              ]
+            },
+            {
+              "id": "source",
+              "title": "Show its augmented source vanishes",
+              "needs": [
+                "rep"
+              ],
+              "source": "kw-proof-lean/lean-good",
+              "lines": [
+                52,
+                54
+              ]
+            },
+            {
+              "id": "holder",
+              "title": "Restrict its Hölder bound to ordinary patches",
+              "needs": [
+                "rep"
+              ],
+              "source": "kw-proof-lean/lean-good",
+              "lines": [
+                55,
+                60
+              ]
+            },
+            {
+              "id": "trace",
+              "title": "Apply ordinary calculus to recover the trace",
+              "needs": [
+                "energy",
+                "source",
+                "holder"
+              ],
+              "source": "kw-proof-lean/lean-good",
+              "lines": [
+                55,
+                61
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Verify Good on the same representative",
+              "needs": [
+                "trace",
+                "rep"
+              ],
+              "source": "kw-proof-lean/lean-good",
+              "lines": [
+                61,
+                63
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-ordinary",
+          "title": "Input 3 · ordinary boundary calculus",
+          "declaration": "Input3OrdinaryCalculusComplete.ordinary_calculus",
+          "detail": "Separated-source local estimates prove OrdinaryCalculus for every real weight. The minimum assembly evaluates this theorem at its selected weight ν and passes the result to branch_good_from_named_inputs to recover the ordinary boundary trace.",
+          "sources": [
+            "kw-proof-lean/lean-ord",
+            "kw-proof-lean/lean-curv-min",
+            "kw-proof-lean/lean-good",
+            "kw-proof-lean/lean-curv-walk",
+            "kw-proof-lean/lean-local-rows",
+            "kw-proof-lean/lean-masked"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "sep",
+              "title": "Separate the source from the patch",
+              "needs": [],
+              "source": "kw-proof-lean/lean-local-rows",
+              "lines": [
+                9,
+                12
+              ]
+            },
+            {
+              "id": "rows",
+              "title": "Bound the separated-source rows",
+              "needs": [
+                "sep"
+              ],
+              "source": "kw-proof-lean/lean-local-rows",
+              "lines": [
+                12,
+                13
+              ]
+            },
+            {
+              "id": "jump",
+              "title": "Bound the remote jump contribution",
+              "needs": [
+                "sep"
+              ],
+              "source": "kw-proof-lean/lean-local-rows",
+              "lines": [
+                12,
+                14
+              ]
+            },
+            {
+              "id": "local",
+              "title": "Combine both estimates on one tail",
+              "needs": [
+                "rows",
+                "jump"
+              ],
+              "source": "kw-proof-lean/lean-local-rows",
+              "lines": [
+                15,
+                18
+              ]
+            },
+            {
+              "id": "state",
+              "title": "Turn the two rows into local state bounds",
+              "needs": [
+                "local"
+              ],
+              "source": "kw-proof-lean/lean-masked",
+              "lines": [
+                85,
+                88
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Transfer to ordinary calculus at every weight",
+              "needs": [
+                "state"
+              ],
+              "source": "kw-proof-lean/lean-ord",
+              "lines": [
+                10,
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curv-unique",
+          "title": "Prove uniqueness in the fixed ball",
+          "declaration": "KWNonlinearStability.unique_of_stability",
+          "detail": "The physical stability theorem gives agreement when two small smooth corrections have equal augmented source. The equations and gauge condition make each competitor’s source zero. The corrections therefore agree on the half-space.",
+          "sources": [
+            "kw-proof-lean/lean-uniq",
+            "kw-proof-lean/lean-stability",
+            "kw-proof-lean/lean-spec"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "stab",
+              "title": "Obtain physical stability on a fixed ball",
+              "needs": [],
+              "source": "kw-proof-lean/lean-uniq",
+              "lines": [
+                10,
+                15
+              ]
+            },
+            {
+              "id": "left",
+              "title": "Use gauge and KW for the first competitor",
+              "needs": [],
+              "source": "kw-proof-lean/lean-uniq",
+              "lines": [
+                16,
+                18
+              ]
+            },
+            {
+              "id": "right",
+              "title": "Use gauge and KW for the second competitor",
+              "needs": [],
+              "source": "kw-proof-lean/lean-uniq",
+              "lines": [
+                19,
+                20
+              ]
+            },
+            {
+              "id": "fib",
+              "title": "Identify the two augmented sources",
+              "needs": [
+                "left",
+                "right"
+              ],
+              "source": "kw-proof-lean/lean-uniq",
+              "lines": [
+                16,
+                20
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Apply stability to get equality on the half-space",
+              "needs": [
+                "stab",
+                "fib"
+              ],
+              "source": "kw-proof-lean/lean-uniq",
+              "lines": [
+                13,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "domain": {
+      "title": "Spatial domain (hDOM)",
+      "kind": "lean",
+      "endpoint": "KWExistentialSource.exists_valid_scalar_minimum_kw_target",
+      "summary": "The direct scalar construction supplies the datum. The three-input minimum obtains its zero annihilator by identifying the domain of the spatial adjoint.",
+      "scope": "The corrected direct proof walk reaches 174,922 declarations, uses the three standard axioms and checks the same stored existential type. The three-input proof walk also checks the named domain, coercivity and ordinary-calculus suppliers.",
+      "root": "dom-goal",
+      "review": {
+        "label": "Accepted on the corrected path",
+        "summary": "Review 4321 accepted the direct same-datum theorem on its corrected build path, resolving the two endpoint-specific objections in 4320. The decision inherits the shared base’s status. The single-project build, individual supplier approvals and the owner’s interpretation and R3 decisions remain separate.",
+        "job_ids": [
+          4321,
+          4320
+        ]
+      },
+      "excluded": [],
+      "nodes": [
+        {
+          "id": "dom-goal",
+          "title": "One datum satisfies the original goal",
+          "declaration": "KWExistentialSource.exists_valid_scalar_minimum_kw_target",
+          "detail": "Take u and its ScalarData proof from reference. Use withScalar u as the witness, prove its geometry valid and apply the three-input minimum to the same datum. Lean compared the stored type with the historical existential.",
+          "sources": [
+            "kw-proof-lean/lean-direct",
+            "kw-proof-lean/lean-direct-log",
+            "kw-proof-lean/lean-spec"
+          ],
+          "needs": [
+            "dom-scalar",
+            "dom-valid",
+            "dom-minimum"
+          ],
+          "steps": [
+            {
+              "id": "ref",
+              "title": "Obtain a scalar and its ScalarData proof",
+              "needs": [],
+              "source": "kw-proof-lean/lean-direct",
+              "lines": [
+                8,
+                10
+              ]
+            },
+            {
+              "id": "datum",
+              "title": "Use that scalar in the reference datum",
+              "needs": [
+                "ref"
+              ],
+              "source": "kw-proof-lean/lean-direct",
+              "lines": [
+                10,
+                11
+              ]
+            },
+            {
+              "id": "valid",
+              "title": "Apply geometric validity to the witness",
+              "needs": [
+                "datum"
+              ],
+              "source": "kw-proof-lean/lean-direct",
+              "lines": [
+                10,
+                11
+              ]
+            },
+            {
+              "id": "minimum",
+              "title": "Specialize the three-input minimum to it",
+              "needs": [
+                "datum"
+              ],
+              "source": "kw-proof-lean/lean-direct",
+              "lines": [
+                10,
+                11
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Introduce one witness with all three properties",
+              "needs": [
+                "valid",
+                "minimum",
+                "ref"
+              ],
+              "source": "kw-proof-lean/lean-direct",
+              "lines": [
+                8,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dom-scalar",
+          "title": "Construct the reference scalar",
+          "declaration": "KWExistentialSource.reference",
+          "detail": "Solve the Dirichlet problem on boxes, pass to a weak solution on the half-space and recover the classical equation with a signed test. The resulting u on the reference geometry satisfies smoothness, the scalar equation S1, the global logarithmic bound S2 and the compact ordinary-boundary limit S3. The direct existential takes u and its ScalarData proof from the same existential elimination.",
+          "sources": [
+            "kw-proof-lean/lean-direct-ref",
+            "kw-proof-lean/lean-direct-test",
+            "kw-proof-lean/lean-direct",
+            "kw-proof-lean/lean-spec"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "box",
+              "title": "Solve the weak Dirichlet problem on boxes",
+              "needs": [],
+              "source": "kw-proof-lean/lean-direct-ref",
+              "lines": [
+                11,
+                16
+              ]
+            },
+            {
+              "id": "smoothbox",
+              "title": "Gain interior regularity on each box",
+              "needs": [
+                "box"
+              ],
+              "source": "kw-proof-lean/lean-direct-ref",
+              "lines": [
+                14,
+                20
+              ]
+            },
+            {
+              "id": "strongbox",
+              "title": "Recover the classical box equation",
+              "needs": [
+                "smoothbox",
+                "signed"
+              ],
+              "source": "kw-proof-lean/lean-direct-ref",
+              "lines": [
+                19,
+                22
+              ]
+            },
+            {
+              "id": "weak",
+              "title": "Pass from boxes to a half-space solution",
+              "needs": [
+                "strongbox"
+              ],
+              "source": "kw-proof-lean/lean-direct-ref",
+              "lines": [
+                25,
+                28
+              ]
+            },
+            {
+              "id": "smooth",
+              "title": "Bootstrap the half-space solution to smoothness",
+              "needs": [
+                "weak"
+              ],
+              "source": "kw-proof-lean/lean-direct-ref",
+              "lines": [
+                27,
+                29
+              ]
+            },
+            {
+              "id": "signed",
+              "title": "Identify the Laplacian by two signed tests",
+              "needs": [],
+              "source": "kw-proof-lean/lean-direct-test",
+              "lines": [
+                61,
+                71
+              ]
+            },
+            {
+              "id": "eq",
+              "title": "Recover the pointwise scalar equation",
+              "needs": [
+                "weak",
+                "smooth",
+                "signed"
+              ],
+              "source": "kw-proof-lean/lean-direct-ref",
+              "lines": [
+                33,
+                38
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Package smoothness, equation, bounds and barriers",
+              "needs": [
+                "smooth",
+                "eq",
+                "weak"
+              ],
+              "source": "kw-proof-lean/lean-direct-ref",
+              "lines": [
+                36,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dom-valid",
+          "title": "Verify the two-knot geometry",
+          "declaration": "KWDataExist212.withScalar_valid",
+          "detail": "Replacing only the scalar field of the admissible two-knot datum preserves its geometry. The fixture supplies ValidData (withScalar u) for every u. The separate scalar proof supplies the equation and bounds for the chosen u.",
+          "sources": [
+            "kw-proof-lean/lean-valid",
+            "kw-proof-lean/lean-direct",
+            "kw-proof-lean/lean-valid-geom"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "profiles",
+              "title": "Verify smooth, compactly supported profiles",
+              "needs": [],
+              "source": "kw-proof-lean/lean-valid-geom",
+              "lines": [
+                81,
+                82
+              ]
+            },
+            {
+              "id": "planar",
+              "title": "Check both planar cutoff conditions",
+              "needs": [],
+              "source": "kw-proof-lean/lean-valid-geom",
+              "lines": [
+                83,
+                88
+              ]
+            },
+            {
+              "id": "height",
+              "title": "Check the height transition bands",
+              "needs": [],
+              "source": "kw-proof-lean/lean-valid-geom",
+              "lines": [
+                89,
+                94
+              ]
+            },
+            {
+              "id": "fixture",
+              "title": "Assemble validity for the two-knot geometry",
+              "needs": [
+                "profiles",
+                "planar",
+                "height"
+              ],
+              "source": "kw-proof-lean/lean-valid-geom",
+              "lines": [
+                77,
+                94
+              ]
+            },
+            {
+              "id": "field",
+              "title": "Replace the scalar field in the fixture",
+              "needs": [],
+              "source": "kw-proof-lean/lean-valid",
+              "lines": [
+                12,
+                14
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Retain validity for the chosen scalar",
+              "needs": [
+                "field",
+                "fixture"
+              ],
+              "source": "kw-proof-lean/lean-valid",
+              "lines": [
+                26,
+                28
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dom-minimum",
+          "title": "Apply the three-input minimum",
+          "declaration": "KWThreeInputsUnconditional.minimum_target",
+          "detail": "Supply the core lower bound and zero annihilator to minimum_target_from_first_two. Its result is MinimumKWTarget d. The enclosing existential establishes the validity and scalar premises for its specific d.",
+          "sources": [
+            "kw-proof-lean/lean-three",
+            "kw-proof-lean/lean-spec",
+            "kw-proof-lean/lean-three-walk",
+            "kw-proof-lean/lean-three-log"
+          ],
+          "needs": [
+            "dom-core",
+            "dom-annihilator",
+            "dom-first-two"
+          ]
+        },
+        {
+          "id": "dom-core",
+          "title": "Input 1 · bound the static core",
+          "declaration": "Input1Unconditional.core_lower_bound",
+          "detail": "Interior regularity feeds the first-order coercivity theorem. On each valid scalar datum it gives C₀ > 0 and the original unweighted lower bound on the static core.",
+          "sources": [
+            "kw-proof-lean/lean-core",
+            "kw-proof-lean/lean-three",
+            "kw-proof-lean/lean-hreg-use"
+          ],
+          "needs": [
+            "dom-hreg"
+          ],
+          "steps": [
+            {
+              "id": "test",
+              "title": "Test the integral eigen-equation",
+              "needs": [],
+              "source": "kw-proof-lean/lean-hreg-use",
+              "lines": [
+                9,
+                12
+              ]
+            },
+            {
+              "id": "weak",
+              "title": "Lift the local weak equation",
+              "needs": [
+                "test"
+              ],
+              "source": "kw-proof-lean/lean-hreg-use",
+              "lines": [
+                12,
+                14
+              ]
+            },
+            {
+              "id": "regular",
+              "title": "Supply interior regularity",
+              "needs": [],
+              "source": "kw-proof-lean/lean-core",
+              "lines": [
+                12,
+                15
+              ]
+            },
+            {
+              "id": "exclude",
+              "title": "Force each candidate eigenvector to vanish",
+              "needs": [
+                "test",
+                "weak",
+                "regular"
+              ],
+              "source": "kw-proof-lean/lean-hreg-use",
+              "lines": [
+                9,
+                14
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Obtain the positive core bound",
+              "needs": [
+                "regular",
+                "exclude"
+              ],
+              "source": "kw-proof-lean/lean-hreg-use",
+              "lines": [
+                18,
+                22
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dom-hreg",
+          "title": "hReg · interior regularity",
+          "declaration": "Input1Unconditional.interior_regularity",
+          "detail": "For any finite rank, an elliptic first-order system with constant principal coefficients and smooth potential has a smooth representative for each locally square-integrable weak solution on the open spatial half-space. Localized Fourier decay gives the representative. The core lower-bound theorem takes this proved assertion as its hReg argument.",
+          "sources": [
+            "kw-proof-lean/lean-hreg",
+            "kw-proof-lean/lean-hreg-type",
+            "kw-proof-lean/lean-hreg-use",
+            "kw-proof-lean/lean-core"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "cut",
+              "title": "Localize with a test cutoff",
+              "needs": [],
+              "source": "kw-proof-lean/lean-hreg",
+              "lines": [
+                16,
+                17
+              ]
+            },
+            {
+              "id": "decay",
+              "title": "Prove rapid Fourier decay",
+              "needs": [
+                "cut"
+              ],
+              "source": "kw-proof-lean/lean-hreg",
+              "lines": [
+                17,
+                18
+              ]
+            },
+            {
+              "id": "moments",
+              "title": "Bound the weighted Fourier moments",
+              "needs": [
+                "decay"
+              ],
+              "source": "kw-proof-lean/lean-hreg",
+              "lines": [
+                18,
+                20
+              ]
+            },
+            {
+              "id": "recover",
+              "title": "Reconstruct the smooth local field",
+              "needs": [
+                "moments"
+              ],
+              "source": "kw-proof-lean/lean-hreg",
+              "lines": [
+                19,
+                21
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Glue local representatives on the half-space",
+              "needs": [
+                "recover"
+              ],
+              "source": "kw-proof-lean/lean-hreg",
+              "lines": [
+                13,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dom-annihilator",
+          "title": "Input 2 · eliminate the spacetime annihilator",
+          "declaration": "Input2Unconditional.static_zero_annihilator",
+          "detail": "Apply hannihilator_of_dom to the domain theorem for d. For every valid scalar datum this rules out a nonzero vector annihilating the spacetime core outputs.",
+          "sources": [
+            "kw-proof-lean/lean-domain",
+            "kw-proof-lean/lean-three-walk",
+            "kw-proof-lean/lean-time-domain"
+          ],
+          "needs": [
+            "dom-domain"
+          ],
+          "steps": [
+            {
+              "id": "domain",
+              "title": "Supply the domain theorem for this datum",
+              "needs": [],
+              "source": "kw-proof-lean/lean-domain",
+              "lines": [
+                17,
+                19
+              ]
+            },
+            {
+              "id": "realize",
+              "title": "Choose the self-adjoint realization",
+              "needs": [
+                "domain"
+              ],
+              "source": "kw-proof-lean/lean-time-domain",
+              "lines": [
+                26,
+                27
+              ]
+            },
+            {
+              "id": "symm",
+              "title": "Identify the adjoint and obtain symmetry",
+              "needs": [
+                "realize"
+              ],
+              "source": "kw-proof-lean/lean-time-domain",
+              "lines": [
+                27,
+                29
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Deduce zero spacetime annihilator",
+              "needs": [
+                "symm"
+              ],
+              "source": "kw-proof-lean/lean-time-domain",
+              "lines": [
+                28,
+                30
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dom-domain",
+          "title": "hDOM · identify the spatial adjoint domain",
+          "declaration": "Input2Unconditional.domain",
+          "detail": "Supply the original angular graph, its 3/4 gap and a Hardy estimate to domain_at_data. The resulting DomainPackage gives a self-adjoint realization extending the core, with domain equal to the adjoint domain for the scalar datum.",
+          "sources": [
+            "kw-proof-lean/lean-domain",
+            "kw-proof-lean/lean-defect",
+            "kw-proof-lean/lean-actual-domain",
+            "kw-proof-lean/lean-domain-criterion"
+          ],
+          "needs": [
+            "dom-defect"
+          ],
+          "steps": [
+            {
+              "id": "graph",
+              "title": "Choose the physical angular graph",
+              "needs": [],
+              "source": "kw-proof-lean/lean-domain",
+              "lines": [
+                12,
+                13
+              ]
+            },
+            {
+              "id": "gap",
+              "title": "Supply the ¾ angular gap",
+              "needs": [
+                "graph"
+              ],
+              "source": "kw-proof-lean/lean-domain",
+              "lines": [
+                13,
+                15
+              ]
+            },
+            {
+              "id": "hardy",
+              "title": "Bound the inverse-height angular norm",
+              "needs": [
+                "graph"
+              ],
+              "source": "kw-proof-lean/lean-domain",
+              "lines": [
+                13,
+                15
+              ]
+            },
+            {
+              "id": "plus",
+              "title": "Bound the mass at knot 0",
+              "needs": [
+                "gap",
+                "hardy"
+              ],
+              "source": "kw-proof-lean/lean-defect",
+              "lines": [
+                82,
+                85
+              ]
+            },
+            {
+              "id": "minus",
+              "title": "Bound the mass at knot 1",
+              "needs": [
+                "gap",
+                "hardy"
+              ],
+              "source": "kw-proof-lean/lean-defect",
+              "lines": [
+                82,
+                85
+              ]
+            },
+            {
+              "id": "both",
+              "title": "Take one radius for both knots",
+              "needs": [
+                "plus",
+                "minus"
+              ],
+              "source": "kw-proof-lean/lean-defect",
+              "lines": [
+                84,
+                87
+              ]
+            },
+            {
+              "id": "vanish",
+              "title": "Force the positive defect to vanish",
+              "needs": [
+                "both"
+              ],
+              "source": "kw-proof-lean/lean-domain-criterion",
+              "lines": [
+                20,
+                27
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Recover the spatial domain package",
+              "needs": [
+                "vanish"
+              ],
+              "source": "kw-proof-lean/lean-domain-criterion",
+              "lines": [
+                43,
+                45
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dom-defect",
+          "title": "Control both knots for positive defects",
+          "declaration": "Input2KnotRecovery.mass_from_angular",
+          "detail": "The intervening domain_at_data and domain_from_angular use the knot-mass criterion. For T* u = i u, angular estimates give finite inverse-radius mass at each knot. The criterion yields vanishing of the deficiency spaces and hence the spatial domain result.",
+          "sources": [
+            "kw-proof-lean/lean-defect",
+            "kw-proof-lean/lean-domain-criterion",
+            "kw-proof-lean/lean-actual-domain"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "radius",
+              "title": "Pick a radius with a small multiplier",
+              "needs": [],
+              "source": "kw-proof-lean/lean-defect",
+              "lines": [
+                55,
+                61
+              ]
+            },
+            {
+              "id": "weight",
+              "title": "Extend the angular Hardy bound by closure",
+              "needs": [],
+              "source": "kw-proof-lean/lean-defect",
+              "lines": [
+                60,
+                63
+              ]
+            },
+            {
+              "id": "mult",
+              "title": "Build the bounded multiplier family",
+              "needs": [
+                "radius",
+                "weight"
+              ],
+              "source": "kw-proof-lean/lean-defect",
+              "lines": [
+                62,
+                67
+              ]
+            },
+            {
+              "id": "weak",
+              "title": "Extend the weak identity to the closed graph",
+              "needs": [
+                "mult"
+              ],
+              "source": "kw-proof-lean/lean-defect",
+              "lines": [
+                73,
+                77
+              ]
+            },
+            {
+              "id": "radial",
+              "title": "Apply the radial inverse-mass estimate",
+              "needs": [
+                "weak",
+                "mult"
+              ],
+              "source": "kw-proof-lean/lean-defect",
+              "lines": [
+                73,
+                77
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Transfer the estimate to the physical knot",
+              "needs": [
+                "radial"
+              ],
+              "source": "kw-proof-lean/lean-defect",
+              "lines": [
+                68,
+                75
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dom-first-two",
+          "title": "Join the two estimates with ordinary calculus",
+          "declaration": "Input3OrdinaryCalculusComplete.minimum_target_from_first_two",
+          "detail": "Pass the two supplied hypotheses and the proved ordinary_calculus theorem to the original conditional three-input theorem. Its conclusion preserves the full minimum.",
+          "sources": [
+            "kw-proof-lean/lean-first-two",
+            "kw-proof-lean/lean-three"
+          ],
+          "needs": [
+            "dom-ordinary",
+            "dom-conditional"
+          ]
+        },
+        {
+          "id": "dom-ordinary",
+          "title": "Input 3 · ordinary boundary calculus",
+          "declaration": "Input3OrdinaryCalculusComplete.ordinary_calculus",
+          "detail": "For every real weight ν, the proof applies ordinary_of_rows to the separated-source local estimates on the physical patches. This supplies the third input used for ordinary boundary regularity and trace.",
+          "sources": [
+            "kw-proof-lean/lean-ord",
+            "kw-proof-lean/lean-first-two",
+            "kw-proof-lean/lean-good",
+            "kw-proof-lean/lean-local-rows",
+            "kw-proof-lean/lean-masked"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "sep",
+              "title": "Separate the source from the patch",
+              "needs": [],
+              "source": "kw-proof-lean/lean-local-rows",
+              "lines": [
+                9,
+                12
+              ]
+            },
+            {
+              "id": "rows",
+              "title": "Bound the separated-source rows",
+              "needs": [
+                "sep"
+              ],
+              "source": "kw-proof-lean/lean-local-rows",
+              "lines": [
+                12,
+                13
+              ]
+            },
+            {
+              "id": "jump",
+              "title": "Bound the remote jump contribution",
+              "needs": [
+                "sep"
+              ],
+              "source": "kw-proof-lean/lean-local-rows",
+              "lines": [
+                12,
+                14
+              ]
+            },
+            {
+              "id": "local",
+              "title": "Combine both estimates on one tail",
+              "needs": [
+                "rows",
+                "jump"
+              ],
+              "source": "kw-proof-lean/lean-local-rows",
+              "lines": [
+                15,
+                18
+              ]
+            },
+            {
+              "id": "state",
+              "title": "Turn the two rows into local state bounds",
+              "needs": [
+                "local"
+              ],
+              "source": "kw-proof-lean/lean-masked",
+              "lines": [
+                85,
+                88
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Transfer to ordinary calculus at every weight",
+              "needs": [
+                "state"
+              ],
+              "source": "kw-proof-lean/lean-ord",
+              "lines": [
+                10,
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dom-conditional",
+          "title": "Assemble the quantified minimum",
+          "declaration": "KWMinimumTargetThreeInputs.conditional_minimum_kw_target_three_inputs",
+          "detail": "Supply the actual small interior smoothing theorem to the four-input assembly. The resulting minimum chooses ε, C, ρ and r with Cρ ≤ r before the amplitude. Each sufficiently small bend has valid geometry, a Good correction and agreement of all competitors in the fixed unweighted ball.",
+          "sources": [
+            "kw-proof-lean/lean-conditional",
+            "kw-proof-lean/lean-spec",
+            "kw-proof-lean/lean-four"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "core",
+              "title": "Supply core coercivity at valid scalar data",
+              "needs": [],
+              "source": "kw-proof-lean/lean-conditional",
+              "lines": [
+                17,
+                19
+              ]
+            },
+            {
+              "id": "ann",
+              "title": "Supply the static zero annihilator",
+              "needs": [],
+              "source": "kw-proof-lean/lean-conditional",
+              "lines": [
+                20,
+                21
+              ]
+            },
+            {
+              "id": "ord",
+              "title": "Supply ordinary calculus at every weight",
+              "needs": [],
+              "source": "kw-proof-lean/lean-conditional",
+              "lines": [
+                22,
+                24
+              ]
+            },
+            {
+              "id": "smooth",
+              "title": "Invoke the small interior smoothing theorem",
+              "needs": [],
+              "source": "kw-proof-lean/lean-conditional",
+              "lines": [
+                25,
+                26
+              ]
+            },
+            {
+              "id": "sch",
+              "title": "Supply the classical scalar Schauder estimate",
+              "needs": [],
+              "source": "kw-proof-lean/lean-four",
+              "lines": [
+                26,
+                28
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Assemble the minimum from the analytic inputs",
+              "needs": [
+                "core",
+                "ann",
+                "ord",
+                "smooth",
+                "sch"
+              ],
+              "source": "kw-proof-lean/lean-four",
+              "lines": [
+                19,
+                28
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "written": {
+      "title": "Written proof with analytic assumptions",
+      "kind": "written",
+      "endpoint": "∃ d : Data, ValidData d ∧ ScalarData d ∧ MinimumKWTarget d",
+      "summary": "The written scalar and operator arguments supply the hypotheses of a checked composition at one datum, subject to the source and domain conditions at each step.",
+      "scope": "This route reaches the original existential conditionally. The four scalar PDE imports and three analytic inputs are explicit in the final Lean implication. The manuscript’s two-bend theorem separately assumes the charge-one and charge-two spectral input I1 and the ordinary-boundary parametrix I3.",
+      "root": "w-goal",
+      "review": {
+        "label": "Conditional written proof",
+        "summary": "The written suppliers retain their analytic assumptions. Review 4300 cleared one provenance issue in the checked seven-input implication. Its conclusion still requires the four scalar inputs, core lower bound, zero annihilator and ordinary calculus.",
+        "job_ids": [
+          2398,
+          3618,
+          3081,
+          4300
+        ]
+      },
+      "excluded": [],
+      "nodes": [
+        {
+          "id": "w-datum",
+          "title": "Construct one valid scalar datum",
+          "declaration": "KWJoint681.scalarData_of_four_smooth",
+          "detail": "Sattinger’s barrier theorem and three Gilbarg–Trudinger estimates supply the four smooth PDE premises. Their composition yields one d carrying both ValidData d and ScalarData d. The guards refer to the same scalar.",
+          "sources": [
+            "kw-proof-written/w-datum-proof",
+            "kw-proof-written/w-sattinger",
+            "kw-proof-written/w-gt"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "barrier",
+              "title": "Assume the smooth Sattinger barrier result",
+              "needs": [],
+              "source": "kw-proof-written/w-sattinger",
+              "lines": [
+                17,
+                23
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-sattinger-17-23.txt"
+            },
+            {
+              "id": "interior",
+              "title": "Assume the interior L⁴ estimate for second derivatives",
+              "needs": [],
+              "source": "kw-proof-written/w-gt",
+              "lines": [
+                19,
+                21
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-gt-19-21.txt"
+            },
+            {
+              "id": "embed",
+              "title": "Assume the Sobolev embedding",
+              "needs": [],
+              "source": "kw-proof-written/w-gt",
+              "lines": [
+                22,
+                24
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-gt-22-24.txt"
+            },
+            {
+              "id": "schauder",
+              "title": "Assume the interior Schauder estimate",
+              "needs": [],
+              "source": "kw-proof-written/w-gt",
+              "lines": [
+                25,
+                26
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-gt-25-26.txt"
+            },
+            {
+              "id": "upgrade",
+              "title": "Derive the two further regularity clauses",
+              "needs": [
+                "schauder"
+              ],
+              "source": "kw-proof-written/w-datum-proof",
+              "lines": [
+                18,
+                20
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Construct one valid datum carrying the scalar",
+              "needs": [
+                "barrier",
+                "interior",
+                "embed",
+                "schauder",
+                "upgrade"
+              ],
+              "source": "kw-proof-written/w-datum-proof",
+              "lines": [
+                13,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w-coercive",
+          "title": "Bound energy by the linearized output",
+          "declaration": "∃ C₀ > 0, CoreLowerBound d hs.1 0 C₀",
+          "detail": "At each valid scalar datum, the compact-error estimate and vanishing of the transverse kernel yield a positive lower bound on the four-dimensional core. The written estimates use the transported charge-two Mazzeo–Witten model estimate. The kernel argument uses the project’s corrected Taubes interval [1/2, 3/2].",
+          "sources": [
+            "kw-proof-written/w-coercive-proof",
+            "kw-proof-written/w-kernel",
+            "kw-proof-written/w-coercive-check",
+            "kw-proof-written/w-gap"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "slice",
+              "title": "Identify the transverse operator on time slices",
+              "needs": [],
+              "source": "kw-proof-written/w-coercive-proof",
+              "lines": [
+                59,
+                66
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-coercive-proof-59-66.txt"
+            },
+            {
+              "id": "energy",
+              "title": "Cancel the integrated time cross term",
+              "needs": [
+                "slice"
+              ],
+              "source": "kw-proof-written/w-coercive-proof",
+              "lines": [
+                75,
+                85
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-coercive-proof-75-85.txt"
+            },
+            {
+              "id": "kernel",
+              "title": "Invoke vanishing of the spatial kernel",
+              "needs": [],
+              "source": "kw-proof-written/w-coercive-proof",
+              "lines": [
+                87,
+                90
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-coercive-proof-87-90.txt"
+            },
+            {
+              "id": "bound",
+              "title": "Obtain the coercive estimate on each slice",
+              "needs": [
+                "kernel",
+                "slice"
+              ],
+              "source": "kw-proof-written/w-coercive-proof",
+              "lines": [
+                89,
+                91
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-coercive-proof-89-91.txt"
+            },
+            {
+              "id": "result",
+              "title": "Integrate in time and take square roots",
+              "needs": [
+                "energy",
+                "bound"
+              ],
+              "source": "kw-proof-written/w-coercive-proof",
+              "lines": [
+                91,
+                97
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-coercive-proof-91-97.txt"
+            }
+          ]
+        },
+        {
+          "id": "w-annihilator",
+          "title": "Prove the range has zero annihilator",
+          "declaration": "StaticZeroAnnihilator d hs.1",
+          "detail": "Two inverse-radius integrability bounds at the physical knots give the adjoint pairing and force every annihilator to vanish. The written Q-free proof keeps the angular self-adjoint domain, compact resolvent, eigenbasis, original-background remainder estimates and other supplier clauses enumerated in §4 for each guarded datum.",
+          "sources": [
+            "kw-proof-written/w-ann-proof",
+            "kw-proof-written/w-ann-review"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "prem",
+              "title": "Assume the retained angular and physical inputs",
+              "needs": [],
+              "source": "kw-proof-written/w-ann-proof",
+              "lines": [
+                118,
+                134
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ann-proof-118-134.txt"
+            },
+            {
+              "id": "radial",
+              "title": "Apply the radial estimates on the graph",
+              "needs": [
+                "prem"
+              ],
+              "source": "kw-proof-written/w-ann-proof",
+              "lines": [
+                58,
+                72
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ann-proof-58-72.txt"
+            },
+            {
+              "id": "mass",
+              "title": "Transfer both knot masses to physical space",
+              "needs": [
+                "radial"
+              ],
+              "source": "kw-proof-written/w-ann-proof",
+              "lines": [
+                74,
+                81
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ann-proof-74-81.txt"
+            },
+            {
+              "id": "diag",
+              "title": "Derive the diagonal adjoint identity",
+              "needs": [
+                "mass"
+              ],
+              "source": "kw-proof-written/w-ann-proof",
+              "lines": [
+                85,
+                88
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ann-proof-85-88.txt"
+            },
+            {
+              "id": "sym",
+              "title": "Polarize on the complex adjoint domain",
+              "needs": [
+                "diag"
+              ],
+              "source": "kw-proof-written/w-ann-proof",
+              "lines": [
+                90,
+                94
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ann-proof-90-94.txt"
+            },
+            {
+              "id": "result",
+              "title": "Apply the adjoint-symmetry annihilator result",
+              "needs": [
+                "sym"
+              ],
+              "source": "kw-proof-written/w-ann-proof",
+              "lines": [
+                90,
+                95
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ann-proof-90-95.txt"
+            }
+          ]
+        },
+        {
+          "id": "w-ordinary",
+          "title": "Recover ordinary boundary regularity",
+          "declaration": "∀ ν : ℝ, OrdinaryCalculus ν",
+          "detail": "For 0 < ν < 1/4 the Fourier proof uses one solution map across all cutoffs, sources and weights. Its four clauses give ordinary calculus through the zero-profile implication. The proof retains interior elliptic regularity hIR4, the classical estimates CL364 and CL367, and their stated calculus and measure assumptions.",
+          "sources": [
+            "kw-proof-written/w-ord-proof",
+            "kw-proof-written/w-ord-join"
+          ],
+          "needs": [],
+          "steps": [
+            {
+              "id": "fixed",
+              "title": "Fix the Fourier solution map for the weight",
+              "needs": [],
+              "source": "kw-proof-written/w-ord-proof",
+              "lines": [
+                98,
+                107
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ord-proof-98-107.txt"
+            },
+            {
+              "id": "wone",
+              "title": "Verify the first estimate for that map",
+              "needs": [
+                "fixed"
+              ],
+              "source": "kw-proof-written/w-ord-proof",
+              "lines": [
+                108,
+                116
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ord-proof-108-116.txt"
+            },
+            {
+              "id": "wtwo",
+              "title": "Verify the second estimate for that same map",
+              "needs": [
+                "fixed"
+              ],
+              "source": "kw-proof-written/w-ord-proof",
+              "lines": [
+                117,
+                126
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ord-proof-117-126.txt"
+            },
+            {
+              "id": "cut",
+              "title": "Check the cutoff regularity hypothesis",
+              "needs": [],
+              "source": "kw-proof-written/w-ord-proof",
+              "lines": [
+                69,
+                77
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ord-proof-69-77.txt"
+            },
+            {
+              "id": "res",
+              "title": "Obtain all four clauses for one solution map",
+              "needs": [
+                "wone",
+                "wtwo",
+                "cut"
+              ],
+              "source": "kw-proof-written/w-ord-proof",
+              "lines": [
+                174,
+                181
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ord-proof-174-181.txt"
+            },
+            {
+              "id": "result",
+              "title": "Apply the zero-profile implication to ordinary calculus",
+              "needs": [
+                "res"
+              ],
+              "source": "kw-proof-written/w-ord-proof",
+              "lines": [
+                184,
+                191
+              ],
+              "file": "proof/excerpts/kw-proof-written--w-ord-proof-184-191.txt"
+            }
+          ]
+        },
+        {
+          "id": "w-goal",
+          "title": "Apply all three inputs at the constructed datum",
+          "declaration": "MinimumKWActualDatum947.exists_guarded_minimum_kw_target",
+          "detail": "Use the scalar witness and apply the three-input minimum theorem at that very d. For every sufficiently small pair of bends there is a good solution, unique among smooth fixed-gauge competitors in the chosen unweighted energy ball. All four constants precede the amplitudes.",
+          "sources": [
+            "kw-proof-written/w-composition",
+            "kw-proof-written/w-target",
+            "kw-proof-written/w-composition-review"
+          ],
+          "needs": [
+            "w-datum",
+            "w-coercive",
+            "w-annihilator",
+            "w-ordinary"
+          ],
+          "steps": [
+            {
+              "id": "pde",
+              "title": "Assume the four scalar PDE inputs",
+              "needs": [],
+              "source": "kw-proof-written/w-composition",
+              "lines": [
+                15,
+                19
+              ]
+            },
+            {
+              "id": "datum",
+              "title": "Choose a valid datum carrying the scalar",
+              "needs": [
+                "pde"
+              ],
+              "source": "kw-proof-written/w-composition",
+              "lines": [
+                25,
+                26
+              ]
+            },
+            {
+              "id": "core",
+              "title": "Specialize the assumed core estimate to that datum",
+              "needs": [
+                "datum"
+              ],
+              "source": "kw-proof-written/w-composition",
+              "lines": [
+                26,
+                29
+              ]
+            },
+            {
+              "id": "ann",
+              "title": "Specialize the assumed annihilator to that datum",
+              "needs": [
+                "datum"
+              ],
+              "source": "kw-proof-written/w-composition",
+              "lines": [
+                26,
+                29
+              ]
+            },
+            {
+              "id": "ord",
+              "title": "Supply the all-weight ordinary calculus premise",
+              "needs": [],
+              "source": "kw-proof-written/w-composition",
+              "lines": [
+                22,
+                24
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Apply the conditional minimum at the same datum",
+              "needs": [
+                "datum",
+                "core",
+                "ann",
+                "ord"
+              ],
+              "source": "kw-proof-written/w-composition",
+              "lines": [
+                25,
+                29
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sources": {
+    "kw-proof-lean/lean-spec": {
+      "label": "Minimum target and competitor definitions",
+      "sha256": "1b9f6c0031bee0a68862271dd93a439d486155bac77184f64e118c459c3574a4",
+      "file": "lean/MinimumTarget.lean"
+    },
+    "kw-proof-lean/lean-valid": {
+      "label": "Reference datum and geometry proof",
+      "sha256": "d03ef91789912f755fa101a0ef492acdd7b6525a7d01e133f70c2461c8735f02",
+      "file": "lean/Core212.lean"
+    },
+    "kw-proof-lean/lean-ref": {
+      "label": "Reference scalar and box solvers",
+      "sha256": "7981d538c8f5023bf4e4cc827c73d665a21587b96538057a8a44cd6dcc648148",
+      "file": "lean/KWExistentialReference.lean"
+    },
+    "kw-proof-lean/lean-test": {
+      "label": "Signed test for the classical scalar equation",
+      "sha256": "ce0cc54cf8fc9d89cc0927626f3337c8cefe7e269bd16547065bd6d29b1445a7",
+      "file": "lean/KWPositiveWeakTest.lean"
+    },
+    "kw-proof-lean/lean-curv-goal": {
+      "label": "Corrected curvature existential",
+      "sha256": "8574beaa802b409e3ce400b80b0b5e847d54eeb81fa94e26d0e6a1937e397097",
+      "file": "lean/KWReferenceCurvatureGoal.lean"
+    },
+    "kw-proof-lean/lean-curv-receipt": {
+      "label": "Corrected curvature build receipt",
+      "sha256": "5fe4d3fdb38344c7c82966c3cb3646426cd26bd19141a6b3c84321adc61c1d6c"
+    },
+    "kw-proof-lean/lean-curv-walk": {
+      "label": "Curvature proof-walk checks",
+      "sha256": "052219fde48f8f0aef9bbf0fee59612848d0e6ead82e226f929adf5b45c969c2",
+      "file": "proof/evidence/kw-proof-lean--lean-curv-walk.lean"
+    },
+    "kw-proof-lean/lean-curv-log": {
+      "label": "Curvature proof-walk output",
+      "sha256": "b3643352fcf8c1d18a7ac500591f9ff4e56c94673262cf49345a086d14652812"
+    },
+    "kw-proof-lean/lean-curv-type": {
+      "label": "Stored goal type comparison",
+      "sha256": "ce1880279ee9021010796167adf8b019b60ccd004df9d411a4521e3c968c40d6",
+      "file": "proof/evidence/kw-proof-lean--lean-curv-type.lean"
+    },
+    "kw-proof-lean/lean-curv-type-log": {
+      "label": "Stored goal type result",
+      "sha256": "8043111ee21ff9b596798d3631bd062893616998b96966257f3d2c71394f1e02"
+    },
+    "kw-proof-lean/lean-curv-graph": {
+      "label": "Corrected graph comparison and kernel replay",
+      "sha256": "082d302ab67d6bad342fb0dbbf3bbaa74760768a96f2fc6836bb0cda250ac0ce"
+    },
+    "kw-proof-lean/lean-curv-min": {
+      "label": "Minimum theorem and its assembly",
+      "sha256": "0189fb15785bdb2db95322e46dc37c13ad69ce2b5ce0a583aea46e047983ad18",
+      "file": "lean/KWCurvatureMinimum.lean"
+    },
+    "kw-proof-lean/lean-pairing": {
+      "label": "Knot masses, polarization and annihilator",
+      "sha256": "997e9fa1f25ed7be1c210840a782730b9153482d6d170a851940f47d166521ee",
+      "file": "lean/KWPhysicalDefectCurvature.lean"
+    },
+    "kw-proof-lean/lean-curv-mass": {
+      "label": "Radial estimate for general adjoint vectors",
+      "sha256": "8596598e3851f18fc4b1effdfefbffee4d292335e4f64e89f725b3064b09a102",
+      "file": "lean/KWAdjointKnotMass.lean"
+    },
+    "kw-proof-lean/lean-curve": {
+      "label": "Convexity and whole-line vanishing",
+      "sha256": "81327841819783caa894977ccde175f808c1639b18af20a458113b02ec0bdd65",
+      "file": "lean/KWAdjointCurvature.lean"
+    },
+    "kw-proof-lean/lean-weak": {
+      "label": "Weak-solution theorem",
+      "sha256": "47ae8ea903854a8f8dfde15c5247210183dd871945209974f1e0aec9b75d02e5",
+      "file": "lean/A3WeakExistence.lean"
+    },
+    "kw-proof-lean/lean-good": {
+      "label": "Weak branch to Good correction",
+      "sha256": "0eaa163eba3681644df696e589cce5a02aada2cebb3dd1f18f019cdd828a9684",
+      "file": "lean/A3BranchGood.lean"
+    },
+    "kw-proof-lean/lean-ord": {
+      "label": "Ordinary calculus for every weight",
+      "sha256": "2ce873518e7c6c3d34d9c39b220f533feeb3a748276f4bfe27773a09666d06e4",
+      "file": "lean/Input3OrdinaryCalculusComplete.lean"
+    },
+    "kw-proof-lean/lean-uniq": {
+      "label": "Fixed-radius uniqueness from stability",
+      "sha256": "bb6bbe9413524b862c71c0ce746f92b5d5dc0155962351cb9f85f38739718065",
+      "file": "lean/KWResidualMinimum.lean"
+    },
+    "kw-proof-lean/lean-stability": {
+      "label": "Physical residual stability theorem",
+      "sha256": "dec156f8d23f2d9088f7f20c2030e300464ea8453775141d502306d33bb9f27c",
+      "file": "lean/KWPhysicalResidualStability.lean"
+    },
+    "kw-proof-lean/lean-direct": {
+      "label": "Corrected direct existential",
+      "sha256": "83bcb73b0af377045e968d5dd445980730cce430b4b7fb942348db8d18023baf",
+      "file": "lean/KWExistentialMinimum.lean"
+    },
+    "kw-proof-lean/lean-direct-receipt": {
+      "label": "Corrected direct build receipt",
+      "sha256": "e436e0874edddf3b6d4d426ec1024e698ba5d949d6e5afab017ab6881ebc7510"
+    },
+    "kw-proof-lean/lean-direct-walk": {
+      "label": "Strict direct proof and type checks",
+      "sha256": "1654bd87663e88507208d82f97efa4a5349160ae2f6d34429de00379535e9a22",
+      "file": "proof/evidence/kw-proof-lean--lean-direct-walk.lean"
+    },
+    "kw-proof-lean/lean-direct-log": {
+      "label": "Direct proof-walk and type results",
+      "sha256": "320a4e4787254b0e767e8965dda43245b286c17739d2dbd59ab916356a886285"
+    },
+    "kw-proof-lean/lean-direct-evidence": {
+      "label": "Corrected scalar object bindings and replay",
+      "sha256": "2f09015a73bce30c6517518c176521defd2e8ee60de1d08a1851fb5795b3499b"
+    },
+    "kw-proof-lean/lean-three": {
+      "label": "Minimum theorem with its three inputs",
+      "sha256": "856b203cf729fce7f62da6bb531ae68048ff76e43715b7ecf2a083b185ef5067",
+      "file": "lean/KWThreeInputsUnconditional.lean"
+    },
+    "kw-proof-lean/lean-core": {
+      "label": "Input 1 core lower bound",
+      "sha256": "aa3fe3b357db6d7a350f98acb41a03a0bc9592a8d47e922478fa86a3c25e5302",
+      "file": "lean/Input1UnconditionalCoercivity.lean"
+    },
+    "kw-proof-lean/lean-domain": {
+      "label": "Spatial domain and zero annihilator",
+      "sha256": "6a2d13577513ac7ad8d04ceb240ac41e7337cedb1307eb1b05c987c7e337edfb",
+      "file": "lean/Input2UnconditionalDomain.lean"
+    },
+    "kw-proof-lean/lean-actual-domain": {
+      "label": "Self-adjoint realization and its domain",
+      "sha256": "9cc70337deafb72790903ef31fd3f7c4854f5f1b40e77fe5b631c514b0c7fb99",
+      "file": "lean/Input2ActualDomain.lean"
+    },
+    "kw-proof-lean/lean-defect": {
+      "label": "Positive-defect mass at both knots",
+      "sha256": "7202fd42a5f72cbdab455cca7cc4654cc63f735021f04f2bd92d46d6e1f9c349",
+      "file": "lean/Input2KnotPhysicalCriterion.lean"
+    },
+    "kw-proof-lean/lean-first-two": {
+      "label": "Ordinary-calculus consumer",
+      "sha256": "70ca0535e7321fb9cdf0dca1b0d846edd1b73e43a5f5388b8cad923dd916545b",
+      "file": "lean/Input3OrdinaryCalculusConsumer.lean"
+    },
+    "kw-proof-lean/lean-conditional": {
+      "label": "Original conditional three-input theorem",
+      "sha256": "69ea35c88465000828f080082e7fac292eed86d958114eb1b4ed3173f170dcf8",
+      "file": "lean/MinimumTargetThreeInputs.lean"
+    },
+    "kw-proof-lean/lean-three-walk": {
+      "label": "Verified three-input suppliers",
+      "sha256": "51ca059f35c1cb3c79b29f2e50b5ebc313899ab84774b7c9d757b554f15aee03",
+      "file": "proof/evidence/kw-proof-lean--lean-three-walk.lean"
+    },
+    "kw-proof-lean/lean-three-log": {
+      "label": "Three-input proof-walk result",
+      "sha256": "d427e81e1bdd35eda18ccc2734f2fac8fca1d231a81973cbd9ca6dc378c67211"
+    },
+    "kw-proof-lean/lean-direct-ref": {
+      "label": "Rebuilt direct reference scalar",
+      "sha256": "7981d538c8f5023bf4e4cc827c73d665a21587b96538057a8a44cd6dcc648148",
+      "file": "lean/KWExistentialReference.lean"
+    },
+    "kw-proof-lean/lean-direct-test": {
+      "label": "Rebuilt positive-test proof",
+      "sha256": "ce0cc54cf8fc9d89cc0927626f3337c8cefe7e269bd16547065bd6d29b1445a7",
+      "file": "lean/KWPositiveWeakTest.lean"
+    },
+    "kw-proof-lean/lean-domain-criterion": {
+      "label": "From two defect masses to the spatial domain",
+      "sha256": "588393296b988f6787cf92edf41508a6a61efffabe4c283110c5de5a53544d80",
+      "file": "lean/Input2KnotDefectMass.lean"
+    },
+    "kw-proof-lean/lean-hreg": {
+      "label": "Input 1 interior regularity proof",
+      "sha256": "12ce134ae05814e57adac814a584667665c699c7f56428f92e5d2c583e413c81",
+      "file": "lean/Input1UnconditionalRegularity.lean"
+    },
+    "kw-proof-lean/lean-hreg-type": {
+      "label": "Original interior regularity assertion",
+      "sha256": "192ec2c074a37f33a478fb945d1bbe8da4fbc6ed12e7ded2b8ab18ab7f6d45ca",
+      "file": "lean/KerRealA1InteriorRegularityImport759.lean"
+    },
+    "kw-proof-lean/lean-hreg-use": {
+      "label": "First-order lower bound consuming hReg",
+      "sha256": "b04762d750a7b84b33a318abe49e107916a34ff1c4169f40779db31eb9c95a13",
+      "file": "lean/Input1FirstOrderComplete.lean"
+    },
+    "kw-proof-lean/lean-valid-geom": {
+      "label": "Explicit two-knot fixture and its validity",
+      "sha256": "bf181b96397a8884459e422d0f8a0aa5c3cbb463660eed093cc7cfd102194d25",
+      "file": "lean/AdmissibleDataFixture.lean"
+    },
+    "kw-proof-lean/lean-time-domain": {
+      "label": "From the spatial domain to the spacetime annihilator",
+      "sha256": "6e38d53723cb396f149a6cc670478f76897bc0d9b9327b7c02105373c9fe4322",
+      "file": "lean/Input2DomainZeroAnnihilator055.lean"
+    },
+    "kw-proof-lean/lean-four": {
+      "label": "Four-input minimum and its scalar Schauder supplier",
+      "sha256": "0cbbaa6041affb77b6dfb54331900137053e10c6606be09ff6df0b3f5620df3d",
+      "file": "lean/MinimumTargetFourInputs.lean"
+    },
+    "kw-proof-lean/lean-local-rows": {
+      "label": "Separated-source estimates for both local rows",
+      "sha256": "33678fdec593467744dcd5136fac4c2439a8f463b7eea8d99ea530b910526857",
+      "file": "lean/Input3SeparatedLocalRows.lean"
+    },
+    "kw-proof-lean/lean-masked": {
+      "label": "From the local rows to ordinary calculus",
+      "sha256": "8c0427318c005d998e94d62d8ce0a265b5fe4ece3f288858429d9bbf5b1a3845",
+      "file": "lean/Input3MaskedStationTransfer.lean"
+    },
+    "kw-proof-written/w-datum-proof": {
+      "label": "Four-premise construction of a valid scalar datum",
+      "sha256": "9d6c58e2301d79d5a6f2bf4d6ad5818870e81f5d6914fa71485120ff1b79a8a5",
+      "file": "proof/evidence/kw-proof-written--w-datum-proof.lean"
+    },
+    "kw-proof-written/w-sattinger": {
+      "label": "Sattinger’s barrier theorem at the smooth-input specialization",
+      "sha256": "bf5328830dfcfcaa6b141179d39f3527bfccdce10c77e8d47baaef7cfa3a73e6"
+    },
+    "kw-proof-written/w-gt": {
+      "label": "Gilbarg–Trudinger estimates used for the scalar",
+      "sha256": "038be6776fc11b561dd5597165d986f4a107720154e31c992e552547f67b3461"
+    },
+    "kw-proof-written/w-coercive-proof": {
+      "label": "Core lower bound on the original half-space operator",
+      "sha256": "285ad5b5d0fa9959645bc9269fc58b1eb2afb0f020cef526f823d537c4d20391"
+    },
+    "kw-proof-written/w-kernel": {
+      "label": "How kernel vanishing enters the lower bound",
+      "sha256": "449fceb06c5cb608494a0053379b2be45d07f89cc5787d828a2706e254741823"
+    },
+    "kw-proof-written/w-coercive-check": {
+      "label": "Same-scalar estimate and charge-two source qualifications",
+      "sha256": "c48b1e4ebb61bb5ebb2ff6d3a44314332ae4316d29077db168767fef7cc8102a"
+    },
+    "kw-proof-written/w-gap": {
+      "label": "Corrected spectral interval used by kernel vanishing",
+      "sha256": "d6e350bd29e872effd454112d7eed3fa29c92dfeefeb0d076dbe4371b088c1f2"
+    },
+    "kw-proof-written/w-ann-proof": {
+      "label": "Physical adjoint pairing and the retained premises in §4",
+      "sha256": "c74d4a790453ca297cd6330aa5cd0ca41c06f3bfd50d3c1c37aafc6b9338d06c"
+    },
+    "kw-proof-written/w-ann-review": {
+      "label": "Accepted conditional written annihilator at the original carrier",
+      "sha256": "bbaed6dd26bd22ac7ca43b7b8d995f1e0396dc842aa27e823121490b8242761b"
+    },
+    "kw-proof-written/w-ord-proof": {
+      "label": "Fourier proof for the single ordinary solution map",
+      "sha256": "9ca0010250ffbb67735e1ac6819b2ebc3713fa939c30b641a65170920c9b59ce"
+    },
+    "kw-proof-written/w-ord-join": {
+      "label": "The fixed-map implication to ordinary calculus",
+      "sha256": "95034c13b752af96d53c9b078382015e110f7a291c9899fbd7a41adb87913def",
+      "file": "lean/ZeroJoin353.lean"
+    },
+    "kw-proof-written/w-composition": {
+      "label": "Seven-input composition at one and the same datum",
+      "sha256": "7db158440b92972b3756a4db03de0d5be1d56bdfe833278f28f7ef90120ef320",
+      "file": "proof/evidence/kw-proof-written--w-composition.lean"
+    },
+    "kw-proof-written/w-composition-review": {
+      "label": "Independent review of the unchanged seven-input composition",
+      "sha256": "dacba7909f9c0c895fae548f6bda730ccccad9680b6f496a0bcd3191047ddcca"
+    },
+    "kw-proof-written/w-target": {
+      "label": "Original definitions of the minimum and its uniqueness class",
+      "sha256": "1b9f6c0031bee0a68862271dd93a439d486155bac77184f64e118c459c3574a4",
+      "file": "lean/MinimumTarget.lean"
+    },
+    "kw-proof-written/w-curv-receipt": {
+      "label": "Corrected curvature endpoint build receipt",
+      "sha256": "5fe4d3fdb38344c7c82966c3cb3646426cd26bd19141a6b3c84321adc61c1d6c"
+    },
+    "kw-proof-written/w-domain-review": {
+      "label": "Task 4320 verdict on the original direct endpoint path",
+      "sha256": "ca7b9aff29c641f37e347e96c97123b17458355da38c7821f27c54759c6966c5"
+    },
+    "kw-proof-written/w-domain-receipt": {
+      "label": "Corrected direct endpoint build receipt",
+      "sha256": "e436e0874edddf3b6d4d426ec1024e698ba5d949d6e5afab017ab6881ebc7510"
+    },
+    "kw-proof-written/w-manuscript": {
+      "label": "Manuscript theorems and specialized import list",
+      "sha256": "9c2950d95a732c6cc6cafc895febf2a13cc43f4e8c42dcc12304abd8cce7d456"
+    },
+    "kw-proof-written/w-two-bends": {
+      "label": "Two-centre inverse and two-bend theorem, with its five field limits",
+      "sha256": "e0796919435551eaf40a53caa405edbe2b918b47edc9596b4cf73e89157e573d"
+    },
+    "kw-proof-written/w-domain-accepted": {
+      "label": "4321 · Direct same-datum endpoint on the corrected path",
+      "sha256": "8fb0f2db5496b85096d7dc602e619c3e7894cf62af9bd0058e69291fadc9ac3d"
+    },
+    "kw-proof-written/w-curv-adjoint": {
+      "label": "4324 · Adjoint-curvature supplier review",
+      "sha256": "5e12def108304cdb377aed422060d9ad9367bc61c630f4e0119259def8353505"
+    },
+    "kw-proof-written/w-curv-theorems": {
+      "label": "4325 · Exact curvature existential and physical error estimate",
+      "sha256": "00e95d8e60425eb3fdcd0c8ce8580ab8226edd91072b618a78b083bd971942eb"
+    },
+    "kw-proof-written/w-curv-stability": {
+      "label": "4326 · Stability and uniqueness on the corrected supplier path",
+      "sha256": "ff83885bb32c9bed65fe8fda6a89bbe47b517cae7b08470f04142b696cd8d98a"
+    },
+    "kw-proof-written/w-curv-path": {
+      "label": "4327 · Corrected build path for both curvature endpoints",
+      "sha256": "859009370a6718d817e76035b1b53bd21037662b52ef2eaa7d220ec5e148a68a"
+    },
+    "kw-proof-written/w-curv-disposition": {
+      "label": "Coordinator’s joint reading of 4325, 4326 and 4327",
+      "sha256": "6257c4d084b1e9db0669e8538c3e8dee331e2fd9742b6fa42a8f234873ade6a8"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+By §2 the 115 setting holds, so ker_E3 H = {0} (R115:29-39). By 088 (d) (R088:34) there is c < ∞ with
+‖v‖_E3 ≤ c‖Hv‖_2 for all v ∈ C3. Here c depends only on the background, i.e. on d (hd, hs are proofs). Apply it to
+v = u(t,·) for each t and integrate: ∫‖u(t)‖²_E3 dt ≤ c²∫‖Hu(t)‖² dt. With (N1), (N3) and C0 := max(1, c):

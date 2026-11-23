@@ -1,0 +1,7 @@
+# Working with the KW scaffold
+
+1. Read the exact goal in [MinimumTarget.lean](lean/MinimumTarget.lean). For a small example start with [KWSeed.lean](lean/KWSeed.lean). The original target uses one witness throughout, and its constants are chosen before the bend amplitudes.
+2. Choose the [domain](docs/domain.md), [curvature](docs/curvature.md), or [written](docs/written.md) route. The mathematical route and its substeps are available as JSON in [routes.json](proof/routes.json). A local proof step can be a use of a hypothesis or a few lines in a longer proof.
+3. Use `python tools/kw.py module MODULE` to find a module’s source hash, direct imports and immediate consumers. Run `python tools/kw.py headers` with Lean 4.19.0 to compare all the source import lists against the frozen compiled graph.
+4. When changing a supplier, follow one named consumer to its statement. Record the actual domains, scalar datum, norms, quantifiers and remaining assumptions. For a new extension add a separate Lean module and build the consumer that needs it.
+5. Run the package checks from the [README](README.md). The checksums describe the historical snapshot. Keep a new result and its evidence separately identifiable before updating that snapshot.

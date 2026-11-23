@@ -1,0 +1,3 @@
+    KWEHead511.E2b480 is implied by GT Thm 7.26(ii) (p.171), with k = 2, n = 3, p = 4, m = 1, α = 1/4,
+      B_R a C^{0,1} domain (p.94), and the 294 representative identification and lower-order
+      Hölder bound: FAITHFUL.

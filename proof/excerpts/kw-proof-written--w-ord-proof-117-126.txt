@@ -1,0 +1,10 @@
+## 4. Γ-specific W2 for the same Γ_J [W, composing ACC-W]
+
+Fix arbitrary admissible `chi` (UClauses), `n<N`, `lam<mu<1`, and `f : Source` with `SupportedInHalfSpace (Om n) f` and
+`WeightedHolderOn (Om n) (mu−1) (1/3) f`, with a full ScaledHolderBound witness `C_f ≥ 0`. Put
+`s = extS268 k (cutR halfSpace chi f) = extS268 k f` (W2-364 review :23, the raw equality W0); this guarded source lies
+in `Y_k` (accepted 352 W0, consumed in A3J's accepted outside-results index, A3J review "accepted352 ... literal guarded
+PATCH sources belong to Y").
+
+**4a. Particular solution.** Let `s#` be the periodic pullback of `s` to `H = ℝ³×(0,∞)`, extended by zero above
+`y = 1` (P1 already puts the support at heights ≤ 1, so on `(0,4)` this is the same source a.e.). On the support

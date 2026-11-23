@@ -1,0 +1,48 @@
+{
+  "domain": {
+    "endpoint": "KWExistentialSource.exists_valid_scalar_minimum_kw_target",
+    "review": {
+      "label": "Accepted on the corrected path",
+      "summary": "Review 4321 accepted the direct same-datum theorem on its corrected build path, resolving the two endpoint-specific objections in 4320. The decision inherits the shared base’s status. The single-project build, individual supplier approvals and the owner’s interpretation and R3 decisions remain separate.",
+      "job_ids": [
+        4321,
+        4320
+      ]
+    },
+    "object_graph_sha256": "0775a2b92f0d604edf1e008f36527f4b1ed788e6d699024f1e6473b80a681f69",
+    "original_receipt_sha256": "e436e0874edddf3b6d4d426ec1024e698ba5d949d6e5afab017ab6881ebc7510",
+    "original_audit_sha256": "2f09015a73bce30c6517518c176521defd2e8ee60de1d08a1851fb5795b3499b",
+    "proof_walk": "KWExistentialSource.exists_valid_scalar_minimum_kw_target: reached=174922, axioms=[Quot.sound, Classical.choice, propext], targeted owners=[(Seam340R, 1), (ReviewSmooth446R, 2), (Review357R, 3), (ReviewSeam188, 2), (CAngularOperator, 13), (Seam268, 1), (RevEuclid147, 15), (ReviewSplit355R, 9), (Review233, 3), (CAngularOperatorInterface, 42), (Review321, 2)]",
+    "build": {
+      "source_sha256": "83bcb73b0af377045e968d5dd445980730cce430b4b7fb942348db8d18023baf",
+      "olean_sha256": "800495027d4cd7509da28f923168ab445021882cc8aabdc7d294ba3804cce079",
+      "lean_sha256": "f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c",
+      "trust_zero": true,
+      "exit_code": 0
+    }
+  },
+  "curvature": {
+    "endpoint": "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target",
+    "review": {
+      "label": "Partial theorem admission",
+      "summary": "Review 4325 verified the existential and its error estimate. Review 4327 accepted the corrected path for both. The coordinator found the new provenance report still needs to be bound to the theorem review. The adjoint-curvature supplier remains partial (4324). The stability and uniqueness suppliers have corrected-path approval (4326).",
+      "job_ids": [
+        4325,
+        4327,
+        4324,
+        4326
+      ]
+    },
+    "object_graph_sha256": "2b88fbddc94b59426421d6854f4468d7a2f98af89c6d3ca766cc9f89cf505dd2",
+    "original_receipt_sha256": "5fe4d3fdb38344c7c82966c3cb3646426cd26bd19141a6b3c84321adc61c1d6c",
+    "original_audit_sha256": "e32cc63caf0c95c78c23ec4c6fc3cd3ab7b5f22ca6998fc22a56bd740f281baa",
+    "proof_walk": "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target: declarations=174822, axioms=[Quot.sound, Classical.choice, propext], rehomed owners=[(ReviewSeam188, 2), (Seam268, 1), (RevEuclid147, 15), (ReviewSplit355R, 9), (Review233, 3)], hDOM excluded",
+    "build": {
+      "source_sha256": "8574beaa802b409e3ce400b80b0b5e847d54eeb81fa94e26d0e6a1937e397097",
+      "olean_sha256": "674d63ed2d496345945c8e49ee5b957b74aef7765c55d6dd3b10149eb9dfc68c",
+      "lean_sha256": "f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c",
+      "trust_zero": true,
+      "exit_code": 0
+    }
+  }
+}

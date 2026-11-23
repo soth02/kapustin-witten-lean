@@ -1,0 +1,8 @@
+## 5. One Gm and the four conjuncts [ACC-W, A3J; use-site S1]
+
+A3J (review :18-43) at this datum, with `hIR4`, **hCut from §1 (U97C)** as its `CutReg k lambda` hypothesis, and the
+ONE real-linear Γ_J with W1 (§3) and Γ-specific W2 (§4), gives ONE `Gm : MSource k →ₗ[ℝ] MState k`, chosen after
+datum/k/Γ_J and before `chi,n,mu,f`, with `CutReg k lam ∧ MWClause1 k Gm lam ∧ (guarded correction-extension into
+UNPRIMED Xlam k lam) ∧ (full-source PATCH on Om(n+1))`, the four conjuncts of §0 verbatim. Inside A3J the CutReg
+conjunct is hCut verbatim (A3J PROOF:129), and MWClause1 uses 1004 U and 1004 R on the uncut `Γ_J(Lu) − u` (A3J
+PROOF:51-53). The datum was arbitrary, so the **universal hres0** of §0 holds under hIR4 ∧ CL364 ∧ CL367 and the

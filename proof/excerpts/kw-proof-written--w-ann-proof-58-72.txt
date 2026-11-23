@@ -1,0 +1,15 @@
+| 1017 PROOF locus | Exact consumed Q-deleted315 content |
+|---|---|
+| 13–14,32,35 | Same objects, all [T1014] labels now read through315; no changed domain |
+| 41–46 | (W), with Gamma on derivative and B terms only; first-slot conjugation |
+| 47–50 | F=chi*g+Gamma*chi'*w and E=sqrt(rho)||f||+sqrt(2/rho)Cchi||u|| |
+| 51–54 | Conclusions 1–4: F in both forcing spaces; Y=Ghalf F=G0 F in both genuine graph spaces; all three bounds, (M1)–(M3) |
+| 98–103 | Conclusion 4 graph-valued U first, then Lemma4.2's every-representative N_k identity, inherited by315 |
+| 106–114 | Finite extended masses (M1),(M2), then IntegrableOn and unchanged constants |
+| 117–119 | Uniqueness of graph versions and a.e. invariance of Y,F,N_kY |
+| 127–130 | Conclusion 4 shell limit (M3), eventually epsilon<rho/4 |
+
+1013 Lemmas1.1–1.2 supply genuine Bochner u_z,u_Az and literal (W) for EVERY
+z:A.domain, ||u_z||<=||z|| and ||u_Az||<=||Az||. No support condition and
+no Az-domain assumption enter. The displayed tests agree term by term.
+Consequently E<=E_z, so monotonicity gives all the original bounds.

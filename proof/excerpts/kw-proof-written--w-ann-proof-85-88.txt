@@ -1,0 +1,4 @@
+At each w:A.domain the two global radius masses just proved are precisely
+the two Integrable premises of Input2GlobalKnotMassDiagonal208.global_diagonal_of_knot_mass
+(1018:49–57). It supplies the diagonal identity. No rejected collateral868
+differential identity is used. The two centers are literally d.a and -d.a.

@@ -1,0 +1,2 @@
+    KWEHead511.E2c480 is implied by GT Thm 4.8 (4.19) (p.62) + (4.17)'' (Ω' = B_r, σ = R−r)
+      + (4.18) (d_x ≤ R) (p.61), with the 294 dictionary and convexity bound: FAITHFUL; no new lemma.

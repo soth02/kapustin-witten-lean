@@ -1,0 +1,212 @@
+"""Inspect the portable KW proof package and check its Lean entry points (Python 3.11+)."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(name):
+    return json.loads((ROOT / name).read_bytes())
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def inside(root, relative):
+    path = (root / relative).resolve()
+    check(path.is_relative_to(root.resolve()), f"Path outside package: {relative}")
+    return path
+
+
+def filename(name):
+    check(re.fullmatch(r"[A-Za-z0-9_']+(\.[A-Za-z0-9_']+)*", name), f"Invalid module name {name}")
+    return name.replace(".", "/") + ".olean"
+
+
+def dependencies(modules, root):
+    order, active, seen = [], set(), set()
+
+    def visit(name):
+        if name in seen:
+            return
+        check(name not in active and name in modules, f"Invalid import at {name}")
+        active.add(name)
+        for dep in modules[name]["imports"]:
+            visit(dep)
+        active.remove(name)
+        seen.add(name)
+        order.append(name)
+    visit(root)
+    return order
+
+
+def verify():
+    files = load("CHECKSUMS.json")
+    for name, pin in files.items():
+        check(digest(inside(ROOT, name)) == pin, "File mismatch: " + name)
+    modules = load("proof/modules.json")
+    reached = set()
+    for route, name in [("domain", "KWExistentialMinimum"), ("curvature", "KWReferenceCurvatureGoal")]:
+        used = set(dependencies(modules, name))
+        check(used == {n for n, r in modules.items() if route in r["routes"]}, "Route mismatch: " + route)
+        reached.update(used)
+    check(reached == modules.keys(), "Module outside both endpoints")
+    for name, row in modules.items():
+        if "source" in row:
+            source = row["source"]
+            check(files.get(source["path"]) == source["sha256"], "Source pin mismatch: " + name)
+    check(sorted(n for n,r in modules.items() if r["kind"]=="project" and "source" not in r)
+          == load("proof/source-gaps.json"), "Source gap inventory mismatch")
+    print(f"{len(files):,} files match their hashes. Both endpoint import closures match the inventory.")
+
+
+def install(assets, cache):
+    parts, modules = load("proof/replay-parts.json"), load("proof/modules.json")
+    expected = {filename(n): (r["kind"], r["object_sha256"]) for n,r in modules.items() if r["kind"]!="toolchain"}
+    check(not cache.exists(), "Choose a new cache directory. An existing cache can be used directly with seed or endpoints.")
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cache.parent) as tmp:
+        staged = Path(tmp) / "objects"
+        for part in parts:
+            path = inside(assets, part["name"])
+            check(digest(path) == part["sha256"], f"Part mismatch: {path.name}")
+            with ZipFile(path) as archive:
+                for entry in archive.infolist():
+                    item = expected.pop(entry.filename, None)
+                    check(item is not None, "Unexpected or duplicate object: " + entry.filename)
+                    kind, pin = item
+                    target = inside(staged / kind, entry.filename)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    with archive.open(entry) as src, target.open("xb") as out:
+                        shutil.copyfileobj(src, out)
+                    check(digest(target)==pin, "Object mismatch: " + entry.filename)
+        check(not expected, f"{len(expected)} objects absent from assets")
+        staged.rename(cache)
+    print("Verified object cache:", cache)
+
+
+def find_lean(executable):
+    lean = shutil.which(executable)
+    check(lean, "Lean 4.19.0 executable not found")
+    lean = str(Path(lean).resolve())
+    version = subprocess.check_output([lean, "--version"], text=True)
+    check(re.search(r"version 4\.19\.0\b", version), "Unexpected toolchain: " + version)
+    return lean
+
+
+def headers(executable):
+    lean = find_lean(executable)
+    rows = load("proof/modules.json")
+    expected = {n:r["imports"] for n,r in rows.items() if r["kind"]=="project" and "source" in r}
+    run = subprocess.run([lean, "--run", "checks/Imports.lean", "lean"], cwd=ROOT, env=dict(os.environ,LEAN_PATH=""),
+                         capture_output=True, check=True, text=True, encoding="utf8")
+    for line in run.stdout.splitlines():
+        name, dependencies = line.split("\t")
+        if name == "KWSeed":
+            continue
+        check(expected.pop(name, None)==dependencies.split(), "Source import mismatch: "+name)
+    check(not expected, "Source headers missing: "+", ".join(expected))
+    print("All exported project source headers match the selected compiled import lists.")
+
+
+def compiled(mode, cache, executable):
+    verify()
+    lean = find_lean(executable)
+    sysroot = Path(subprocess.check_output([lean, "--print-prefix"], text=True).strip()).resolve()
+    modules = load("proof/modules.json")
+    roots = ["AdmissibleDataFixture"] if mode == "seed" else ["KWExistentialMinimum", "KWReferenceCurvatureGoal"]
+    required = dict.fromkeys(n for root in roots for n in dependencies(modules, root))
+    for kind in (("upstream",) if mode=="seed" else ("upstream","project")):
+        directory = cache / kind
+        allowed = {filename(n) for n,r in modules.items() if r["kind"]==kind}
+        check(all(p.relative_to(directory).as_posix() in allowed for p in directory.rglob("*.olean")),
+              "Unexpected compiled module in " + str(directory))
+    for name in required:
+        row = modules[name]
+        if mode == "seed" and row["kind"] == "project":
+            continue
+        base = sysroot / "lib/lean" if row["kind"]=="toolchain" else cache / row["kind"]
+        obj = base / filename(name)
+        check(obj.is_file() and digest(obj)==row["object_sha256"], "Missing or incompatible compiled module: " + name)
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        paths = [out, cache / "upstream"]
+        if mode == "endpoints":
+            paths.append(cache / "project")
+        env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str,paths)), LEAN_SYSROOT=str(sysroot))
+        def build(name):
+            obj = out / filename(name)
+            subprocess.run([lean, "-t", "0", "-o", str(obj), name + ".lean"],
+                           cwd=ROOT/"lean", env=env, check=True)
+            if name in modules and modules[name].get("source",{}).get("evidence")=="reproduced-object":
+                check(digest(obj)==modules[name]["object_sha256"], "Recompiled object mismatch: "+name)
+        if mode == "seed":
+            project = [n for n in required if modules[n]["kind"]=="project"]
+            for name in [*project, "KWSeed"]:
+                build(name)
+            print(f"Rebuilt the {len(project)} project dependencies and KWSeed from source.")
+        else:
+            for name in roots:
+                build(name)
+            run = subprocess.run([lean, "-t", "0", "Endpoints.lean"], env=env, cwd=ROOT/"checks",
+                                 check=True, capture_output=True, text=True, encoding="utf8")
+            for decl in ["KWExistentialSource.exists_valid_scalar_minimum_kw_target",
+                         "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target"]:
+                found = re.search(re.escape("'"+decl+"' depends on axioms:")+"\\s*\\[([^\\]]+)\\]", run.stdout)
+                check(found and {s.strip() for s in found[1].split(",")} == {"propext","Quot.sound","Classical.choice"},
+                      "Unexpected axiom report for " + decl)
+            print(run.stdout.strip())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command")
+    sub.add_parser("verify")
+    sub.add_parser("headers").add_argument("--lean", default="lean")
+    mod = sub.add_parser("module")
+    mod.add_argument("name")
+    unpack = sub.add_parser("unpack")
+    unpack.add_argument("assets", type=Path)
+    unpack.add_argument("cache", type=Path)
+    for mode in ("seed","endpoints"):
+        p = sub.add_parser(mode)
+        p.add_argument("cache", type=Path)
+        p.add_argument("--lean", default="lean")
+    args = parser.parse_args()
+    if args.command in (None,"verify"):
+        verify()
+    elif args.command == "headers":
+        headers(args.lean)
+    elif args.command == "module":
+        modules = load("proof/modules.json")
+        check(args.name in modules, "Unknown module: " + args.name)
+        row = modules[args.name]
+        print(json.dumps({**row,"used_by":[n for n,r in modules.items() if args.name in r["imports"]]},indent=2))
+    elif args.command == "unpack":
+        verify()
+        install(args.assets.resolve(), args.cache.resolve())
+    else:
+        compiled(args.command, args.cache.resolve(), args.lean)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as err:
+        sys.exit(str(err))

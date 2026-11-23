@@ -1,0 +1,10 @@
+Fix `nu ∈ (0,1/4)`, `Qstar` compact, `Om, N` with `P1 Qstar Om` and nesting, the whole family `c` with every
+`CutoffP3`, and `k` with `∀ n, Om n ⊆ Q0box k`. Put `lam=-1+nu/2`, `a=k+3`, `ell=2a`, `S_k=(ℝ/ellℤ)³×(0,4)`,
+`L=PhysLm0 k`. P1 supplies `HeightPatch (Om j)`, so `0 < p 3 ≤ 1` on every patch (T1013 §1). Empty `Om n` are allowed;
+every clause over an empty patch holds vacuously.
+
+Fix the **actual** FW1 map for `(k,nu)` (FW1 review :27-31):
+`Γ_J s = Γ0(P0 s) + Γ_⊥(s − P0 s)`, `P0 s = V⁻¹ ∫_{T³} s(x,y) dx` a.e. in y, `V=(2a)³`, realised with every raw mask.
+Γ_J depends only on `(k,nu)`; it is fixed before every guarded datum and before `chi,n,mu,f`. No other Γ and no
+per-forcing choice appears below.
+

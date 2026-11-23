@@ -1,0 +1,7 @@
+  Written source-pin/fidelity audit at the literal pinned Lean definitions
+  (Fidelity300.lean:11-25 a66d687a; Head511.lean:49-76 905df022):
+  (a) KWE1Bdd300.E1BddSmooth is FAITHFUL to Sattinger, IUMJ 21 (1972), Thm 2.1,
+      printed p.980 lines 30-37 (PDF p.2, image 5b24395a...), with conventions
+      from p.979 (positive-definite a_ij, B=id, f C^1 in u and Hoelder in x) and
+      "C_{2+alpha}(D) for 0<alpha<1" from p.982. The instantiation is L=+Delta
+      (classicalLap), f=coefficient*exp(-2u), u0=hi, v0=lo. The ambient

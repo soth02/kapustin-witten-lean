@@ -1,0 +1,6 @@
+Set B(u,v)=inner(Au,v)-inner(u,Av). On the complex submodule A.domain it is
+conjugate-linear in u and linear in v. The diagonal identities at u,v,u+v,
+u+I*v imply P=B(u,v)+B(v,u)=0 and R=I*(B(u,v)-B(v,u))=0.
+Thus B(u,v)=(P-I*R)/2=0. These are precisely 1018 Theorem4.1 and section5;
+the same sza_of_adjoint_symm d hsFull.1 applies. No sum of canonical Lp
+representatives was assumed: each diagonal test has its own masses.

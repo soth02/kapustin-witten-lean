@@ -1,0 +1,9 @@
+## 3. W1 for Γ_J [ACC-W, FW1]
+
+FW1 review :31-40: Γ_J is a well-defined real-linear map `Y_k → H_k` factoring through the source a.e. quotient; for
+EVERY `φ ∈ C_c^∞(Ω;ℝ²⁴)`, `Ω=(ℝ/2aℤ)³×(0,4)`, `∫⟨Γ_J s, Lᵗφ⟩ = ∫⟨s,φ⟩` with the literal R444
+`L = Σ_{i=0}^3 M_i∂_i + y⁻¹B1`, `Lᵗ = −Σ_{i=0}^3 M_iᵀ∂_i + y⁻¹B1ᵀ`; and `E_2(Γ_J s) ≤ 128(2+144/ν²)Ψ_2(s)`, with the
+factor 24 for the literal sup source norm. The energy weights are `rS1^(1−nu)` (field) and `rS1^(3−nu)` (derivatives and
+source). These are exactly A3J's W1 (A3J review :26-28; FW1 review :41: "This supplies precisely A3.J's W1 for
+Gamma_J"). **W1 holds for Γ_J.**
+
