@@ -12,6 +12,12 @@ import tempfile
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+MATHLIB_ADAPTATIONS = ("Norm517", "Input3MathlibAddCircleMulti")
+SNAPSHOT_LICENSE_LINE = b"Released under Apache 2.0 license as described in the file LICENSE."
+RELEASE_LICENSE_LINE = (
+    b"KW contributors modified this file. See ../notices/mathlib-LICENSE for the Apache 2.0 license "
+    b"and ../notices/README.md for the changes."
+)
 
 
 def load(name):
@@ -26,6 +32,13 @@ def digest(path):
 def check(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def replace_license_line(data, old, new):
+    header, end, body = data.partition(b"-/")
+    check(header.startswith(b"/-") and end and header.splitlines().count(old) == 1,
+          "Expected one license line in the opening Lean comment")
+    return header.replace(old, new, 1) + end + body
 
 
 def inside(root, relative):
@@ -71,6 +84,11 @@ def verify():
         if "source" in row:
             source = row["source"]
             check(files.get(source["path"]) == source["sha256"], "Source pin mismatch: " + name)
+            if name in MATHLIB_ADAPTATIONS:
+                release = inside(ROOT, source["path"]).read_bytes()
+                snapshot = replace_license_line(release, RELEASE_LICENSE_LINE, SNAPSHOT_LICENSE_LINE)
+                check(hashlib.sha256(snapshot).hexdigest() == source.get("snapshot_sha256"),
+                      "Historical producer source mismatch: " + name)
     check(sorted(n for n,r in modules.items() if r["kind"]=="project" and "source" not in r)
           == load("proof/source-gaps.json"), "Source gap inventory mismatch")
     print(f"{len(files):,} files match their hashes. Both endpoint import closures match the inventory.")

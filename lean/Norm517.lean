@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2022 Floris van Doorn. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+KW contributors modified this file. See ../notices/mathlib-LICENSE for the Apache 2.0 license and ../notices/README.md for the changes.
 Authors: Floris van Doorn
 -/
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension

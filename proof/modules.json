@@ -62538,8 +62538,9 @@
     ],
     "source": {
       "path": "lean/Input3MathlibAddCircleMulti.lean",
-      "sha256": "8fc27d8d00b2a776689cee53bd307423de018ba6943afdbcd8897639f8d9ea13",
-      "evidence": "producer"
+      "sha256": "60d6be658d19d9a2bef3db4d3288b3db5c205e2fa7d27beb55e90147427259ba",
+      "evidence": "producer",
+      "snapshot_sha256": "8fc27d8d00b2a776689cee53bd307423de018ba6943afdbcd8897639f8d9ea13"
     }
   },
   "Input3MatrixShells": {
@@ -128993,8 +128994,9 @@
     ],
     "source": {
       "path": "lean/Norm517.lean",
-      "sha256": "74d578781857275c75eb02d093573e8806268633d0d4c9747e0b6cbe86300d07",
-      "evidence": "producer"
+      "sha256": "42685933c68f50db17d25052f3109260e5810e93072b623d0e78bc5540cd4036",
+      "evidence": "producer",
+      "snapshot_sha256": "74d578781857275c75eb02d093573e8806268633d0d4c9747e0b6cbe86300d07"
     }
   },
   "Norm525": {
