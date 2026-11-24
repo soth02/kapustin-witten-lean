@@ -4,7 +4,7 @@ Project by **Claude + Astra + Soth02**.
 
 **Two straight strands lie on the boundary of a four-dimensional half-space. Give each strand a small, localized bend. The Kapustin–Witten fields can be corrected to fit the new boundary and still solve the equations.** For this reference geometry the proof gives a bound on the correction. Any two smooth solutions in the specified gauge and energy ball agree throughout the open half-space.
 
-[Illustrated introduction](docs/guide.md) · [Mathematical paper (PDF)](paper/kw-two-strands.pdf) · [LaTeX source](paper/kw-two-strands.tex) · [Lean theorem](lean/KWExistentialMinimum.lean)
+[Illustrated introduction](docs/guide.md) · [Written proof and analytic chapters (PDF)](paper/kw-two-strands.pdf) · [LaTeX source](paper/kw-two-strands.tex) · [Lean theorem](lean/KWExistentialMinimum.lean)
 
 [![Oblique boundary view of two strands at x = +4 and x = −4, each with a localized bend.](docs/figures/boundary-bends.png)](docs/guide.md)
 
@@ -29,6 +29,12 @@ Read the [direct endpoint](lean/KWExistentialMinimum.lean) alongside the [defini
 | [Conditional written proof](docs/written.md) | A shorter argument shows how four scalar PDE premises and three analytic inputs give the existential statement. | Those seven premises remain explicit in this written route. |
 
 Each proof map links individual steps to source lines. The [module index](proof/modules.json) records the direct imports of the selected compiled objects. The [agent guide](AGENTS.md) explains how to trace a supplier to a theorem that uses it.
+
+## Follow the written proof
+
+Sections 4 and 5 of the [paper](paper/kw-two-strands.pdf) give the argument in order. Explicit lower and upper barriers trap a scalar solution. A two-centre estimate on spatial slices and a zero-annihilator argument produce a bounded inverse. A weighted perturbation and a contraction then correct the bent fields. The proof recovers the five limits and compares arbitrary smooth competitors in the unweighted energy ball.
+
+Read Appendix A for the angular-domain and ordinary-boundary inputs used in the manuscript. Appendices B through F give the model fields, scalar bounds, linear estimates and two-bend construction. Section 6 compares those written inputs with the seven hypotheses of the checked composition and the two released Lean endpoints. The source consists of the [main paper](paper/kw-two-strands.tex) and its [analytic chapters](paper/analytic-details.tex).
 
 ## Try the geometry first
 

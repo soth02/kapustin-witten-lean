@@ -5254,8 +5254,9 @@
   "notices/proofwidgets-LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
   "notices/Qq-LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
   "notices/README.md": "26f814c47cb3fbf9b378a131c1c6ef219e6f6896564154f679f088603edff453",
-  "paper/kw-two-strands.pdf": "ed117f4a46eb4e7e4cdb05231aba5e86dd326e6f7beacbb74711549df38fe96b",
-  "paper/kw-two-strands.tex": "d8f468f9023ec944ba590d63638180c0d608edb1fe460c3f6180715fc462bbcd",
+  "paper/analytic-details.tex": "e2593c3ed61f1323be0d30d35ca78e36888a69118fa9e518da81ab3e31be6828",
+  "paper/kw-two-strands.pdf": "ea9edadcf69cb15aa66c375725ef16a987eb2e28b183dec5ddbc190e1d6e1bcf",
+  "paper/kw-two-strands.tex": "0272437f22d2155f6aec27f26a011054e87128892c4c3a75692e3d8dd446d1e1",
   "proof/evidence/kw-proof-lean--lean-curv-type.lean": "ce1880279ee9021010796167adf8b019b60ccd004df9d411a4521e3c968c40d6",
   "proof/evidence/kw-proof-lean--lean-curv-walk.lean": "052219fde48f8f0aef9bbf0fee59612848d0e6ead82e226f929adf5b45c969c2",
   "proof/evidence/kw-proof-lean--lean-direct-walk.lean": "1654bd87663e88507208d82f97efa4a5349160ae2f6d34429de00379535e9a22",
@@ -5289,6 +5290,6 @@
   "proof/routes.json": "84563827f10a8a299589ef25e62986ab5679bb4bafbf8b158c77f2629249b170",
   "proof/source-gaps.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "proof/verification.md": "3960e3cfe097eb1b4cd7ad9d185f175f0f48e708890c794c6f380ed573321558",
-  "README.md": "fb4a45598aa75926d5e0fe2a6304cc60ff68fdf71e4ab06db09bcc518db4d84a",
+  "README.md": "e05b8f88e551b888911d9abba1a4d2a529fb70d490bd1ac9fffe73206b3150c4",
   "tools/kw.py": "84b91339bf2c3702a409582f6dc5fe11061ddba13290458bbde060578fb8effc"
 }
