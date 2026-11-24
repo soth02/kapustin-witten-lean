@@ -1,1616 +1,347 @@
-\section{Analytic hypotheses of the manuscript}\label{sec:imports}
-The following chapters reproduce the mathematical arguments of the project's
-two-strand manuscript, edited to keep the material used for the reference
-minimum. The scalar chapter works for a positive divisor and then specializes
-to two roots. The single-bend chapter gives the local residual and regularity
-estimates subsequently used in the two-bend construction.
-Throughout these chapters I1, I2 and I3 denote the manuscript's specialized
-imports. They differ from the three operator inputs in the released minimum
-theorem. The two-bend argument uses I1 with its angular realization at charges one and two and I3 at the
-ordinary face. I2 applies to the stronger single-strand boundary expansion.
-The label \emph{unconditional} in these chapters allows the standard
-analytical theorems cited in their proofs. The fixed-gauge uniqueness
-argument for the precise release competitor class is given in
-Section~\ref{sec:finish}.
+\section{A uniform estimate for the static operator}\label{sec:core}
 
-\begin{importA}[Indicial-root exclusion at a knot; \cite{MW20}, Proposition 4.3]
-For the charge-one (resp.\ charge-two) straight knot model, consider the augmented
-linearised KW operator in the coherent component gauge of Section~\ref{sec:models},
-acting on angular fields on the closed hemisphere that are admissible at the equator in
-the sense of \cite{MW20}, Section~9.2. Its indicial roots fall into three families
-(Type~I, generic Type~II, and exceptional Type~II$'$). Type~I roots are contained in
-the candidate family $-\tfrac12\pm\sqrt{\gamma+\tfrac14}$ obtained from the squared
-operator; not every candidate need be a first-order root. Generic Type~II roots are
-of the form $-\tfrac32\pm\sqrt{\gamma+\tfrac14}$; in both families
-$\gamma>2$. The exceptional list is $\{-2,0,2,3,\dots\}$ at charge one and
-$\{-3,-2,0,1,3,4,\dots\}$ at charge two. What we import is only the consequence
-that \emph{no root lies in the open interval $(-2,0)$}, at either charge, together with
-the identification of the operator and angular class to which the classification
-applies.
-\end{importA}
+Fix a valid datum $d$ carrying a scalar as in Section~\ref{sec:scalar}.
+Let $D$ be the static gauge-augmented linearization, evaluated at the
+background reconstructed from that scalar. Its output consists of the
+seven KW rows and the gauge row, each with three real Lie-algebra
+components. We need both an estimate for the input of $D$ and an argument
+that every forcing term in this $L^2$ output space can be attained.
 
-\paragraph{Realization used with I1 at the exterior end.}
-The following is project-specific domain and transport data carried in
-the written application. For the charge-two background $P=z^2$ put
-$Z=S^2_+$, $\sigma=y/r$ and use the fixed Cartesian trivialization in all
-24 slots. The angular operator $B_2$ in
-$H_2=\Gamma_r(\partial_r+(1+B_2)/r)$ has self-adjoint graph closure on
-$H^1_0(Z;\mathbb C^{24})$, compact resolvent, and a graph bound
-\[
- \|\nabla_Z h\|_2^2+\|h/\sigma\|_2^2
- \le K^2(\|B_2h\|_2^2+\|h\|_2^2).
-\]
-The core has no boundary condition at the smooth pole. Admissible
-eigenfields in this domain correspond, through the component and gauge
-identifications, to first-order indicial fields with exponent $-1-b$
-when $B_2 h=bh$. The angular-domain proof in Appendix~\ref{sec:linear}
-starts at charge one. Whenever an assertion below is labelled I1 at
-charge two it includes this charge-two realization. The project argument
-\emph{The literal fixed-$H_2$ model estimate}, Sections 2--5, identifies
-the eight output rows up to isometry and transports both the physical
-measure and the energy norm; it takes this angular domain from its
-model analysis. Here is its application.
-
-I1 excludes $-1<b<1$. For a compact core field $v$ write $\psi=rv$,
-$D_0=\int\|\partial_r\psi\|^2\,\dd r$ and
-$Q_0=\int r^{-2}(\|B_2\psi\|^2+\langle B_2\psi,\psi\rangle)\,\dd r$.
-Then $\|H_2v\|^2=D_0+Q_0$ by radial integration by parts, and $Q_0\ge0$
-by the spectral exclusion. Radial Hardy gives
-$M_0=\int r^{-2}\|\psi\|^2\,\dd r\le4D_0$.
-Since $b^2\le2(b^2+b)+1$ one has
-$\int r^{-2}\|B_2\psi\|^2\,\dd r\le 2Q_0+M_0$. The angular graph bound
-in the polar expression for the energy gives
-$\|v\|_{E_3}^2\le D_0+K^2(2Q_0+2M_0)
-\le(1+8K^2)\|H_2v\|^2$ for $K\ge1$. This retains the endpoint $b=-1$:
-there $b^2+b=0$ and radial Hardy supplies the missing mass.
-
-
-\begin{importB}[Boundary regularity; \cite{MW20}, Section 9, Theorem 9.6 and the
-iterated-edge calculus]
-Let $\Psi$ solve the augmented KW equations on a neighbourhood of a knot and satisfy
-the Nahm-pole condition on the ordinary boundary. If the remainder $v$ of $\Psi$ relative
-to the polyhomogeneous model reference satisfies the two-face bound
-$\abs v\le C\rho^{-1+\epsilon}s^{-1+\epsilon}$ for some $\epsilon>0$, with $\rho$ the
-distance to the knot and $s$ the angle from the ordinary face, in the elliptic-gauge
-sense of \cite{MW20}, then $\Psi$ is polyhomogeneous at the knot and ordinary faces of
-the real blow-up, with leading terms the knot model and the ordinary Nahm triple. The
-conclusion is for the gauged solution produced in the proof; transferring it to a
-prescribed gauge is a separate argument (Section~\ref{sec:onestrand}).
-\end{importB}
-
-\begin{importC}[Ordinary-boundary parametrix; \cite{MW14}, Proposition 5.4 and
-displays (5.19)--(5.20)]
-For the localised, component-gauged linearised Nahm-pole operator on the ordinary
-boundary, with a fixed extension $L_{\mathrm{ext}}$, there is one generalised inverse
-$G$ with $GL_{\mathrm{ext}}=I-R_1$, $R_1$ a remainder of positive order, mapping
-$y^{\mu-1}C^{k,\gamma}_0\to y^{\mu}C^{k+1,\gamma}_0+yC^{\infty,\gamma}_0$ for
-$\lambda_*<\mu<1$. The same $G$ is used at every weight in the iteration; the input
-must lie in the initial weighted domain after cutoff localisation.
-\end{importC}
-Here $\lambda_*$ is the lower endpoint of the working ordinary weight
-window. At the chosen entry weight $b_0=-1+\epsilon$ we require
-$\lambda_*<b_0$ and the same fixed extension and inverse on all the
-weights from $b_0$ through $1/2$. More explicitly, the localized remainder
-and terms from cutting off an input away from the smaller patch must
-permit a positive \emph{boundary-weight} gain there. One sufficient form
-is a fixed $\eta>0$ such that an input of order $y^b$ gives a remainder
-of order $y^{\min(1/2,b+\eta)}$ on the smaller patch throughout this
-window, with scaled derivatives. Under this formulation the improvement
-in the two-bend proof is
-$b\mapsto\min(1/2,2b+1,b+\eta)$.
-Below $1/2$ the two potential increments are $1+b\ge\epsilon$ and
-$\eta>0$, so finitely many nested cutoffs suffice. When the remainder
-already has the full target weight, the displayed two-term recurrence
-of Section~\ref{sec:finish} applies directly. These are the mapping and
-localization properties assumed of I3 in this manuscript application.
-
-\section{Conventions, model solutions and function spaces}\label{sec:setup}
-
-\subsection{Coordinates, Lie algebra, equations}
-
-Coordinates on $\Hp$ are $(t,x,w,y)$ with $y>0$, $z=x+iw$, and orientation
-$\dd t\wedge\dd x\wedge\dd w\wedge\dd y$. The transverse half-space is
-$X=\C\times(0,\infty)$ with coordinates $(x,w,y)$; we write $r=\sqrt{\abs z^2+y^2}$,
-$\rho=\abs z$, $s=y/r$. The gauge group is $SU(2)$, $\su$ is represented by
-anti-Hermitian trace-free $2\times2$ matrices, $\dd_A=\dd+[A,\cdot]$,
-$F_A=\dd A+A\wedge A$. With $H=\operatorname{diag}(1,-1)$,
-$E=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$,
-$F=\bigl(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\bigr)$ we use the orthonormal
-basis
-\begin{equation}\label{eq:TXY}
-\bT=-\tfrac i2H,\qquad \bX=\tfrac12(F-E),\qquad \bY=\tfrac i2(F+E),
-\end{equation}
-so that $[\bT,\bX]=\bY$, $[\bY,\bT]=\bX$, $[\bX,\bY]=\bT$ and $\abs\bT=\abs\bX=\abs\bY
-=1$ for the norm $\abs\xi^2=-2\operatorname{tr}(\xi^2)$. In Cartesian components
-$(\Phi\wedge\Phi)_{ij}=[\Phi_i,\Phi_j]$, $(\dd_A\Phi)_{ij}=D_i\Phi_j-D_j\Phi_i$,
-$\dd_A^*\Phi=-\sum_iD_i\Phi_i$, and $(\star B)_{ij}=\tfrac12\sum_{kl}\epsilon_{ijkl}
-B_{kl}$ with $\epsilon_{0123}=1$. The KW system \eqref{eq:KW} then consists of six
-two-form rows and one scalar row.
-
-\subsection{The polynomial reconstruction}\label{sec:reconstruction}
-
-Let $P$ be a polynomial in $z$ and $U$ a smooth real function on $X$. Write
-$P=M_1+iM_2$ with $M_1,M_2$ real, and define $t$-independent fields
-\begin{equation}\label{eq:recon}
-\begin{aligned}
-A&=\bT\,(U_w\,\dd x-U_x\,\dd w),\qquad A_t=A_y=0,\\
-\Phi&=U_y\,\bT\,\dd t+e^{-U}\bigl(M_1\bX+M_2\bY\bigr)\dd x
-      +e^{-U}\bigl(M_1\bY-M_2\bX\bigr)\dd w,\qquad \Phi_y=0 .
-\end{aligned}
-\end{equation}
-Equivalently $\phi=\Phi_x-i\Phi_w=e^{-U}P(z)F$, $\Phi_t=-\tfrac i2U_yH$,
-$A_x=-\tfrac i2U_wH$, $A_w=\tfrac i2U_xH$.
-
-\begin{proposition}[reconstruction]\label{prop:recon}
-\Uncond{} The fields \eqref{eq:recon} satisfy all seven rows of \eqref{eq:KW} if and
-only if $U$ satisfies \eqref{eq:scalar}. More precisely, holomorphicity of $P$ makes
-six rows vanish identically, and the $xw$ row equals
-$\tfrac i2\bigl(\Lap U+\abs P^2e^{-2U}\bigr)H$. Moreover
-\begin{equation}\label{eq:coeffnorm}
-\abs A^2+\abs\Phi^2=\abs{\nabla U}^2+2\abs P^2e^{-2U}
-\end{equation}
-in the orthonormal component convention of \eqref{eq:TXY} (with the Frobenius matrix
-norm and $\tfrac12$-normalised form norm used in some project notes the right-hand
-side is halved).
+\begin{proposition}[The first input]\label{prop:core}
+There is one $C_0>0$, depending on the datum, such that
+$E(v)\le C_0\|Dv\|_2$ for every smooth compact interior correction $v$.
 \end{proposition}
-
 \begin{proof}
-Direct computation; the six vanishing rows reduce to the Cauchy--Riemann relations
-$(D_x+iD_w)\phi=0$ and $D_y\phi-i[\Phi_t,\phi]=0$, which hold for \eqref{eq:recon}
-because $P$ is holomorphic and $e^{-U}$ is a scalar. The identity has been verified
-symbolically with arbitrary jets of $U$ and arbitrary complex values of $P,P'$ subject
-to Cauchy--Riemann, and the coordinate derivatives of \eqref{eq:recon} are
-checked in the packaged static reconstruction. Identity \eqref{eq:coeffnorm} is immediate
-from \eqref{eq:recon}.
+Write $X=\{(x,w,y):y>0\}$ and denote by $E_3$ the spatial completion in
+the norm $\|z\|_{E_3}^2=\|\nabla z\|_2^2+\|z/y\|_2^2$.
+In normalized output coordinates $D$ acts as $\partial_t+H$, where $H$
+is the spatial operator for the chosen background. The compact-error
+estimate on its core has the form
+\[
+ \|z\|_{E_3}\le K\bigl(\|Hz\|_2+\|J_\rho z\|_2\bigr).
+\]
+Here $J_\rho$ restricts to a bounded spatial region at a radius supplied
+by the estimates on this datum. Density extends the estimate to $E_3$.
+The restriction at that same radius is compact. The resulting Peetre
+estimate bounds $\|z\|_{E_3}$ by a multiple of $\|Hz\|_2$ on the
+orthogonal complement of the kernel. To see the role of compactness,
+a sequence of unit vectors there with $Hz_n\to0$ has a subsequence for
+which $J_\rho z_n$ is Cauchy. Applying the displayed estimate to
+differences gives convergence in $E_3$ to a unit kernel vector still in
+the orthogonal complement. This is impossible.
+
+The kernel theorem makes this estimate valid on all of $E_3$. Two of its
+ingredients deserve emphasis. First, a locally square-integrable weak
+solution of the specified spatial first-order elliptic system has a
+smooth representative in the interior. For a compact interior cutoff,
+the Fourier transform of the localized solution has the decay needed
+for every derivative. The weighted Fourier moments give a smooth
+representative equal almost everywhere to the localized field. Compatible
+representatives give interior regularity on $X$. This is the theorem
+called \emph{hReg}. Second, a candidate eigenvector on the completed
+angular graph at any $\lambda\in[1/2,3/2]$ gives an integral
+eigen-equation and a local weak equation after lifting to the cone.
+The first-order recovery theorem uses hReg to obtain a smooth disk
+representative of this same angular class. On its homogeneous cone lift,
+the first sector vanishes by the compactly tested divergence identity
+and the Hardy bound. For the other sectors the equations reduce to
+vanishing on the punctured domain, with the collar and pole estimates
+needed there. Recovery of all three sectors gives zero on the smooth
+cone. Recovery of the original completed class then gives a zero
+eigenvector. The kernel assembly applies this exclusion, hReg and the angular bounds
+to the actual spatial operator. Thus $\ker H=0$.
+
+It follows that $\|z\|_{E_3}\le c\|Hz\|_2$. On the spacetime core, the
+integrated mixed term in $\|(\partial_t+H)v\|_2^2$ vanishes by spatial
+symmetry and compact time support. Applying the spatial estimate on each
+slice gives the asserted bound with $C_0=\max(1,c)$.
 \end{proof}
+The source chain is \id{Input1Unconditional.interior_regularity},
+\id{Input1FirstOrderComplete.spectral_exclusion},
+\id{Input1KernelAssembly.kernel_eq_bot} and
+\id{Input1Unconditional.core_lower_bound}.
+The estimate is uniform in the test correction, a requirement for passing
+to the closed graph.
 
-\subsection{Model solutions}\label{sec:models}
+\section{Two proofs that the range has zero annihilator}\label{sec:range}
 
-For $P=z^N$ the solution of \eqref{eq:scalar} that is regular away from the $y$-axis
-and has the right boundary behaviour is
-\begin{equation}\label{eq:UN}
-U_N=\log f_N,\qquad
-f_N=\frac{(R+y)^{N+1}-(R-y)^{N+1}}{2(N+1)},\qquad R=r .
+Suppose $f$ is orthogonal to $Dv$ for every compact interior test $v$.
+After collecting the spatial coordinates into the complex spatial
+$L^2$ space $\mathcal H$, $f$ determines a time-dependent field
+$g\in L^2(\R;\mathcal H)$. Write $T$ for the spatial operator on its
+dense core and $A=T^*$ for its adjoint. The tested equation says
+\[
+ \int_\R \langle g(t),\varphi'(t)z+\varphi(t)Tz\rangle\,\dd t=0
+ \qquad (z\in D(T),\ \varphi\in C^\infty_c(\R;\R)).
+\]
+The representation of $f$ by $g$ is injective. It suffices to show that
+$g$ vanishes almost everywhere. Both formal proofs do this by smoothing
+in time. Their different spatial arguments supply the hypotheses for
+that last step.
+
+\subsection{The direct proof through the spatial domain}
+
+Consider first a positive deficiency vector, an element $u\in D(A)$
+with $Au=iu$. Near the $j$th knot the release uses the precise condition
+\begin{equation}
+  \int_{\{0<R_j<\rho/2\}} |u|^2 R_j^{-1}\,\dd x\,\dd w\,\dd y<\infty .
+  \label{eq:knot-mass}
 \end{equation}
-Thus $f_1=yR$ and $f_2=y(\rho^2+\tfrac43y^2)=y(r^2+\tfrac13y^2)$. The reconstruction
-of $(U_1,z)$ is the \emph{charge-one knot model}
-\begin{equation}\label{eq:seed}
-A=\bT\,\frac{w\,\dd x-x\,\dd w}{R^2},\qquad
-\Phi_t=\Bigl(\frac1y+\frac y{R^2}\Bigr)\bT,\qquad
-\Phi_x=\frac{x\bX+w\bY}{Ry},\qquad \Phi_w=\frac{-w\bX+x\bY}{Ry}.
+To obtain it, the angular graph on the physical hemisphere supplies the
+gap $\frac34\|z\|\le\|Bz\|$ on its represented core and a Hardy bound
+for the inverse-height norm. The gap is transported from the angular
+modes by graph density. Extend the Hardy bound to the closed angular
+graph, then shrink the physical knot radius until the radial multiplier
+has relative graph bound $1/8$. In polar coordinates the right side of
+the adjoint equation for this vector is $i$ times its radial field. The
+closed weak identity and the radial inverse-mass estimate give
+\eqref{eq:knot-mass} in the physical measure. Applying the construction
+at both knots and taking the smaller radius gives the two bounds
+simultaneously. These steps are \id{Input2BandTransfer.original_core_gap}
+and \id{Input2KnotRecovery.mass_from_angular}.
+
+The two mass bounds justify the diagonal Green identity
+$\langle Au,u\rangle=\langle u,Au\rangle$. Substituting $Au=iu$ forces
+$\|u\|^2=0$. Complex conjugation interchanges the two deficiency
+equations, so the negative deficiency space vanishes as well. The domain
+criterion supplies a self-adjoint realization extending $T$ with domain
+equal to $D(A)$. Hence $A$ is symmetric on its domain. The formal result
+\id{Input2Unconditional.domain} is the statement historically called
+\emph{hDOM}.
+
+\subsection{The curvature proof on the adjoint graph}
+
+Here take an arbitrary $u\in D(A)$. Both its radial field and the radial
+field of $Au$ are in $L^2$. The curvature proof uses the latter as the
+forcing in the radial estimate. This gives \eqref{eq:knot-mass} for
+\emph{all} adjoint vectors on a common small radius at each fixed knot.
+Again take the smaller of the two radii and apply the diagonal Green
+identity. Polarizing that identity at $u+v$ and $u+iv$ gives
+$\langle Au,v\rangle=\langle u,Av\rangle$ on $D(A)$. For $x,Ax\in D(A)$
+it follows in particular that
+\begin{equation}
+   \|Ax\|^2+\operatorname{Re}\langle x,A^2x\rangle\ge0 .
+   \label{eq:accel}
 \end{equation}
-Along the strand $\{x=w=0\}$ it has the knot singularity of \cite{MW20}; on the
-ordinary boundary $y\to0$ away from the strand it tends to the Nahm pole
-$\Phi\sim(\bT\,\dd t+\bX'\dd x+\bY'\dd w)/y$ in a frame rotated by $\arg z$. The
-reconstruction of $(U_N,z^N)$ is the charge-$N$ model. The ordinary Nahm pole itself
-corresponds to $P=1$, $U=\log y$.
+The curvature endpoint uses exactly this inequality, called
+\id{Acceleration}. Its proof is \id{KWAdjointCurvature.physical_acceleration}.
+The two source arguments use different right sides in the radial
+equation. On the direct route it is $iu$ for a deficiency vector.
+The curvature argument handles general $Au$.
 
-The fields \eqref{eq:seed} are the seed in which Import I1 is applied. The published
-displays of \cite{MW20} contain two sign inconsistencies between the invariant and the
-component forms of the gauge condition; the seed \eqref{eq:seed} is the constant
-conjugate, by $\bigl(\begin{smallmatrix}0&i\\ i&0\end{smallmatrix}\bigr)$, of the
-\emph{coherent} form in which the component gauge of \cite{MW20}, display (3.2), and
-the real-gauge calculation (4.19) agree. We use I1 only in that coherent form.
+\subsection{The shared time argument}\label{sec:time}
 
-\subsection{Boundary conditions and the notion of solution}
-
-We say that a smooth solution of \eqref{eq:KW} on $\Hp$ \emph{has Nahm-pole boundary
-condition with charge-one knots along a smooth curve $K\subset\partial\Hp$} if, near
-each point of $\partial\Hp\setminus K$, $y\Phi$ tends to the ordinary Nahm triple in a
-smooth frame and $yA\to0$; and near $K$ the fields are asymptotic to
-\eqref{eq:seed} transported along $K$. The precise weighted-space meaning of
-\emph{asymptotic} is the one produced by our constructions (see Theorem~\ref{thm:twobends} for two strands); it is stronger than an energy statement and includes
-polyhomogeneous expansions where Import I2 applies. The interior bundle is the trivial
-$SU(2)$ bundle; the boundary lift of the adjoint data is the one inherited from the
-model, whose holonomy around a fixed meridian of a charge-one strand is $-I$.
-
-\subsection{Energy spaces and the background gauge}\label{sec:spaces}
-
-All corrections are pairs $u=(a,b)$ of $\su$-valued one-forms, $24$ real components in
-four dimensions. The \emph{homogeneous energy spaces} are
-\begin{equation}\label{eq:E}
-\E_n=\overline{C^\infty_c\bigl(\R^n_+;\R^{24}\bigr)}^{\;\norm{u}_{\E_n}},\qquad
-\norm u_{\E_n}^2=\norm{\nabla u}_2^2+\norm{u/y}_2^2,\qquad n=3,4 .
-\end{equation}
-By the Hardy inequality in $y$ and Sobolev embedding, $\E_4$ is the homogeneous
-Dirichlet $H^1$ space and embeds in $L^4$; no unweighted $L^2$ condition is imposed.
-This is deliberate: the operators below have continuous spectrum through zero on
-$L^2$, and $\E_n$ is the space on which they are invertible (Remark~\ref{rem:92}).
-
-Given background fields $\Psi=(A,\Phi)$ we use the \emph{component background gauge}
-\begin{equation}\label{eq:gauge}
-S_\Psi(a,b)=\sum_i\bigl(D_ia_i+[\Phi_i,b_i]\bigr)
-\end{equation}
-and the \emph{augmented} operator $\mathcal L_\Psi u=\bigl(\text{linearised
-\eqref{eq:KW}},\,S_\Psi u\bigr)$, with eight $\su$-valued output rows. A constant
-orthogonal signed permutation of the outputs puts it in the form
-$D=\partial_t+H$, with $H$ a formally symmetric first-order transverse operator; its
-three derivative matrices $K_j$ and four Higgs matrices $N_a$ are real skew and satisfy
-the Clifford relations. These algebraic facts are machine-checked.
-
-\subsection{Notation for the two-strand background}
-
-For $a>0$ and $P=z^2-a^2$ we write $R_\pm=\sqrt{\abs{z\mp a}^2+y^2}$, $D=R_+R_-$,
-$d(z)=\min(\abs{z-a},\abs{z+a})$, and $U_P$ for the scalar background of
-Theorem~\ref{thm:scalar}. The reconstructed fields are $\Psi_P=(A_P,\Phi_P)$.
-
-\section{Scalar backgrounds for a positive divisor}\label{sec:scalar}
-
-Throughout this section $P(z)=\prod_{i=1}^N(z-p_i)$ is monic of degree $N\ge1$ with
-roots $p_1,\dots,p_N\in\C$, repetitions allowed, and
+Fix a real $\kappa\in C^\infty_c(\R)$ and form
+$\Gamma(t)=\int \kappa(t-s)g(s)\,\dd s$. Differentiating the kernel gives
+two derivatives of $\Gamma$. The weak identity first applied to $\kappa$
+and then to $\kappa'$ puts $\Gamma,\Gamma'$ in $D(A)$ with
+$A\Gamma=\Gamma'$ and $A\Gamma'=\Gamma''$. Put $F(t)=\|\Gamma(t)\|^2$.
+Then
 \[
-R_i=\sqrt{\abs{z-p_i}^2+y^2},\qquad
-\mathcal F(u)=\Lap u+\abs P^2e^{-2u}.
+ F'=2\operatorname{Re}\langle\Gamma,\Gamma'\rangle,\qquad
+ F''=2\bigl(\|\Gamma'\|^2+
+               \operatorname{Re}\langle\Gamma,\Gamma''\rangle\bigr).
 \]
-A smooth $u$ on $X$ is a \emph{subsolution} if $\mathcal F(u)\ge0$ and a
-\emph{supersolution} if $\mathcal F(u)\le0$; since $u\mapsto\abs P^2e^{-2u}$ is
-decreasing, the comparison principle holds in the usual direction.
+The direct proof uses symmetry on $D(A)$ to get the identity
+$F''=4\|\Gamma'\|^2$. The curvature proof applies \eqref{eq:accel} to get
+$F''\ge0$. In both cases $F'$ is monotone. Moreover $F\ge0$ and $F$ is
+integrable because convolution with the fixed compact kernel preserves
+$L^2$. A positive derivative anywhere would force at least linear growth
+to the right. A negative derivative would force at least linear growth
+to the left. Thus $F$ is constant, and integrability forces this constant
+to be zero. It follows that $\kappa*g=0$ for every smooth compact kernel,
+so $g=0$ almost everywhere and $f=0$.
 
-\subsection{Two explicit barriers}
+This proves the second input, \id{StaticZeroAnnihilator}, on both routes.
+The direct consumer calls
+\id{Input2WeakSolutionZero024.weak_solution_eq_zero_of_adjoint_symm}.
+The curvature consumer calls \id{KWAdjointCurvature.weak_zero} through
+\id{annihilator_of_acceleration}. This is the time argument used in the
+two released endpoints.
 
-\begin{definition}
+\section{A weighted inverse and a weak correction}\label{sec:weak}
+
+At weight zero we now have the three clauses of \id{INV}: $C_0>0$,
+Proposition~\ref{prop:core}, and zero annihilator. Let $\mathcal G_0$ be
+the closure of the pairs $(v,Dv)$ in the product of the energy space and
+the output $L^2$ space. Its output projection has dense range by the
+annihilator result. Given a convergent sequence of outputs, coercivity
+makes the corresponding inputs Cauchy. Closedness then puts the limit
+pair in $\mathcal G_0$. Surjectivity follows, and coercivity on differences
+gives a unique input for each output. In this way \id{static_graph_inverse}
+constructs a bounded linear inverse with norm at most $C_0$ and with
+each solution pair in the closure of the actual core graph.
+
+Use the scalar Schauder and knot estimates to upgrade the scalar data at
+$\beta=7/4$. Before choosing a bend, set
 \[
-L_P=\log\Bigl(y\prod_{i=1}^NR_i\Bigr),\qquad
-f_P=\frac y2\int_{-1}^{1}\prod_{i=1}^N(R_i+\tau y)\,\dd\tau,\qquad
-W_P=\log f_P .
+ \nu=\min\{1/8,\ (\beta-3/2)/2,\ 1/(4(C_0+1))\}.
 \]
-\end{definition}
+Thus $0<\nu<1/4$, $3/2+\nu<\beta$, and $C_0|\nu|\le1/2$.
+In the normalized unweighted space the change of weight is a bounded
+perturbation of norm at most $|\nu|$. The inverse perturbation estimate
+gives surjectivity on the weighted closed graph. If a vector annihilates
+every weighted core output, approximate its solution pair by core pairs
+and pass to the limit in the pairing. The vector is orthogonal to itself.
+Together with the weighted coercivity bound
+$C_0/(1-C_0|\nu|)\le2C_0$, this proves \id{INV_from_zero}.
+Write $C_i=2C_0$ for the resulting weighted constant.
 
-For $N=1$, $f_P=yR_1$ and $L_P=W_P=U_1$ is the exact solution. For $N=2$,
-$f_P=y(R_1R_2+y^2/3)$. When all roots coincide at $0$, $f_P=f_N$ of \eqref{eq:UN}.
-
-\begin{proposition}[barrier identities]\label{prop:barriers}
-\Uncond{} Put $t_i=y^2/R_i^2\in(0,1]$.
-\begin{enumerate}
-\item[(a)] $\displaystyle \mathcal F(L_P)=\frac1{y^2}\Bigl[-1+\sum_it_i+\prod_i(1-t_i)\Bigr]$,
-which is $0$ for $N=1$ and strictly positive for $N\ge2$. For $N=2$ it equals
-$y^2/(R_1R_2)^2$.
-\item[(b)] With $f=f_P$ regarded as a polynomial in the formal variables $R_1,\dots,R_N,y$
-and $f_i=\partial f/\partial R_i$, $f_{ij}=\partial^2f/\partial R_i\partial R_j$,
-\begin{equation}\label{eq:pair}
-f\,\Lap f-\abs{\nabla f}^2+\abs P^2
-=-\sum_{i<j}\frac{f f_{ij}-f_if_j}{R_iR_j}\Bigl[(R_i-R_j)^2+\abs{p_i-p_j}^2\Bigr],
-\end{equation}
-and $ff_{ij}-f_if_j=y^4(a_{ij}c_{ij}-b_{ij}^2)>0$, where $a_{ij},b_{ij},c_{ij}$ are the
-averages of $1,\tau,\tau^2$ against the positive measure
-$\tfrac12\prod_{k\ne i,j}(R_k+\tau y)\,\dd\tau$ on $(-1,1)$. Hence
-$\mathcal F(W_P)=f^{-2}\bigl(f\Lap f-\abs{\nabla f}^2+\abs P^2\bigr)\le0$, with strict
-inequality at every point of $X$ unless all roots coincide.
-\item[(c)] $\displaystyle 1\le\frac{f_P}{y\prod_iR_i}\le\frac{2^N}{N+1}$; in particular $L_P\le W_P$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-(a) In three dimensions $\Lap\log y=-y^{-2}$ and $\Lap\log R_i=R_i^{-2}$, while
+For a sufficiently small bend $s$, let $e_s$ be its forcing, $Q_s$ the
+quadratic term and $G_s$ the inverse including the bent linear
+perturbation. The realized estimates give
 \[
-\abs P^2e^{-2L_P}=y^{-2}\prod_i(1-t_i).
+ \|e_s\|\le C_f\amp,\qquad
+ \|Q_s(X,Y)\|\le K\|X\|\|Y\|,\qquad \|G_s\|\le 2C_i .
 \]
-Writing $g_N$ for the bracket, $g_1=0$, $g_2=t_1t_2$, and
+They act on the weighted energy completion and the physical output
+represented in its normalized coordinates. The correction equation is
+$X=G_s(-e_s-Q_s(X,X))$. Fix $r=1/(4(2C_iK+1))$ and choose the amplitude
+cutoff so that $2C_i C_f\amp\le r/2$. The map takes the closed $r$-ball
+to itself, and the difference of its quadratic terms gives Lipschitz
+constant at most $2(2C_i)Kr\le1/2$. Its fixed point satisfies
 \[
-g_{N+1}=g_N+t_{N+1}\Bigl(1-\prod_{i\le N}(1-t_i)\Bigr)\ge g_N.
+  \|X\|\le 2(2C_i)\|e_s\|\le M\amp,\qquad M=4C_iC_f .
 \]
+\id{KWA3GraphContraction.graph_solution} puts the fixed point back in the
+closed graph with the forcing, quadratic and linear perturbation terms.
+The realization theorem turns that membership into the weak KW equation
+for this $X$. Together with small-bend geometry this gives
+\id{KWA3WeakExistence.conditional_weak_solution}. Its conditional
+inverse and scalar arguments have now both been supplied.
 
-(b) Differentiate the endpoint formula: $f_y=\tfrac12(K_++K_-)$ and
-$\sum_if_i=\tfrac12(K_+-K_-)$ with $K_\pm=\prod_i(R_i\pm y)$, so
-$f_y^2-(\sum_if_i)^2=\prod_i(R_i^2-y^2)=\abs P^2$; the chain rule with $f_{ii}=0$ and
-the exact identity $\nabla R_i\cdot\nabla R_j=1+\bigl[(R_i-R_j)^2-\abs{p_i-p_j}^2\bigr]
-/(2R_iR_j)$, together with Euler's identities for the homogeneous $f$, give
-\eqref{eq:pair}. The variance form follows from the polynomial structure of $f$ in
-$R_i,R_j$. Positivity holds because $\tau$ is nonconstant on $(-1,1)$.
+\section{One smooth representative and five limits}\label{sec:regular}
 
-(c) Expand $\tfrac12\int_{-1}^1\prod_i(1+\tau y/R_i)\,\dd\tau$; only the even elementary
-symmetric functions of the $y/R_i\in(0,1]$ survive with positive coefficients, so
-the quotient is at least $1$ and at most $\tfrac12\int_{-1}^1(1+\tau)^N\dd\tau
-=2^N/(N+1)$.
-\end{proof}
-
-\subsection{Existence, uniqueness and asymptotics}
-
-\begin{theorem}[scalar backgrounds]\label{thm:scalar}
-\Uncond{} There is a unique smooth $U_P$ on $X$ such that
-\begin{enumerate}
-\item[(i)] $\Lap U_P+\abs P^2e^{-2U_P}=0$;
-\item[(ii)] $L_P\le U_P\le W_P$ on $X$.
-\end{enumerate}
-It has the following properties.
-\begin{enumerate}
-\item[(iii)] (amplitude bracket) $0\le U_P-L_P\le\log\frac{2^N}{N+1}$.
-\item[(iv)] (ordinary boundary) $U_P-\log(y\abs P)\to0$ as $y\to0$, locally uniformly on
-$\C\setminus\{p_1,\dots,p_N\}$.
-\item[(v)] (knots) If $p$ is a simple root then, with $R_p=\sqrt{\abs{z-p}^2+y^2}$,
-$U_P=\log(yR_p)+\log\abs{P'(p)}+O(R_p)$ as $R_p\to0$, uniformly over the half-ball.
-\item[(vi)] (transverse infinity) Let $b>0$ with $\abs{p_i}\le b/2$ for all $i$. Then for
-$r\ge b$, with $s=y/r$,
+The target asks for a smooth physical correction. Here $X$ is still an
+element of a completion. \id{KWA3BranchGood.branch_good_from_named_inputs}
+starts by intersecting the small-amplitude cutoffs needed for smoothing,
+local H\"older control, the ordinary trace and realization.
+At the chosen $s$ it takes a smooth representative $v$ of the weak field.
+The interior smoothing and local estimates give the KW equations for the
+corrected pair, the gauge for $v$, its core approximations, and the bound
 \[
-0\le W_P-U_P\le C_N\Bigl(\frac br\Bigr)^2s\Bigl(1+\log\frac rb\Bigr),
-\qquad
-\abs{W_P-U_N}\le C_N\frac br\quad(r\ge2b),
+ E(\widetilde v)+E_\nu(\widetilde v)\le(2+\nu)\|X\|.
 \]
-so $\abs{U_P-U_N}\le C_N\,b/r$; if moreover $\sum_ip_i=0$ the second bound improves
-to $C_N(b/r)^2$. The constants depend only on $N$.
-\item[(vii)] (uniqueness class) $U_P$ is the unique smooth solution of (i) with
-$\sup_X\abs{U-L_P}<\infty$ and property (iv).
-\end{enumerate}
-\end{theorem}
+In particular the unweighted energy is finite. The gauge and equations
+give zero augmented residual on the half-space, a hypothesis used below.
 
-He and Mazzeo constructed these diagonal polynomial backgrounds and proved uniqueness
-in their model-asymptotic scalar class \cite[Theorem 1.2 and Section 6]{HM19}; in their
-equation (67) the scalar is $v=-U$ and $p=P$. The proof below uses only the barriers and
-classical bounded-domain elliptic theory, so it is independent of that specialised
-existence theorem, and it produces the explicit constants. Its uniqueness class (vii)
-is the bounded, ordinary-normalised class, which is larger than the model-asymptotic
-class of \cite{HM19}; the comparison argument is that of the project note 025.
+\paragraph{Limits obtained at the first regularity step.}
+O1 is locally uniform convergence of $y\Phi$ and $yA$ in the prescribed
+ordinary frame to the specified triple and zero. K1 says that the
+difference from the charge-one model, multiplied by $y$, vanishes
+uniformly on each entire knot hemisphere over bounded longitudinal
+intervals. E1 is a uniform height-weighted limit relative to the static
+background as the spacetime radius tends to infinity. The entry theorem
+returns these three statements on the physical representative, along
+with local H\"older control of its normalized correction at initial
+ordinary weight $-1+\nu$.
 
-\begin{proof}
-\emph{Step 1: bounded domains.} Let $\Omega_n$ be a smooth bounded domain with
-$\{\abs q<n,\ y>2/n\}\subset\Omega_n\subset\{\abs q<n+1,\ y>1/n\}$; the $\Omega_n$
-need not be nested, only eventually contain every compact subset of $X$. On the closed
-domain $\overline\Omega_n$ the barriers are smooth, the function $h(q,u)=\abs P^2e^{-2u}$
-is smooth, and on the compact interval $[\min_{\overline\Omega_n}L_P,\max_{\overline
-\Omega_n}W_P]$ it is bounded together with $\partial_uh$. Since $L_P\le W_P$ are ordered
-sub- and supersolutions (Proposition~\ref{prop:barriers}) and the data $L_P|_{\partial
-\Omega_n}$ lie between them, the monotone iteration method (Sattinger \cite{Sat72};
-see also Amann \cite{Ama76}) produces a classical solution $u_n$ of $\Lap u_n+h(q,u_n)
-=0$ on $\Omega_n$ with $u_n=L_P$ on $\partial\Omega_n$ and $L_P\le u_n\le W_P$. We
-record the construction, since only classical bounded-domain results are used: choose
-$\lambda_n\ge\sup_{\overline\Omega_n}2\abs P^2e^{-2L_P}$, so that $g(u)=-h(q,u)-
-\lambda_nu$ is nonincreasing on the bracket; define $Tu$ as the classical solution of
-$(\Lap-\lambda_n)Tu=g(u)$ with boundary data $L_P$ (Dirichlet solvability on a smooth
-bounded domain, \cite[Theorem 6.14]{GT}). The inverse of $\Lap-\lambda_n$ with
-Dirichlet data reverses order, so $T$ preserves order; $L_P\le TL_P$ because $L_P$ is a
-subsolution, and $TW_P\le W_P$ because $W_P$ is a supersolution. The sequence $u^{(0)}
-=L_P$, $u^{(k+1)}=Tu^{(k)}$ is nondecreasing and bounded by $W_P$; interior elliptic
-estimates and compactness pass to the limit, which is a classical solution.
+\paragraph{Input 3 and the unscaled trace.}
+A quantity of order $y^{-1+\nu}$ disappears after multiplication by $y$
+but may diverge by itself. The tangential connection in O2 needs an
+unscaled limit. On a patch separated by positive distance from the
+forcing, \id{Input3SeparatedSource.local_rows} bounds the localized
+source contribution and the remote jump contribution on one common
+tail of truncations. Bounds for the masked fields and their derivatives
+give local state bounds by the mean-value estimate on balls inside the
+separation region. \id{Input3MaskedJets.ordinary_of_rows} transfers these
+to the all-period calculus. Thus \id{ordinary_calculus} supplies a fixed
+Green map and remainder for the specified patch family at the admissible
+weight. The same two maps are used at every step of that finite iteration.
 
-\emph{Step 2: compactness.} Fix nested relatively compact open sets $K'\Subset K
-\Subset X$. For $n$ large, $K\subset\Omega_n$, $\abs{u_n}\le C_K$ on $K$ by (ii), and
-$\abs{h(q,u_n)}\le\abs P^2e^{-2L_P}\le y^{-2}\le C_K$ because $\abs{z-p_i}\le R_i$.
-Interior $W^{2,p}$ estimates with $p>3$ \cite[Theorem 9.11]{GT} give uniform
-$W^{2,p}(K')$ bounds, hence uniform $C^{1,\alpha}(K')$ bounds by Sobolev embedding;
-then $h(q,u_n)$ is uniformly $C^{0,\alpha}$ and interior Schauder estimates
-\cite[Theorem 6.2]{GT} give uniform $C^{2,\alpha}$ bounds on a further subset, and by
-bootstrapping uniform $C^{k,\alpha}$ bounds for every $k$. Arzel\`a--Ascoli and a
-diagonal argument over an exhaustion of $X$ yield a subsequence converging in
-$C^2_{\mathrm{loc}}(X)$ to a smooth solution $U_P$ of (i) with $L_P\le U_P\le W_P$.
-No statement about the singular boundary $y=0$ is used or made in this step.
+In the localized equation the source from the approximation, the
+quadratic term, the change of background and the cutoff have respective
+weights $\beta-2,2b,b+\beta-1,b$ when the current weight is $b$.
+The mapping estimates improve $b$ to $\min(1/2,2b+1)$. Starting at
+$b_0=-1+\nu$ gives $b_n=\min(1/2,-1+2^n\nu)$. Since $\nu>0$, the
+finite iteration reaches $1/2$. This is
+\id{KWA3TransportedOrdinaryIteration.small_actual_transported_half_order}, applied to the normalized physical correction. Transport back through the collar coordinates and their Jacobian bounds
+the physical tangential correction by $C_K\sqrt y$ on each compact
+ordinary set $K$. Its unscaled trace is therefore zero. The approximation
+has its own tangential trace, the prescribed connection $B_s$.
+Adding these two limits proves O2 for the corrected connection.
 
-\emph{Step 3: properties.} (iii) is Proposition~\ref{prop:barriers}(c). For (iv), on a
-compact $K\subset\C\setminus\{p_i\}$ and $y\to0$,
-$L_P-\log(y\abs P)=\tfrac12\sum_i\log(1+y^2/\abs{z-p_i}^2)\to0$ uniformly, and
-$0\le W_P-L_P=\log\bigl(f_P/(y\prod R_i)\bigr)\le\log\tfrac12\int_{-1}^1\prod_i(1+\tau
-y/R_i)\dd\tau\to0$ uniformly since $y/R_i\le y/\abs{z-p_i}\to0$; (ii) squeezes $U_P$.
-For (v), near a simple root $p$ one has $R_i=\abs{p-p_i}+O(R_p)$ for $i\ne p$, so
-$L_P=\log(yR_p)+\log\abs{P'(p)}+O(R_p)$. In the expansion of $f_P/(y\prod R_i)-1$ in
-even elementary symmetric functions of the variables $y/R_i$, only the single factor
-$y/R_p$ can be of order one, while $y/R_i=O(y)$ for $i\ne p$; every nonconstant even
-monomial has degree at least two and therefore contains at least one factor $O(y)$.
-Hence $f_P/(y\prod R_i)-1=O(y)$ and, since $y\le R_p$, $W_P-L_P=O(R_p)$ uniformly over
-the small half-ball, with constants depending on the root configuration; (ii) gives (v).
+Restricting that convergence to each segment of a fixed ordinary loop
+gives the trace clause of H1. The bent monodromy theorem gives the
+parallel lift of the limiting connection, whose terminal sign is
+$(-I)^n$ for the integer phase winding $n$. Both clauses concern the
+same loop. Finally \id{small_actual_good_of_same_representative}
+combines O1, O2, K1, H1 and E1 with the equations, gauge, energy and two
+core approximations for the same $v$. In the notation of the target this
+is $\mathsf{Good}\ d\ \nu\ ((2+\nu)M)\ s\ v$.
 
-For (vi), the first inequality is a comparison argument using the pair identity: with
-$e=W_P-U_P\ge0$ one has $(-\Lap+c)e=\varrho$, where $c=2\abs P^2\int_0^1e^{-2(U_P+\theta
-e)}\dd\theta\ge0$ and $\varrho=-\mathcal F(W_P)\ge0$; by \eqref{eq:pair} and the
-variance bound $(ff_{ij}-f_if_j)/f^2\le y^2/(R_i^2R_j^2)$,
+\begin{figure}[ht]
+\centering\includegraphics[width=.69\linewidth]{correction-budget.png}
+\caption{The shaded triangle illustrates \eqref{eq:budget} below a linear
+ceiling. The strict bend cutoff excludes the right edge. The fixed
+competitor radius bounds unweighted energy. The graph depicts admissible
+bounds on schematic scales.}
+\end{figure}
+
+\section{Physical uniqueness and the two endpoints}\label{sec:finish}
+
+A competitor is any smooth correction in the unweighted energy ball
+satisfying the physical equations and gauge. Two such fields can be
+compared without first exhibiting them as fixed points in the weighted
+ball. The formal proofs make this comparison in two ways.
+
+\paragraph{Direct uniqueness.}
+Align both competitors using the same small-bend diffeomorphism. Their
+augmented residuals vanish and their aligned fields have finite
+unweighted energy. The static difference identity represents their
+difference on the closed graph with the linear perturbation and the
+difference of the quadratic terms. Writing $Y_1,Y_2$ for their energy
+representatives, bilinearity bounds the latter difference by a constant
+times $(\|Y_1\|+\|Y_2\|)\|Y_1-Y_2\|$. Unweighted coercivity absorbs this
+and the small linear perturbation after the radius and amplitude cutoff
+are chosen sufficiently small. Thus $Y_1=Y_2$. Equality of the
+represented fields and smoothness yield pointwise agreement in the
+interior. The inverse alignment takes this agreement back to physical
+coordinates. The two declarations are \id{uniform_actual_aligned_uniqueness}
+and \id{KWA3PhysicalUnique.uniform_physical_unique}.
+
+\paragraph{Uniqueness from stability.}
+Let $\mathcal R_s(u)$ be the pullback of the physical augmented residual
+by the alignment, including transport of its output components.
+\id{KWNonlinearStability.physical} proves that for all smooth trial pairs
+in one sufficiently small unweighted ball their residual difference is
+in $L^2$ and
 \[
-0\le\varrho\le2\sum_{i<j}\frac{\abs{p_i-p_j}^2y^2}{R_i^3R_j^3}\le64N(N-1)\,
-\frac{b^2y^2}{r^6}\qquad(r\ge b),
+ E(\widetilde u-\widetilde v)
+ \le L\|\mathcal R_s(u)-\mathcal R_s(v)\|_2 .
 \]
-using $R_i\ge r/2$ there. Since $-\Lap(yr^{-3}\log(r/b))=3y/r^5$ and $yr^{-3}$ is
-harmonic, the barrier $B=C_{\log}b^2yr^{-3}(1+\log(r/b))$ with
-$C_{\log}=\max\bigl(2N,\tfrac{64N(N-1)}{3}\bigr)$ satisfies $(-\Lap+c)B\ge\varrho$ on
-$r\ge b$ and dominates $e\le\sum_i\log(1+y/R_i)\le2Ny/r$ on $r=b$; both $e$ and $B$
-tend to zero at the ordinary boundary off the roots, and the exterior comparison is
-closed at infinity by subtracting a multiple of the harmonic measure of the outer
-hemisphere of a large half-ball and letting its radius tend to infinity (as in Step~4
-below). This gives the first bound with the constant $C_{\log}$.
+It obtains this estimate for the aligned fields and identifies their
+outputs with the pulled-back physical residuals. Equal augmented sources
+give equal energy representatives and hence physical agreement. For
+competitors, both sources are zero because both fields solve KW in the
+specified gauge. \id{unique_of_stability} gives the uniqueness clause of
+the curvature route. Comparing an arbitrary smooth trial correction
+with the constructed good solution $w$ leaves only
+$L\|\mathcal R_s(u)\|_2$ on the right. After shrinking to a common radius
+and amplitude cutoff, \id{KWReferenceCurvature.reference_with_error}
+records this additional conclusion at its chosen reference datum.
 
-For the second inequality use a uniform logarithmic differentiation. Let $p_i(t)=tp_i$,
-$R_i(t)=\sqrt{\abs{z-tp_i}^2+y^2}$, and $W_{tP}$ the upper barrier built from the roots
-$tp_i$ (not the barrier of the polynomial $tP$), so $W_{0P}=U_N$ and $W_{1P}=W_P$. The
-positive polynomial $f$ is multi-affine in the $R_i$, hence $0\le\partial_{R_i}\log f
-\le1/R_i$; for $r\ge b$ one has $R_i(t)\ge r/2$ and $\abs{R_i'(t)}\le\abs{p_i}$, so
+\paragraph{Quantifiers and conclusion.}
+On either route take its uniqueness radius $r_0>0$, its uniqueness
+cutoff $\rho_u$, and the weak-existence and regularity cutoffs $\rho_w$
+and $\rho_b$. Set
 \[
-\Bigl|\frac{d}{dt}W_{tP}\Bigr|\le\sum_i\frac{\abs{p_i}}{R_i(t)}\le\frac{Nb}{r},
-\qquad\text{hence}\qquad \abs{W_P-U_N}\le\frac{Nb}{r}\quad(r\ge b),
+ C=(2+\nu)M,\qquad
+ \rho_0=\min\{\rho_w,\rho_b,\rho_u,r_0/(C+1)\}.
 \]
-uniformly as $y/r\to0$. If $\sum_ip_i=0$ then $\frac{d}{dt}W_{tP}|_{t=0}=0$ and the
-same multi-affine structure gives $\abs{\frac{d^2}{dt^2}W_{tP}}\le4(N+1)\sum_i\abs{p_i}^2
-/r^2$, whence $\abs{W_P-U_N}\le2(N+1)\sum_i\abs{p_i}^2/r^2\le N(N+1)b^2/(2r^2)$
-(this is the argument of the project note 026 on centred aggregates). Combining the two
-inequalities and enlarging the constant, $\abs{U_P-U_N}\le C_N\,b/r$ on $r\ge b$, since
-$(b/r)^2(1+\log(r/b))\le b/r$ there.
-
-\emph{Step 4: uniqueness.} Let $U$ be another solution of (i) with $\abs{U-L_P}\le M$ and
-(iv), and put $\eta=U-U_P$. Then $(-\Lap+c)\eta=0$ with a nonnegative mean-value
-coefficient $c$, $\abs\eta\le M'$, and $\eta\to0$ at the ordinary boundary locally
-uniformly off the roots. For $R$ large let $H_R$ be the harmonic measure of the curved
-part of the upper half-ball of radius $R$ (the odd Poisson extension of $\pm1$), so
-$0\le H_R\le1$, $H_R=1$ on the hemisphere, $H_R=0$ on the flat disc, and $H_R(q)\to0$
-for fixed $q$ as $R\to\infty$. Compare $\pm\eta$ with $M'H_R+\varepsilon\sum_jR_j^{-1}$
-on the half-ball minus small half-balls of radius $\delta$ around the roots and above a
-flat cutoff height $\theta$: each term is a nonnegative supersolution of $-\Lap+c$; on
-the hemisphere $\pm\eta\le M'=M'H_R$ (choose $R$ so that no root lies on the equatorial
-rim, where the local ordinary convergence controls $\eta$); on the flat cutoff and at
-the rim $\pm\eta$ is small by (iv) once $\theta$ is small, locally uniformly on the
-compact root-free set; and on the small spheres $\varepsilon/\delta\ge M'$ dominates.
-Apply the bounded-domain maximum principle, then let $\theta\to0$ and $\delta\to0$ at
-fixed $\varepsilon,R$, then $\varepsilon\to0$, then $R\to\infty$, using $H_R(q)\to0$ at
-each fixed $q$. This gives $\eta\le0$ and $\eta\ge0$ and requires no decay of the
-competing solution at infinity. This proves (vii), and uniqueness of $U_P$ subject to
-(ii) is the special case $M=\log\frac{2^N}{N+1}$.
-\end{proof}
-
-\begin{remark}
-The monotone-iteration step uses only that $u\mapsto\abs P^2e^{-2u}$ is smooth and
-that the barriers are smooth on $\{y>0\}$; the singular boundary $y=0$ never enters,
-because the bracket (ii) transfers all boundary information. This is why the
-existence proof is short. The price is that (ii) is the only information at the
-boundary; the quantitative rates (v), (vi) and the collar estimate below are separate
-comparison arguments, each again using only (i), (iii) and (iv).
-\end{remark}
-
-\subsection{Two roots: sharp bracket and explicit field bounds}
-
-\begin{theorem}[explicit two-root bracket]\label{thm:bracket}
-\Uncond{} Let $P=z^2-a^2$, $a>0$, $D=R_+R_-$, $U=U_P$. Then on $X$
-\begin{equation}\label{eq:bracket}
-\log(yD)<U<\log\bigl(y(D+\tfrac13y^2)\bigr),\qquad
-0<U-\log(yD)<\log\Bigl(1+\frac{y^2}{3D}\Bigr)\le\log\frac43 ,
-\end{equation}
-the constant $\log\frac43$ being the supremum of $U-\log(yD)$ (approached along the
-polar ray). Moreover
-\begin{equation}\label{eq:gradU}
-y\abs{\nabla U}\le G:=\tfrac92+3\log\tfrac43<5.364,\qquad y\abs P e^{-U}\le1,
-\end{equation}
-Consequently, for the reconstructed background $\Psi_P$ in the orthonormal frame
-\eqref{eq:TXY},
-\[
-\begin{aligned}
-y\sqrt{\abs{A_P}^2+\abs{\Phi_P}^2}&\le\sqrt{G^2+2},\\
-y\bigl(\abs{A_P}+\abs{\Phi_P}\bigr)&\le\sqrt{2G^2+4}.
-\end{aligned}
-\]
-\end{theorem}
-
-\begin{proof}
-With $V_k=D+ky^2$ and $U_k=\log(yV_k)$, the distance identities $\abs{\nabla D}^2=4r^2$,
-$\Lap D=(6r^2+2a^2)/D$, $\abs P^2=D^2-2(r^2+a^2)y^2+y^4$ give the exact residual
-\begin{equation}\label{eq:resk}
-y^2V_k^2\,\mathcal F(U_k)=y^4\Bigl[1-3k^2-2k\,\frac{r^2+3a^2}{D}\Bigr],
-\end{equation}
-so $\mathcal F(U_0)=y^2/D^2>0$ and, since $D<r^2+3a^2$, $\mathcal F(U_{1/3})<0$.
-Strictness in \eqref{eq:bracket} is the strong maximum principle applied to the
-comparison of Theorem~\ref{thm:scalar}(ii), the boundary parts being handled as in
-Step~4 above (the end uses $\abs{D-r^2}\le a^2$ and (vi)). The coefficient $1/3$ is
-forced: at infinity $(r^2+3a^2)/D\to1$ and the bracket in \eqref{eq:resk} becomes
-$(1+k)(1-3k)$, so no $k<1/3$ gives a supersolution. On the polar ray $D=y^2+a^2$ and
-$U_2=\log(4y^3/3)$, so $U-\log(yD)\to\log\frac43$ by (vi).
-
-For \eqref{eq:gradU}, $g=U-\log(yD)\in[0,\log\frac43]$ satisfies
-$\Lap g=\abs P^2(y^2D^2)^{-1}(1-e^{-2g})-y^2/D^2$, both terms lying in $[0,y^{-2}]$, so
-$\abs{\Lap g}\le y^{-2}$. On the ball of radius $y_0/2$ about a point of height $y_0$,
-rescaled to the unit ball, the interior Poisson and Green representations give
-$\abs{\nabla v(0)}\le3\norm v_\infty+\tfrac34\norm{\Lap v}_\infty$ (the constants are
-the integrals of the Poisson-kernel gradient and of the Green-kernel gradient); applied
-to $v=g-\tfrac12\log\frac43$ this yields $y_0\abs{\nabla g}\le3\log\frac43+\tfrac32$,
-and $y\abs{\nabla\log(yD)}\le3$. The Higgs bound is $\abs P\le D$ and $U\ge\log(yD)$.
-The field bound is \eqref{eq:coeffnorm}: $y^2(\abs A^2+\abs\Phi^2)=y^2\abs{\nabla U}^2
-+2(y\abs Pe^{-U})^2\le G^2+2$.
-\end{proof}
-
-\subsection{Uniform estimates at the knots and at the end}
-
-The following estimates use the actual scalar equation, the amplitude bracket and
-the locally uniform ordinary limit, namely (i), (iii) and (iv) of
-Theorem~\ref{thm:scalar}. They are therefore unconditional. The collar estimate is
-stated for every degree; its two-root specialization and the simple-knot and end
-estimates supply the scalar inputs of Section~\ref{sec:two}. For any monic $P$ of
-degree $N\ge1$, with roots counted with multiplicity, put
-\[
-d_P(z)=\min_i\abs{z-p_i},\qquad V=U_P-\log(y\abs P),\qquad
-M_N=\log\frac{2^N}{N+1}.
-\]
-The function $V$ is defined off the vertical root lines. Define the scalar response
-\[
-q_0(\sigma)=
-\begin{cases}(1-e^{-2\sigma})/\sigma,&\sigma\ne0,\\2,&\sigma=0.\end{cases}
-\]
-It is smooth and positive, since $q_0(\sigma)=2\int_0^1e^{-2t\sigma}\dd t$.
-Harmonicity of $\log\abs P$ off the roots gives the exact equation
-$(-\Lap+q_0(V)/y^2)V=0$. The symbol $q_0$ is distinct from any holomorphic factor
-$q$ used below. For $P=z^2-a^2$, $d_P=d$ in the notation of Section~2.
-
-\begin{proposition}[root-collar estimate]\label{prop:collar}
-\Uncond{} For each $N\ge1$ and $1<\beta<2$ there are $c_{N,\beta}>0$ and
-$C_{N,\beta}<\infty$, independent of the positions and separations of the roots,
-such that
-\[
-\abs V+y\abs{\nabla V}+y^2\abs{\nabla^2V}
-\le C_{N,\beta}\Bigl(\frac y{d_P(z)}\Bigr)^\beta
-\qquad\text{for }0<y<c_{N,\beta}d_P(z).
-\]
-Repeated roots are allowed. At $N=2$ we abbreviate these constants by
-$c_\beta,C_\beta$.
-\end{proposition}
-
-\begin{proof}
-On $y\le d_P(z)$, the amplitude bracket gives
-\[
-\abs V\le M_N+\frac12\sum_i\log\left(1+\frac{y^2}{\abs{z-p_i}^2}\right)
-\le M_{1,N}:=M_N+\frac N2\log2.
-\]
-Thus $q_*:=\min_{\abs\sigma\le M_{1,N}}q_0(\sigma)>0$. In particular
-$M_{1,2}=\log(4/3)+\log2$, the same constant as in the two-root argument.
-
-Fix $z_0$ off the roots, put $d_0=d_P(z_0)$ and $\varrho=d_0/4$, and use the tapered
-function $l(z)=(\varrho^2-\abs{z-z_0}^2)/(2\varrho)$ on the planar disc. It satisfies
-$0<l\le\varrho/2$, $\abs{\nabla l}\le1$, and
-$\Lap_z(l^{-\alpha})\le D_\alpha l^{-\alpha-2}$ with $D_\alpha$ independent of the
-disc. Choose first $1<\beta_0<2$ so that $\beta_0(\beta_0-1)<q_*$. For $0<c\le1$,
-the tapered collar $\Omega=\{\abs{z-z_0}<\varrho,\ 0<y<cl(z)\}$ lies in $y<d_P(z)$.
-For $B=A(y/l)^{\beta_0}$, direct differentiation gives
-\[
-(-\Lap+q_0(V)/y^2)B\ge
-Ay^{\beta_0-2}l^{-\beta_0}
-\bigl[q_*-\beta_0(\beta_0-1)-D_{\beta_0}c^2\bigr]\ge0
-\]
-after decreasing $c$. Set $A=M_{1,N}c^{-\beta_0}$. Then $B=M_{1,N}\ge\abs V$ on the
-sloping top. The closed planar disc avoids all roots, so (iv) gives $V\to0$
-uniformly at the flat bottom and at the taper rim; $B\ge0$ there in the boundary
-liminf sense. A positive maximum of either $\pm V-B$ would therefore occur in the
-interior and contradict the equation and the positive potential $q_0(V)/y^2$.
-This proves $\abs{V(z_0,y)}\le C(y/d_0)^{\beta_0}$ for $y<cd_0/8$, uniformly in
-$z_0$ and the root configuration.
-
-For any prescribed $1<\beta<2$, this first estimate makes $V$ uniformly small on a
-thinner collar. Since $q_0(0)=2>\beta(\beta-1)$, choose that collar so that $q_0(V)$
-has a uniform lower bound strictly exceeding $\beta(\beta-1)$. Repeat the tapered
-barrier with exponent $\beta$, choosing its height small enough that the entire
-taper lies in the first collar and the planar derivative error is absorbed. This
-proves the stated value bound. No quantitative ordinary limit was assumed in
-either comparison.
-
-For the derivative estimates, decrease $c_{N,\beta}$ once more so that a ball of
-radius $y/8$ about any point in the final collar lies in the collar where the value
-bound is known. Heights and root distances on this ball are comparable to their
-central values. After rescaling, $v$ solves
-$\Lap_\xi v=b(\xi)(1-e^{-2v})$, where $b$ and its fixed finite derivatives are
-uniformly bounded, and $\norm v_\infty\le S:=C(y/d_P)^\beta$. The right-hand side
-has size at most $CS$, so the interior Poisson gradient estimate gives
-$\abs{\nabla_\xi v}\le CS$ on a smaller ball. The right-hand side is consequently
-Lipschitz with norm at most $CS$. The interior Newton-potential estimate, subtracting
-the value of the right-hand side at its singular point, and the harmonic remainder
-give $\abs{\nabla_\xi^2v}\le CS$. Rescaling proves the two derivative bounds.
-The argument would also apply to $\abs{U-L_P}\le M$ in place of (iii), with
-$M+N\log2/2$ replacing $M_{1,N}$ and constants depending on $M,N,\beta$.
-\end{proof}
-
-\begin{proposition}[knot barrier]\label{prop:knot}
-\Uncond{} Let $P=z^2-a^2$, $a>0$, $U=U_P$, $p\in\{a,-a\}$, $\zeta=z-p$,
-$c_p=P'(p)=2p$, $R_p=\sqrt{\abs\zeta^2+y^2}$,
-and $m_p=\log(\abs{c_p}yR_p)$. There are $r_0<a/4$ and $C_a$ such that
-\[
-\abs{U-m_p}+y\abs{\nabla(U-m_p)}\le C_aR_p\qquad(0<R_p<r_0/2,\ y>0),
-\]
-and hence, with $\Psi_p$ the charge-one model in the fixed phase $c_p$,
-$y\bigl(\abs{A_P-A_p}+\abs{\Phi_P-\Phi_p}\bigr)\le C_aR_p$ there.
-\end{proposition}
-
-\begin{proof}
-Write $P=\zeta q$ with $q=z-p_{\mathrm{other}}$ nonvanishing on the half-ball;
-$\tilde U=U-\log\abs q$ and $u_1=\log(yR_p)$ solve the same charge-one equation, so
-$\eta=\tilde U-u_1$ satisfies $(-\Lap+c)\eta=0$ with $c=\abs\zeta^2e^{-2u_1}q_0(\eta)\ge0$,
-$\abs\eta\le K$, and $\eta\to0$ on the flat boundary off $\zeta=0$. On the outer
-hemisphere $R_p=r_0$, Proposition~\ref{prop:collar} and the identity
-$\eta=V+\tfrac12\log(1-s^2)$ give $\abs\eta\le Cy/r_0$ near the equator, and the bound
-$K$ covers the rest, so $\abs\eta\le Cy/r_0$ on the whole outer hemisphere. Compare with
-$W_\varepsilon=Cy/r_0+\varepsilon/R_p$, a supersolution since $\Lap(1/R_p)=0$: it
-dominates on the outer sphere, on the flat boundary, and on an inner sphere of radius
-$\varrho$ with $\varepsilon/\varrho\ge K$. The maximum principle on the half-annulus and
-$\varepsilon\to0$ give $\abs\eta\le Cy/r_0$. The derivative bound is the interior
-Poisson estimate on balls of radius $y/8$, using $\abs{y^2\Lap\eta}\le C\abs\eta$. The
-field comparison follows from \eqref{eq:recon}, the identity
-$e^{-U}P-e^{-m_p}c_p\zeta=e^{-m_p}\bigl[(e^{-(U-m_p)}-1)c_p\zeta+e^{-(U-m_p)}\zeta^2
-\bigr]$ and $e^{m_p}=\abs{c_p}yR_p$.
-\end{proof}
-
-\begin{proposition}[knot model at a multiple root]\label{prop:knotmult}
-\Uncond{} Let $P$ be arbitrary monic and $p$ a root of multiplicity $k\ge1$, $\zeta=
-z-p$, $R_p=\sqrt{\abs\zeta^2+y^2}$, $q=P/\zeta^k$, $c_p=q(p)\ne0$, and
-$u_k=U_k(\zeta,y)$ the charge-$k$ model \eqref{eq:UN} centred at $p$.
-There are $r_0>0$ and $C$ such that
-\[
-\abs{U_P-\log\abs q-u_k}+y\abs{\nabla(U_P-\log\abs q-u_k)}\le C\,y
-\qquad(0<R_p<r_0/2,\ y>0).
-\]
-Writing $(A_{k,c_p},\Phi_{k,c_p})$ for the reconstruction of
-$(u_k,(c_p/\abs{c_p})\zeta^k)$, one has
-\[
-y\bigl(\abs{A_P-A_{k,c_p}}+\abs{\Phi_P-\Phi_{k,c_p}}\bigr)\le CR_p
-\qquad(0<R_p<r_0/2,\ y>0).
-\]
-The comparison is in the original reconstruction frame. The constants may depend
-on the fixed root configuration and $r_0$; no collision-uniform bound is asserted here.
-\end{proposition}
-
-\begin{proof}
-Choose $r_0$ smaller than half the distance from $p$ to every other distinct root;
-if there is no other root, choose any fixed $r_0>0$. Then $q$ is nonzero on the closed
-disc $\abs\zeta\le r_0$, and $d_P(z)=\abs\zeta$ on that disc. Since $\log\abs q$ is
-harmonic and independent of $y$, the actual equation for $U_P$ gives
-\[
-\Lap\tilde U+\abs\zeta^{2k}e^{-2\tilde U}=0,
-\qquad \tilde U=U_P-\log\abs q.
-\]
-The explicit model $u_k$ solves the same equation. Thus, with $f_k=e^{u_k}$,
-\[
-\eta=\tilde U-u_k,\qquad (-\Lap+c)\eta=0,\qquad
-c=\abs\zeta^{2k}e^{-2u_k}q_0(\eta)\ge0.
-\]
-These coefficients are smooth for $y>0$, including at $\zeta=0$. To bound $\eta$
-uniformly over the half-ball, write
-\[
-\eta=(U_P-L_P)+\log\frac{\prod_{p_i\ne p}R_i}{\abs{q(z)}}
--\log\frac{f_k}{yR_p^k}.
-\]
-The product omits exactly the $k$ copies of $p$. The first term is bounded by
-(iii), the second by the nonvanishing of $q$, and the last by
-$1\le f_k/(yR_p^k)\le2^k/(k+1)$. Choose $K\ge1$ so that $\abs\eta\le K$, with no
-angular exclusion.
-For $\zeta\ne0$, the correct ordinary-boundary identity is
-\[
-u_k-\log(y\abs\zeta^k)
-=\log\frac{f_k}{yR_p^k}+k\log\frac{R_p}{\abs\zeta}.
-\]
-Both terms tend to zero locally uniformly away from $p$. Property (iv) therefore
-gives $\eta\to0$ on the flat boundary off $p$.
-
-On the outer hemisphere $R_p=r_0$, let $s=y/r_0$. Near the equator,
-\[
-\eta=V+\frac k2\log(1-s^2)-\log\frac{f_k}{yR_p^k}.
-\]
-The even-polynomial formula
-$f_k/(yR_p^k)=\tfrac12\int_{-1}^1(1+\tau s)^k\dd\tau=1+O(s^2)$ and
-Proposition~\ref{prop:collar}, with $y/d_P=s/\sqrt{1-s^2}$, give
-$\abs\eta\le C(s^\beta+s^2)\le Cs$ there for any fixed $1<\beta<2$.
-On the remaining angles $s$ is bounded below and $\abs\eta\le K$. Consequently
-$\abs\eta\le Cy/r_0$ on the entire outer hemisphere. The logarithmic formula is
-used only near the equator, not on the polar axis.
-
-Fix $\varepsilon>0$ and put $W_\varepsilon=Cy/r_0+\varepsilon/R_p$.
-Both $y$ and $R_p^{-1}$ are harmonic away from the origin in three dimensions, so
-$(-\Lap+c)W_\varepsilon=cW_\varepsilon\ge0$. Choose an inner radius $\rho$ with
-$\varepsilon/\rho\ge K$. On $\rho<R_p<r_0$, $W_\varepsilon$ dominates both signs of
-$\eta$ on the inner and outer hemispheres. First restrict further to $y>\theta$.
-For fixed $\varepsilon,\rho$, take $\theta<\rho/2$. The planar projection of the
-flat cutoff then lies in the compact root-free annulus $\rho/2\le\abs\zeta\le r_0$.
-Locally uniform ordinary convergence makes $\abs\eta<\varepsilon/(2r_0)$ there
-when $\theta$ is small; $W_\varepsilon\ge\varepsilon/r_0$ supplies the boundary margin, including
-the limiting rims. The bounded-domain maximum principle applies since $c\ge0$ and
-is smooth on each such truncation; zeros of $c$ on the axis are harmless. Remove
-the flat cutoff. For any fixed interior point, $\rho$ can be chosen below its
-radius and $\varepsilon/K$, so letting $\varepsilon\downarrow0$ gives
-$\abs\eta\le Cy/r_0$ throughout the punctured half-ball.
-
-For actual derivatives, note that
-\[
-y^2c\le\max_{\abs\sigma\le K}q_0(\sigma),
-\qquad f_k\ge yR_p^k\ge y\abs\zeta^k.
-\]
-At a point with $R_p<r_0/2$, a ball of radius $y/8$ remains in $R_p<r_0$ and has
-comparable heights. On this ball $\abs\eta\le Cy/r_0$ and
-$y^2\abs{\Lap\eta}\le C\abs\eta$. The rescaled interior Poisson gradient estimate
-therefore gives $y\abs{\nabla\eta}\le Cy/r_0$. Absorbing the fixed $r_0$ into $C$
-proves the scalar statement without differentiating a bare asymptotic remainder.
-
-Finally, put $\vartheta_p=c_p/\abs{c_p}$. The complex Higgs coefficient satisfies
-the exact identity
-\[
-P e^{-U_P}=\zeta^k e^{-u_k}e^{-\eta}\frac q{\abs q}.
-\]
-On the fixed disc, $q/\abs q-\vartheta_p=O(\abs\zeta)$ and
-$\nabla\log\abs q$ is bounded; also $y\abs\zeta^ke^{-u_k}\le1$ and
-$\abs{e^{-\eta}-1}\le C\abs\eta$. These estimates bound the Higgs coefficient
-difference after multiplication by $y$ by $C(y+\abs\zeta)\le CR_p$.
-The connection difference is determined by the tangential derivatives of
-$\eta+\log\abs q$, and the longitudinal Higgs difference by $\partial_y\eta$,
-so their weighted bounds follow as well. No phase-removing gauge is used.
-The inputs are the actual PDE, (iii), (iv), the generalized collar and the explicit
-model identity. The squeeze alone does not identify the charge-$k$ model for
-$k\ge2$, since its two barriers differ by an angular function of order one.
-\end{proof}
-
-\begin{proposition}[end barrier]\label{prop:end}
-\Uncond{} For $P=z^2-a^2$, $a>0$, $U=U_P$, there are $R_0\ge4a$ and $A<\infty$ such that
-\[
-\abs{U-U_2}\le\frac{AR_0}{r},\qquad y\abs{\nabla(U-U_2)}\le\frac{C R_0}{r}
-\qquad(r\ge R_0,\ y>0),
-\]
-uniformly over the whole hemisphere including $s\to0$; hence
-$y\bigl(\abs{A_P-A_2}+\abs{\Phi_P-\Phi_2}\bigr)\le CR_0/r$ for the charge-two model
-$\Psi_2$. Quantitatively, for $a=1$ one may take $R_0=8$ and
-$\abs{U-U_2}\le6/r$, $y\abs{\nabla(U-U_2)}\le120/r$, $y\norm{H_P-H_2}\le146/r$.
-\end{proposition}
-
-\begin{proof}
-Put $h=U-U_2$. Subtracting the two equations, $(-\Lap+c)h=f$ with
-$c=\abs P^2e^{-2U_2}q_0(h)\ge0$ and $f=e^{-2U_2}(\abs P^2-\abs z^4)$. From (iii),
-$\abs h\le K$ on $r\ge4a$. Since $\bigl|\abs P^2-\abs z^4\bigr|\le2a^2\abs z^2+a^4$, one
-has $\abs f\le C a^2r^{-2}(c+r^{-2})$ on $r\ge4a$: where $\abs z\ge r/2$ use
-$\abs P\ge3r^2/16$ and $q_0(h)\ge q_{\min}$ to control $\abs f$ by $c$; where $\abs z<r/2$
-use $e^{U_2}\ge c_0r^3$. The barrier $W=AR_0/r-Ba^2/r^2$ satisfies
-$(-\Lap+c)W=cW+2Ba^2/r^4$ because $\Lap r^{-1}=0$ and $\Lap r^{-2}=2r^{-4}$; with
-$C_*=\max(C,C_b)$, $B\ge C/2$ and $A\ge K+(B+C_*)a^2/R_0^2$ one has $W\ge C_*a^2/r^2$
-on $r\ge R_0$, so $cW$ dominates the coefficient-weighted part $Ca^2r^{-2}c$ of the
-forcing and $2Ba^2/r^4$ dominates the $r^{-4}$ part; $W\ge K\ge\abs h$ on $r=R_0$; and
-$W$ dominates the ordinary limit $\abs{h(z,0)}=\abs{\log(\abs{z^2-a^2}/\abs z^2)}\le
-C_ba^2/\abs z^2$. To close the comparison at infinity without assuming the
-conclusion, use the auxiliary functions $k_\pm=\pm h-W-\delta-\varepsilon y^\gamma$
-with $0<\gamma<1$: they are strict subsolutions, $(-\Lap+c)k_\pm\le-\varepsilon
-\gamma(1-\gamma)y^{\gamma-2}<0$, and they are eventually nonpositive along every escape
-to infinity, because in a thin equatorial collar $\abs h\le\delta$ by
-Proposition~\ref{prop:collar} (through the identity $h=V+\log(\abs P/\abs z^2)-\log
-(1+4y^2/3\abs z^2)$, giving $\abs h\le C[(a/r)^2+s^\beta]$ there) while off the collar
-$\varepsilon y^\gamma\to\infty$ dominates $K$. The maximum principle then gives
-$k_\pm\le0$; let $\varepsilon\to0$ and then $\delta\to0$. The gradient bound is again the
-rescaled interior Poisson estimate, and the field comparison uses
-$e^{-U}P-e^{-U_2}z^2=e^{-U_2}[(e^{-h}-1)z^2-e^{-h}a^2]$. The explicit constants for
-$a=1$ come from the same argument with the bracket \eqref{eq:bracket}, which gives
-$\log\frac{45}{64}\le h\le\frac1{16}$ on $r\ge4$, $1<q_0(h)<6$ and $c\le8/y^2$, and the
-Clifford grouping of the coefficient difference.
-\end{proof}
-
-\subsection{The full-field backgrounds}
-
-\begin{corollary}[multi-knot backgrounds]\label{cor:background}
-\Uncond{} For every monic $P$ the reconstruction \eqref{eq:recon} of $U_P$ is a smooth
-$t$-independent solution of \eqref{eq:KW} on $\Hp$ with the following boundary
-behaviour. (a) Away from the roots, $y\Phi$ tends to the Nahm triple rotated by $\arg P$
-and $yA\to0$, locally uniformly. The unweighted connection itself tends locally
-uniformly to $-\bT\,\dd\arg P$.
-(b) Near a root $p_j$ of
-multiplicity $k_j$ the fields are the charge-$k_j$ model in the constant phase of
-$P/\zeta^{k_j}$ at $p_j$, with error $O(R_{p_j})$ relative to the $1/y$ scale
-(Proposition~\ref{prop:knotmult}).
-(c) For $b>0$ with $\abs{p_i}\le b/2$, the charge-$N$ model
-$(A_N,\Phi_N)$ satisfies the weighted end estimate
-\[
-y\bigl(\abs{A_P-A_N}+\abs{\Phi_P-\Phi_N}\bigr)
-\le C_N\frac br\qquad(r\ge4b,\ y>0),
-\]
-uniformly over all angles, including approaches to the ordinary boundary.
-The limiting boundary connection $-\bT\,\dd\arg P$ has holonomy
-$(-1)^{k_j}I$ in the inherited $SU(2)$ lift around a fixed meridian of $p_j$, and
-$(-1)^NI$ around the whole divisor.
-\end{corollary}
-
-\begin{proof}
-Smoothness and the KW equation follow from Theorem~\ref{thm:scalar}(i) and
-Proposition~\ref{prop:recon}. For (a), fix a compact set in the punctured boundary
-plane and choose $1<\beta<2$. Proposition~\ref{prop:collar} gives, uniformly above
-this set,
-\[
-\abs{\nabla V}\le C_{N,\beta}y^{\beta-1}d_P^{-\beta}\longrightarrow0.
-\]
-Here $d_P$ has a positive lower bound. The actual reconstruction and the
-Cauchy--Riemann relations for a local logarithm of $P$ give
-\[
-A_P=-\bT\,\dd\arg P+\bT(V_w\dd x-V_x\dd w).
-\]
-Thus the unweighted connection converges to the stated trace. Separately,
-$y(U_P)_y=1+yV_y\to1$ and $ye^{-U_P}P=e^{-V}P/\abs P\to P/\abs P$ give the
-weighted Nahm-pole limit; the connection limit also implies $yA_P\to0$.
-The stronger rate with $\beta>1$, not merely $y\abs{\nabla V}\to0$, is what proves
-the unweighted trace. Part (b) is exactly the fixed-frame conclusion of
-Proposition~\ref{prop:knotmult}.
-
-For (c), set $h=U_P-U_N$. Theorem~\ref{thm:scalar}(vi) gives
-$\abs h\le C_Nb/r$ for $r\ge2b$. Subtract the two actual scalar equations:
-\[
-(-\Lap+c)h=f,\qquad c=\abs P^2e^{-2U_N}q_0(h)\ge0,\qquad
-f=e^{-2U_N}\bigl(\abs P^2-\abs z^{2N}\bigr).
-\]
-Replacing the factors $z-p_i$ one at a time gives, for $r\ge2b$,
-\[
-\abs{P-z^N}\le\sum_i\abs{p_i}(r+b/2)^{N-1}\le C_Nbr^{N-1},
-\qquad \abs P+\abs z^N\le C_Nr^N.
-\]
-Consequently $\bigl|\abs P^2-\abs z^{2N}\bigr|\le C_Nbr^{2N-1}$.
-Since $e^{U_N}=f_N\ge yr^N$ and $h$ is uniformly bounded on this end, these
-estimates give $y^2c\le C_N$ and $y^2\abs f\le C_Nb/r$, including at $z=0$.
-At a point with $r\ge4b$, the ball of radius $y/8$ stays in $r>2b$ and has
-comparable heights and radii. The equation gives a rescaled Laplacian bounded by
-$C_N(\sup\abs h+b/r)$ on that ball. The interior Poisson gradient estimate
-therefore yields
-\[
-y\abs{\nabla h}\le C_N\frac br.
-\]
-This is an estimate for actual derivatives of a solution, rather than formal
-differentiation of the scalar decay. For the remaining Higgs components use
-\[
-e^{-U_P}P-e^{-U_N}z^N
-=e^{-U_N}\bigl[(e^{-h}-1)z^N+e^{-h}(P-z^N)\bigr].
-\]
-The bounds $ye^{-U_N}\le r^{-N}$ and $\abs{e^{-h}-1}\le C_N\abs h$, together
-with the polynomial estimate, prove the displayed weighted field bound. No
-division by $P$ or $z$ is used at the polar axis.
-
-Finally, choose each meridian as a fixed loop in the punctured boundary plane,
-before sending $y$ to zero. The connection convergence in (a) is uniform on that
-loop, so continuity of parallel transport transfers its holonomy to the limit.
-With parallel transport defined by $\dd+A$, the trace $-\bT\,\dd\arg P$ has holonomy
-$\exp(2\pi k_j\bT)=\exp(-i\pi k_jH)=(-1)^{k_j}I$ around $p_j$ and $(-1)^NI$
-around the whole divisor, in the inherited lift. Polyhomogeneous expansions at
-the knots are not claimed here; for those see \cite[Proposition 6.2]{HM19}.
-\end{proof}
-
-\section{The linearised operator at a straight knot}\label{sec:linear}
-
-\subsection{The transverse operator}
-
-Let $\Psi_1$ be the charge-one model \eqref{eq:seed} and $\mathcal L_0$ its augmented
-linearisation (Section~\ref{sec:spaces}); after the constant orthogonal output
-identification, $\mathcal L_0=\partial_t+H$ with $H$ formally symmetric on
-$L^2(X;\R^{24})$, translation-independent, of the form $H=\sum_jK_j\nabla_j+V$ with
-$\abs V\le C/y$. In transverse polar coordinates $\rho=\abs{(x,w,y)}$,
-$\omega=(x,w,y)/\rho\in Z$, $Z$ the closed upper hemisphere, put
-$\Gamma=\sum_j\omega_jK_j$, so $\Gamma^2=-I$, $\Gamma^*=-\Gamma$. All coefficients of $H$
-are homogeneous of degree $-1$ and the connection has no radial component, so
-\begin{equation}\label{eq:H}
-H=\Gamma\Bigl(\partial_\rho+\frac{1+B}\rho\Bigr),\qquad
-B=-\Gamma H_\Omega-I,\qquad B\Gamma=-\Gamma B,
-\end{equation}
-where $H_\Omega$ is the angular part. Formal symmetry of $H$ in $\rho^2\dd\rho\,\dd\Omega$
-gives $B^*=B$ on the interior angular core $C^\infty_c(Z^\circ;\C^{24})$.
-
-\subsection{The angular realisation}
-
-\begin{proposition}[angular operator]\label{prop:angular}
-\Uncond{} $B$ is essentially self-adjoint on $C^\infty_c(Z^\circ)$; its closure has
-domain $H^1_0(Z;\C^{24})$ and compact resolvent, and
-\begin{equation}\label{eq:anggraph}
-\norm{\nabla_Zw}_2^2+\norm{w/\sin\sigma}_2^2\le C_Z\bigl(\norm{Bw}_2^2+\norm w_2^2\bigr),
-\end{equation}
-$\sigma$ being the latitude from the equator.
-\end{proposition}
-
-\begin{proof}
-Near the equator, in a smooth local frame in which the Nahm-pole residue is constant,
-$B=\alpha/\sigma+(\text{bounded first order})+O(\sigma^{-1})$ zeroth-order terms, where
-the normal exponent matrix $\alpha=\Gamma_yM_0$ is symmetric with
-$\spec\alpha=\{-2\,(4),-1\,(8),1\,(8),2\,(4)\}$ and the leading square potential
-$\alpha^2-\alpha$ has eigenvalues $0,2,6$ with multiplicities $8,12,4$. Integration by
-parts and the one-dimensional Hardy inequality give
-$\norm{Bw}^2\ge c\norm{\nabla_Zw}^2-C\norm w^2-C\int\sigma^{-1}\abs w^2$ on the core,
-and the last term is absorbed; conversely the graph norm is bounded by the $H^1$ norm,
-which gives \eqref{eq:anggraph} on the closure of the core, hence
-$\mathcal D(B_{\min})=H^1_0(Z)$. For essential self-adjointness, the operator commutes
-with the circle action (rotation of $z$ composed with $\Ad_{\exp(-2\vartheta\bT)}$),
-so a deficiency vector may be projected to a single Fourier mode; each mode satisfies a
-finite regular-singular system $\partial_\sigma u_m=(\alpha/\sigma+C_m(\sigma))u_m$
-whose Frobenius exponents are among $\{-2,-1,1,2\}$, of which only the positive ones are
-square integrable; the boundary Green form then vanishes and the nonreal Green identity
-forces $u_m=0$. The pole $\sigma=\pi/2$ is an interior point in Cartesian charts and
-contributes nothing. Compactness of the resolvent is the Rellich embedding
-$H^1_0(Z)\hookrightarrow L^2$.
-\end{proof}
-
-\begin{proposition}[indicial correspondence]\label{prop:indicial}
-\Uncond{} If $Bw=bw$ with $w\in H^1_0(Z)$ then $H(\rho^\lambda w)=0$ exactly when
-$\lambda=-1-b$, and $w$ lies in the angular class $\sigma^{1/2}L^2$ (weight $\eta=0$) in
-which \cite{MW20}, Section~9.2.2, places generalised angular eigenfields. Conversely
-each root $\lambda$ of the augmented operator in the coherent component gauge on this
-domain gives an eigenvalue $b=-1-\lambda$ of $B$.
-\end{proposition}
-
-\begin{proof}
-The first statement follows from \eqref{eq:H}. To check the angular class, $w\in H^1_0$ gives $w/\sigma\in
-L^2$ by Hardy, so $\int_{\sigma<\sigma_0}\sigma^{-1}\abs w^2\le\sigma_0\int\sigma^{-2}
-\abs w^2<\infty$, i.e.\ $w\in\sigma^{1/2}L^2$, and the normal symbol is bounded, so
-$\mathcal J w\in\sigma^{1/2}L^2$ as well.
-\end{proof}
-
-\subsection{The spectral input}
-
-\begin{corollary}[spectral gap]\label{cor:gap}
-\Cond{I1} $\spec B\cap(-1,1)=\varnothing$. The endpoints $b=\pm1$, corresponding to
-$\lambda=-2$ and $\lambda=0$, are not excluded.
-\end{corollary}
-
-This is the only place where the classification of \cite{MW20} enters the
-single-strand theory, and it enters through Proposition~\ref{prop:indicial}: an
-eigenvalue in $(-1,1)$ would produce a root in $(-2,0)$, excluded by I1. The seed in
-which I1 is read is the coherent one of Section~\ref{sec:models}; the translation
-between the project's Cartesian operator and the source's invariant packaging, display
-(3.4) of \cite{MW20}, fixes the operator convention used here.
-
-\subsection{The energy inverse}
-
-\begin{theorem}[energy inverse at a straight knot]\label{thm:inverse}
-\Cond{I1} The operator $\mathcal L_0$ extends to a bounded isomorphism
-$\E_4\to L^2(\Hp;\R^{24})$, and $H$ to a bounded isomorphism $\E_3\to L^2(X;\R^{24})$;
-in particular
-\[
-\norm u_{\E_4}\le C_0\norm{\mathcal L_0u}_2 .
-\]
-\end{theorem}
-
-\begin{proof}
-\emph{Coercivity.} Let $v=\rho u$, so that the transverse measure becomes $\dd\rho\,
-\dd\Omega$ and $\tilde H=\Gamma(\partial_\rho+B/\rho)$ with $\tilde H^2=-\partial_\rho^2
-+(B^2+B)/\rho^2$. For core fields,
-\[
-\norm{Hu}_2^2=\norm{\partial_\rho v}_2^2+\int\frac{\langle(B^2+B)v,v\rangle}{\rho^2}.
-\]
-By Corollary~\ref{cor:gap}, $\abs b\ge1$ so $b^2+b\ge0$ (with equality allowed at
-$b=-1$); hence $\norm{\partial_\rho v}^2\le\norm{Hu}^2$, the half-line Hardy inequality
-gives $\norm{v/\rho}^2\le4\norm{Hu}^2$, and $b^2\le2(b^2+b)+1$ gives
-$\norm{Bv/\rho}^2\le6\norm{Hu}^2$. Applying \eqref{eq:anggraph} to $v(\rho,\cdot)$ and
-integrating with weight $\rho^{-2}$ controls the angular derivatives and $\norm{u/y}$;
-the radial derivative of $u=v/\rho$ is controlled by $\int\abs{\partial_\rho v}^2$. Thus
-\begin{equation}\label{eq:coercive}
-\norm u_{\E_3}^2\le C\norm{Hu}_2^2 .
-\end{equation}
-The two uses of the gap are different: $\abs b\ge\tfrac12$ would suffice for the
-limit-point argument below, whereas the nonnegativity of $b^2+b$ needs $\abs b\ge1$,
-which is the binding condition. There is no pointwise nonnegative Cartesian potential;
-the exact square of $H$ has a negative rational witness, and \eqref{eq:coercive} comes
-from the angular derivatives and radial Hardy together. For $t$-dependent core fields,
-formal symmetry and $t$-independence of $H$ kill the cross term, so
-$\norm{\mathcal L_0u}^2=\norm{\partial_tu}^2+\norm{Hu}^2$ and
-$\norm u_{\E_4}\le C\norm{\mathcal L_0u}$. The range is closed and the kernel is zero.
-
-\emph{Self-adjoint realisation.} Anticommutation pairs the finite-dimensional
-eigenspaces of $B$ at $b$ and $-b$; on such a pair the transformed radial operator is
-$\bigl(\begin{smallmatrix}0&-\partial_\rho+b/\rho\\ \partial_\rho+b/\rho&0
-\end{smallmatrix}\bigr)$. Its deficiency equations have regular-singular exponents $-b$
-and $b$ at $\rho=0$; only $\rho^{b}$ is square integrable for $b\ge1$ (the point where
-$\abs b\ge\tfrac12$ would suffice), the boundary Green forms vanish at $0$ and at
-$\infty$, and the imaginary part of the integrated equation excludes all deficiency
-vectors. Finite angular sums are a core, so $H$ has a unique self-adjoint realisation
-on $L^2(X)$, with $\mathcal D(H)\supset\E_3\cap L^2$ and interior core. The $b=-1$
-channel carries a locally square-integrable $\rho^{-1}$ branch of the \emph{square}
-$H^2$ which is excluded by the first-order domain; nothing of this kind enters $\E_3$.
-
-\emph{Surjectivity.} Fourier transform in $t$ and use the spectral resolution of $H$;
-on the resulting direct integral $\mathcal L_0$ acts by $i\xi+\lambda$. For $f\in L^2$
-put $f_n=\mathbf 1_{\{1/n\le\sqrt{\xi^2+\lambda^2}\le n\}}f$ and
-$u_n=(i\xi+\lambda)^{-1}f_n$. The set $\{\xi=0\}$ has measure zero even if $H$ has
-spectrum at $0$, so $f_n\to f$; each $u_n$ is in $L^2$ with $\partial_tu_n$ and $Hu_n$ in
-$L^2$, and such vectors are approximable in the joint graph norm by core fields, so by
-\eqref{eq:coercive} $u_n\in\E_4$ and $\norm{u_n-u_m}_{\E_4}\le C_0\norm{f_n-f_m}_2$.
-The limit $u\in\E_4$ satisfies $\mathcal L_0u=f$; it need not lie in $L^2$, which is
-why the homogeneous completion is the right domain. Uniqueness is coercivity.
-
-\emph{Transverse surjectivity.} The Fourier argument addresses the four-dimensional
-operator; for $H:\E_3\to L^2$ a separate dense-range argument is needed. If
-$f\in L^2(X)$ annihilates $H(\E_3)$, then testing against the interior core gives
-$Hf=0$ distributionally, so $f$ lies in the domain of the self-adjoint realisation
-just constructed; approximating $f$ in the graph norm by core fields and applying
-\eqref{eq:coercive} to the approximants places $f\in\E_3$ with $\norm f_{\E_3}\le
-C\norm{Hf}_2=0$. Hence the range is dense, and being closed it is all of $L^2$.
-\end{proof}
-
-\begin{remark}[on Proposition 9.2 of \cite{MW20}]\label{rem:92}
-The printed proof of the index-zero statement in \cite{MW20}, Proposition~9.2,
-identifies a weighted domain of the model operator with an unbounded $L^2$ operator
-domain and infers surjectivity from injectivity and index zero. On the noncompact
-model this cannot be taken literally: if $T$ is a closed first-order realisation on
-$L^2$ of the model cone in dimension $n$, homogeneous in the sense $TU_R=R^{-1}U_RT$
-for the unitary dilations $U_Rv(x)=R^{-n/2}v(x/R)$, then for a core field $v$ of unit
-norm supported in an annulus, $v_R=U_Rv$ has unit norm, converges weakly to zero, and
-$\norm{Tv_R}=R^{-1}\norm{Tv}\to0$; so $T$ has no $L^2$ lower bound, cannot be Fredholm,
-and if injective cannot be onto. For the self-adjoint $H$, zero lies in the continuous
-spectrum. The homogeneous energy norm scales the same way as $\norm{\mathcal L_0v_R}$,
-so there is no contradiction with Theorem~\ref{thm:inverse}, which may be read as the
-homogeneous-domain content of that proposition. Theorem~\ref{thm:inverse} does not use
-Proposition~9.2. A separate diagnostic shows that the literal printed weighted norm of
-\cite{MW20}, display (9.6), is not equivalent to $\E_4$: a height-angle bump at
-$s\sim\epsilon$ oscillating in $t$ at frequency $\epsilon^{-3}$ has operator-target norm
-over displayed-domain norm bounded below by $c\,\epsilon^{\nu-1}$.
-\end{remark}
-
-\subsection{Explicit model constants}
-
-\begin{proposition}[explicit coercivity constants]\label{prop:constants}
-\Cond{I1 at charges one and two} With $H_1$ and $H_2$ the transverse operators of the
-charge-one and charge-two models,
-\[
-\norm u_{\E_3}\le28\,\norm{H_1u}_2,\qquad \norm u_{\E_3}\le48\,\norm{H_2u}_2 .
-\]
-\end{proposition}
-
-\begin{proof}
-By the Clifford relations, $H_k^2=-\sum_j(\nabla^A_j)^2+V_{\mathrm{phys},k}$, where
-the matrix potential $V_{\mathrm{phys},k}=W^2+\sum_jK_j(\partial_jW)+\sum_{j<l}K_jK_l
-\,\mathrm{ad}(F_{jl})$ contains the derivatives of the Higgs multiplication matrix $W$
-but no differential operator. It is homogeneous of degree $-2$; put
-$V_k=r^2V_{\mathrm{phys},k}$ on the hemisphere and $E_k=V_k-(\alpha^2-\alpha)/b_Z^2$
-with $b_Z=y/r$, so that $E_k$ is the remainder after the ordinary-boundary leading
-term. By the circle symmetry the value of $E_k$ at any point is orthogonally conjugate
-to its value on the meridian $w=0$, $x\ge0$, where after reduction modulo $x^2+y^2=1$
-and rationalisation of $x-1=-y^2/(1+x)$ each of its $76$ nonzero entries is a rational
-function with positive denominator. Bounding each entry by the sum of the absolute
-numerator coefficients over the constant term of the denominator and taking the maximal
-absolute row sum gives $E_1\ge-24I$ and $E_2\ge-\tfrac{640}9I$ (an exact rational
-computation). For a mode $B\psi=b\psi$ with the spherical Hardy identity
-$\norm{\nabla\psi}^2=\norm{\nabla\psi-\tfrac{\nabla b_Z}{2b_Z}\psi}^2+\tfrac14\norm{\psi/
-b_Z}^2+\tfrac34\norm\psi^2$ ($b_Z=$ height function on the sphere) and the graph
-estimate $\norm{\nabla^A\psi}^2\le\tfrac32\norm{B\psi}^2+(c_k+\tfrac12)\norm\psi^2$, the
-gap $\norm\psi\le\norm{B\psi}$ gives $\norm{\nabla_Z\psi}^2+\norm{\psi/b_Z}^2\le
-5g_k^2\norm{B\psi}^2$ with $g_k=\sqrt{c_k+2}+k$. Combining with the radial estimates
-of Theorem~\ref{thm:inverse}, $\norm u_{\E_3}^2\le(1+20g_k^2)\norm{H_ku}^2$, and
-$\sqrt{1+20g_1^2}<28$, $\sqrt{1+20g_2^2}<48$.
-\end{proof}
-
-\section{One small compact bend}\label{sec:onestrand}
-
-\subsection{Geometry, approximation and residual}\label{sec:approx}
-
-Fix $f\in C^\infty_c(\R)$ and $K_\delta=\{(t,\delta f(t),0,0)\}\subset\partial\Hp$.
-Three constructions with different height scales must be kept apart.
-
-\emph{(1) Physical collar fields.} Choose a tubular radius $r_2$ and a height $Y$. Let
-$F_\delta$ be the Fermi map of $K_\delta$ on the tube $\{\abs{(x,w)}<r_2\}$, preserving
-$y$. Inside the tube and below height $2Y$ the collar fields are the charge-one model
-\eqref{eq:seed} written in the Fermi coframe of $K_\delta$; between the tube and the
-ordinary boundary, below a height comparable to the distance $d$ from the strand, they
-are interpolated to the \emph{compatible} ordinary data $(B_\delta,\tau_\delta/y)$,
-where $\tau_\delta$ is the rotated Nahm triple and $B_\delta$ the flat boundary
-connection with $\dd_B\tau=\operatorname{div}_B\tau=F_B=0$. These are physical fields
-on the physical half-space; no incompatible models are blended at the ordinary boundary.
-
-\emph{(2) Physical interpolation.} Only on $Y\le y\le2Y$ the physical collar fields are
-interpolated to the straight model; above $2Y$ the approximation is the straight model
-in physical coordinates.
-
-\emph{(3) Coordinate alignment.} A compactly supported ambient diffeomorphism
-$\Psi_\delta$ of the closed half-space equals the boundary Fermi map below height $3Y$
-and the identity above $4Y$, so that the strand is carried to the straight line and
-$g_\delta=\Psi_\delta^*g_{\mathrm{Eucl}}=I+O(\delta)$ with all derivatives $O(\delta)$.
-The aligned approximation $\Psi_{a,\delta}$ is the pull-back of the physical
-approximation; between $2Y$ and $4Y$ it need not coincide with the straight coordinate
-seed. The $SU(2)$ lift is inherited from the straight model; its meridian holonomy is
-$-I$.
-
-\begin{proposition}[approximation]\label{prop:approx}
-\Uncond{} With $w_\epsilon(y)=(y/(1+y))^\epsilon$, the augmented KW residual
-$e_\delta$ of $\Psi_{a,\delta}$ (with zero gauge row) satisfies, for $0\le\epsilon<
-\tfrac12$,
-\[
-\norm{e_\delta}_2+\norm{w_\epsilon^{-1}e_\delta}_2\le C_\epsilon\abs\delta,
-\]
-and the aligned augmented linearisation satisfies
-\begin{equation}\label{eq:Ldiff}
-\norm{(\mathcal L_\delta-\mathcal L_0)v}_2\le C\abs\delta\,\norm v_{\E_4},
-\end{equation}
-where the zeroth-order difference is bounded by $C\abs\delta/y$ except for terms that
-are only $O(\delta)$, and those are supported in the fixed strip $0<y\le H$, $H=4Y$,
-so that $\norm{V_{\mathrm{bnd}}v}_2\le C\abs\delta\,H\norm{v/y}_2$.
-\end{proposition}
-
-\begin{proof}[Proof sketch]
-In the Fermi tube the transported model has residual only in the two-form rows $Q$
-and the scalar row $G$ produced by the curvature $\kappa=\delta f''(1+\delta^2f'^2)^{-3/2}$
-of $K_\delta$ through the structure equations of the moving coframe, with the exact
-size $\abs Q^2+\abs G^2=6\kappa^2y^2/(h^2R^4)$, $h=1-\kappa w$, $R^2=r^2+y^2$; this is
-square integrable against $y^{-2\epsilon}$ for $\epsilon<\tfrac12$. On the ordinary
-transition the compatible flat data make the leading $y^{-2}$ terms cancel exactly,
-leaving an error $O(\abs\delta\,y)$. The interpolation on $Y\le y\le2Y$ is smooth and
-$O(\delta)$. The coefficient estimate \eqref{eq:Ldiff} is the row-by-row comparison of
-the two operators in the aligned coordinates; the multiplier bound for the bounded
-$O(\delta)$ terms is where the fixed strip support is used, since $\E_4$ carries no
-global $L^2$ norm. (The weaker bounds $\abs\kappa(y/r^2+y^{\beta-1}/r^\beta)$ from the
-multi-root collar route of Section~\ref{sec:two} are also valid here but are not
-needed.)
-\end{proof}
-
-\subsection{The energy contraction}
-
-Write the augmented equation for the correction $v$ in the aligned coordinates as
-\begin{equation}\label{eq:aug}
-e_\delta+\mathcal L_\delta v+N_\delta(v)=0,\qquad S_{a}(v)=0,
-\end{equation}
-where $N_\delta$ is the quadratic commutator/wedge term of \eqref{eq:KW} (no
-derivatives of $v$) and the gauge row is imposed through the augmentation. By the
-four-dimensional Sobolev embedding $\E_4\hookrightarrow L^4$,
-$\norm{N_\delta(u)-N_\delta(v)}_2\le C(\norm u_{\E_4}+\norm v_{\E_4})\norm{u-v}_{\E_4}$.
-
-\begin{proposition}[contraction]\label{prop:contraction}
-\Cond{I1} There are $\delta_0>0$, $\epsilon_0>0$ and $C$ such that for $\abs\delta<
-\delta_0$ the equation \eqref{eq:aug} has a solution $v_\delta\in\E_4$ with
-$\norm{v_\delta}_{\E_4}+\norm{w_\epsilon^{-1}v_\delta}_{\E_4}\le C\abs\delta$ for the
-fixed $\epsilon\in(0,\epsilon_0)$, unique in a fixed small ball of $\E_4$.
-\end{proposition}
-
-\begin{proof}
-Theorem~\ref{thm:inverse} and \eqref{eq:Ldiff} give a uniformly bounded inverse
-$G_\delta$ of $\mathcal L_\delta$ by Neumann series; then $v\mapsto-G_\delta(e_\delta+
-N_\delta(v))$ is a contraction on a ball of radius $C\abs\delta$. For the weighted
-bound conjugate by $w_\epsilon$: $w_\epsilon^{-1}\mathcal L_\delta w_\epsilon-\mathcal
-L_\delta=\epsilon\,P^y_\delta/(y(1+y))$, where $P^y_\delta$ is the aligned principal
-matrix in the $y$ direction (bounded, $g_\delta$-dependent), so the difference has
-$\E_4\to L^2$ norm at most $C\epsilon$; choose $\epsilon$ small enough that the Neumann
-series still converges, then $\delta$; the same contraction in the weighted space
-returns the same $v_\delta$ by uniqueness.
-\end{proof}
-
-\subsection{Regularity and boundary behaviour}
-
-The energy solution is upgraded in three stages: the entry condition is a project
-argument, the polyhomogeneity is Import I2, and the transfer to the fixed gauge is a
-project argument.
-
-\emph{(a) Entry condition.} The equation for $v_\delta$ is critical: the quadratic
-term is controlled only through $L^4$. On balls of radius comparable to the height,
-the smallness of the global $L^4$ norm of $v_\delta$ (of order $\delta$), together
-with rescaled bounds on the forcing and its jets, gives by an $\epsilon$-regularity
-argument for the augmented elliptic system the scale-invariant interior estimates
-$y^{k+1}\abs{\nabla^kv_\delta}\le C_k\abs\delta\,w_\epsilon(y)$ for every $k$. Combined
-with the weighted energy bound this places $v_\delta$ in the two-face class
-$\rho^{-1+\epsilon}s^{-1+\epsilon}\mathcal A_{\mathrm{ie}}$ ($y$ comparable to $\rho s$)
-relative to the model reference, which is the entry condition of I2. The initial
-weight $\epsilon'$ is chosen with $2^j\epsilon'\ne1$ for all $j\ge0$ (for instance
-$\epsilon'=3^{-1}2^{-m}$, $m$ large), so that the finite growth iteration below never
-lands on the endpoint exponent $-1$ of the source's range.
-
-\emph{(b) Polyhomogeneity (Import I2).} By I2, $\Psi_{a,\delta}+v_\delta$ is
-polyhomogeneous at the knot face and at the ordinary face of the real blow-up, with
-leading terms the knot model and the Nahm triple. The conclusion of Theorem 9.6 of
-\cite{MW20} concerns the \emph{gauged} solution produced in its proof (the end of the
-proof, printed p.~54); that gauge is not a priori ours.
-
-\emph{(c) Fixed-gauge transfer.} We retain the original affine gauge $S_a$. Write
-$\Psi_0=\Psi_a+\eta$ for the polyhomogeneous reference produced by (b) and $\psi=v-\eta$
-for the remaining correction; then
-\[
-\mathcal L_0\psi=f+Q(\psi)+\iota K_\eta\psi,\qquad K_\eta=S_{\Psi_0}-S_a,
-\]
-with $f$ the flat augmented residual. The augmented map is improved iteratively on
-weighted spaces using the iterated-edge parametrix of I2, keeping the reference-change
-term $K_\eta$ explicit: its zeroth-order contribution and its two-weight bounds are
-carried through the growth improvement (the negative-weight remainder improvement
-printed on p.~52 of \cite{MW20}), the conormal differentiation and the expansion. The
-conormal step is a two-pass argument: first $u\in q^{-2\tau}\mathcal A_{\mathrm{ie}}$ is
-obtained, then derivatives are commuted through and $3\tau<1$ is used to recover
-boundedness; logarithmic multipliers require this two-pass estimate. The result is that
-the \emph{selected} representative $\Psi_\delta=\Psi_{a,\delta}+v_\delta$, in the gauge
-$S_a$, has compatible polyhomogeneous expansions at both faces, its tangential
-connection tends to $B_\delta$ at ordinary charts away from the knot, and hence its
-limiting holonomy on each fixed boundary meridian is $-I$.
-
-\section{Two strands at fixed separation}\label{sec:two}
-
-Throughout, $a>0$, $P=z^2-a^2$, $U=U_P$ is the background of
-Theorem~\ref{thm:scalar}, and $\Psi_P=(A_P,\Phi_P)$ its reconstruction; the strands are
-the lines $\{z=\pm a\}$ and the transverse end has aggregate charge two. Constants
-depend on $a$; where a numerical value is displayed we normalise $a=1$.
-
-\subsection{The two-centre inverse}
-
-By Theorem~\ref{thm:bracket} all coefficients of the augmented linearisation at
-$\Psi_P$ are bounded by $C/y$, so $H_P:\E_3\to L^2$ and $D=\partial_t+H_P:\E_4\to L^2$
-are bounded, and $H_P$ is formally symmetric.
-
-\begin{theorem}[two-centre inverse]\label{thm:twoinverse}
-\Cond{I1 at charges one and two} $H_P:\E_3\to L^2(X;\R^{24})$ and $D:\E_4\to
-L^2(\R\times X;\R^{24})$ are bounded isomorphisms:
-\[
-\norm v_{\E_3}\le C_a\norm{H_Pv}_2,\qquad \norm u_{\E_4}\le C_a\norm{Du}_2 .
-\]
-This is homogeneous energy coercivity; no unweighted $L^2$ spectral gap is asserted.
-The scalar inputs (the corner and end estimates of Section~\ref{sec:scalar}) are now
-theorems; the remaining specialised input is I1 at both charges, through the angular
-realisations of Section~\ref{sec:linear} at the knots and at the end.
-\end{theorem}
-
-\begin{proof}
-\emph{Step 1: compact-error estimate.} For a bounded half-ball $K\subset\overline X$
-containing both knots,
-\begin{equation}\label{eq:compact}
-\norm v_{\E_3}\le C\bigl(\norm{H_Pv}_2+\norm v_{L^2(K)}\bigr),
-\end{equation}
-and restriction $\E_3\to L^2(K)$ is compact. This is a partition-of-unity argument with
-five pieces, each using a model inverse and a coefficient comparison: near each knot,
-Proposition~\ref{prop:knot} gives $y\norm{H_P-H_{1,p}}\le C_aR_p$ against the
-phase-gauged charge-one model, whose inverse is Theorem~\ref{thm:inverse} (the phase
-gauge $\exp(\theta\bT)$, $\theta=\arg(P/\zeta)$, has energy norm at most $2a/(2a-
-\varrho)$ on $R_p\le\varrho$); near the ordinary boundary, the exact ordinary model
-(the constant Nahm pole conjugated by $e^{\theta\bT}$, $\theta=\arg P$) has energy
-constant $\sqrt5$ and $y\norm{H_P-H_m}\le27(y/d)^2$ from Theorem~\ref{thm:bracket},
-with $\abs{\nabla\theta}\le2/d$ giving a gauge factor $1+2\kappa$ on $y\le\kappa d$; at
-the end, Proposition~\ref{prop:end} gives $y\norm{H_P-H_2}\le C/r$ against the
-charge-two model, whose inverse is Theorem~\ref{thm:inverse} at charge two (I1 at
-charge two); in the interior the free Clifford identity gives $\norm{\nabla u}_2=
-\norm{\sum K_j\partial_ju}_2$. The cutoff commutators are bounded multiplication
-operators supported in $K$. Quantitatively (Proposition~\ref{prop:constants} and the
-explicit constants of Proposition~\ref{prop:end}) one may take, for $a=1$, $A=96$ in
-$\norm v_{\E_3}\le A\norm{H_Pv}+B\norm v_{L^2(K)}$ with an explicit
-$B\le7\,656\,340$.
-
-\emph{Step 2: closed range, finite kernel.} By \eqref{eq:compact} and compactness of
-the restriction, $K_0=\ker(H_P:\E_3\to L^2)$ is finite-dimensional and
-$\norm v_{\E_3}\le C'\norm{H_Pv}_2$ on its $\E_3$-orthogonal complement; the range is
-closed.
-
-\emph{Step 3: graph domain.} For the domain and spectral arguments, complexify the
-real field spaces. Let $\mathcal C=C_c^\infty(X;\C^{24})$, let
-$\mathcal D_{\min}$ be its completion in the $L^2$ graph norm of $H_P$, and put
-$\mathcal D_{\max}=\{f\in L^2:H_Pf\in L^2\text{ in interior distributions}\}$.
-Formal symmetry identifies the latter with the adjoint domain of $H_P|_{\mathcal C}$.
-The coefficient bound and joint approximation in $\E_3$ and $L^2$ give
-$\E_3\cap L^2\subset\mathcal D_{\min}$.
-
-We first prove local energy regularity at each finite face. Let $H_0$ be the
-charge-one or constant ordinary model, self-adjoint on
-$D_0=\E_3\cap L^2$, with core $\mathcal C$ and
-$\norm{v/y}_2\le C_0\norm{H_0v}_2$. On a sufficiently small patch write
-$H_P=H_0+W$, using a local unitary gauge with bounded first derivatives at the
-ordinary face when necessary. These gauges commute with the principal matrices,
-so $W$ is a symmetric multiplication endomorphism. The finite-face comparisons
-give $\abs W\le\eta/y$ with $\eta C_0<1$; a bounded additional remainder is
-allowed. Choose real cutoffs $\theta,\chi$ supported in the patch and compact in
-the closed half-space, with $0\le\theta\le1$ and $\theta=1$ near $\supp\chi$,
-and extend $\theta W$ by zero outside the patch.
-The operator
-\[
-T=H_0+\theta W,\qquad D(T)=D_0,
-\]
-is self-adjoint on this already specified domain: for sufficiently large $\tau$,
-$\norm{\theta W(H_0\pm i\tau)^{-1}}<1$, so both $T\pm i\tau$ are onto by a
-Neumann series. The relative bound also makes its graph norm equivalent to that of
-$H_0$; hence $\mathcal C$ remains a core.
-
-For $f\in\mathcal D_{\max}$, in the same local gauge the distributional identity is
-\[
-T(\chi f)=\chi H_Pf+[H_P,\chi]f\in L^2.
-\]
-The commutator is bounded multiplication. Testing against $\mathcal C$ puts
-$\chi f$ in $D((T|_{\mathcal C})^*)=D_0$. This establishes its energy regularity
-without first subtracting $W\chi f$ from $H_P(\chi f)$.
-Together with interior elliptic regularity, a finite partition gives
-$\psi f\in\E_3\cap L^2\subset\mathcal D_{\min}$ for every smooth cutoff compact in
-the closed half-space. Take radial cutoffs $\psi_R$ with
-$\abs{\dd\psi_R}\le C/R$. Then $\psi_Rf\to f$ in $L^2$ and
-\[
-H_P(\psi_Rf)=\psi_RH_Pf+[H_P,\psi_R]f\longrightarrow H_Pf
-\quad\text{in }L^2,
-\]
-so closedness proves $\mathcal D_{\max}=\mathcal D_{\min}$. This exhaustion uses no
-model at infinity. Finally, \eqref{eq:compact} applied to differences of core graph
-approximants makes them Cauchy in $\E_3$. Their distributional and $L^2$ limits agree,
-giving $\mathcal D_{\min}\subset\E_3\cap L^2$. Consequently
-\[
-\mathcal D_{\min}(H_P)=\mathcal D_{\max}(H_P)=\E_3\cap L^2,
-\]
-with the stated interior core. The charge-two exterior input enters this last
-identification through Step~1, rather than the finite-patch adjoint argument.
-
-\emph{Step 4: cokernel.} If $f\in L^2$ annihilates the range, then $H_Pf=0$
-distributionally, so Step~3 puts $f$ in $K_0$. Conversely let $k\in K_0$ and keep
-its coefficients in the fixed Cartesian slots. Set
-\[
-s=\log r,\qquad k(r,\omega)=r^{-1/2}V(s,\omega),\qquad
-b_{\mathrm{ang}}=y/r.
-\]
-For the charge-two model,
-$H_2k=r^{-3/2}\Gamma(\partial_s+\mathcal A)V$, where
-$\mathcal A=B_2+\tfrac12$ and I1 gives
-$\spec\mathcal A\subset(-\infty,-\tfrac12]\cup[\tfrac32,\infty)$.
-The angular graph estimate and the exact energy rescaling identify the cylinder
-image of $\E_3$, with equivalent norms, as
-\[
-\mathcal X=H^1(\R;L^2(Z))\cap L^2(\R;\mathcal D(B_2)),\qquad
-\mathcal Y=L^2(\R\times Z).
-\]
-Here $Z$ is the angular hemisphere. Physical $L^2$ has a different weight:
-\[
-\norm k_{L^2(r>R)}^2
-=\int_{s>\log R}e^{2s}\abs V^2\,\dd s\,\dd\omega.
-\]
-For $\mathcal X_\delta=e^{-\delta s}\mathcal X$ and
-$\mathcal Y_\delta=e^{-\delta s}\mathcal Y$, the model
-$P_0=\partial_s+\mathcal A$ is an isomorphism
-$\mathcal X_\delta\to\mathcal Y_\delta$ whenever
-$-\tfrac12<\delta<\tfrac32$: its conjugate has multiplier
-$i\xi+\mathcal A-\delta$, whose inverse controls the full graph norm.
-In particular, the weights $0$ and $1$ have the same positive and negative spectral
-projections $\Pi_\pm$. Their inverses agree on the intersection of the source spaces,
-by density and the common Green expression
-\[
-Gf(s)=\int_{-\infty}^s e^{-(s-t)\mathcal A}\Pi_+f(t)\,\dd t
--\int_s^\infty e^{-(s-t)\mathcal A}\Pi_-f(t)\,\dd t.
-\]
-
-Write $H_P=H_2+W$ on the end. Proposition~\ref{prop:end} gives
-$\sup_\omega y\abs{W(r,\omega)}\le\eta(r)$ with
-$\sup_{r>R}\eta(r)\to0$. The transformed error
-$Q(s)=r\Gamma^{-1}W(r,\cdot)$ therefore satisfies
-\[
-\norm{Q(s)h}_{L^2(Z)}\le C\eta(e^s)\norm{h/b_{\mathrm{ang}}}_2
-\le C'\eta(e^s)\norm h_{\mathcal D(B_2)}.
-\]
-This is smallness from the angular graph domain to $L^2$, including the ordinary
-angular boundary; multiplication by $Q$ commutes with scalar exponential weights.
-Cut $Q$ off sufficiently far to the left so that $GQ$ has norm
-less than one on both $\mathcal X_0$ and $\mathcal X_1$, and choose a single cutoff
-$\chi(s)$ supported where $Q$ is unchanged and equal to one farther right.
-Then $\chi V\in\mathcal X_0$ solves
-$(P_0+Q)(\chi V)=f$, with $f=\chi'V\in\mathcal Y_0\cap\mathcal Y_1$ because its
-$s$ support is compact. The series
-\[
-\sum_{j=0}^\infty(-GQ)^jGf
-\]
-converges in both graph spaces; its terms agree by the common inverse, and its limits
-agree as distributions. Unweighted uniqueness identifies this limit with $\chi V$.
-Thus $e^s\chi V\in L^2$, which gives physical $L^2$ on a smaller end without a null
-field expansion. On the remaining region,
-$\norm k_{L^2(r\le2R)}\le2R\norm{k/y}_2$.
-Finally, for $k\in K_0\cap L^2$, symmetry and core approximation of every
-$v\in\E_3$ give $\langle H_Pv,k\rangle=0$. Consequently
-$(\ran H_P)^{\perp}=K_0$ and $\operatorname{index}(H_P:\E_3\to L^2)=0$.
-The operator is real, so these statements restrict to the real field spaces.
-
-\emph{Step 5: rigidity.} Write an augmented null field as $v=(a,b)\in\E_3\cap L^2$.
-At the exact static background, the compact-core full-to-reduced quadratic identity
-splits off the nonnegative covariant derivative and Higgs-bracket forms of $a_t$
-and $b_y$. The $C/y$ coefficient bounds extend all its first-order terms continuously
-to $\E_3$. Thus those forms vanish; covariant constancy and the Hardy term force
-$a_t=b_y=0$. All eighteen remaining real components obey the reduced equations and
-the original component gauge.
-
-We construct the required scalar parameter in its own form completion
-\[
-\E_3^{\mathrm{par}}
-=\overline{C_c^\infty(X;\su)}^{\;(\norm{\nabla h}_2^2+\norm{h/y}_2^2)^{1/2}}.
-\]
-Put $\beta=b_x-i b_w$, $\alpha^{\mathrm{phys}}=(a_x+i a_w)/2$ and
-$\eta^{\mathrm{phys}}=a_y-i b_t$. The reduced vertical equation is
-$(\partial_y-i\operatorname{ad}\Phi_t)\beta+[\eta^{\mathrm{phys}},\phi]=0$.
-It implies $\partial_y\operatorname{tr}(\phi\beta)=0$;
-$\abs\phi\le C/y$ and $\beta/y\in L^2$ make this trace an $L^2$ function on $X$,
-so its independence of $y$ forces it to vanish. Hence $\beta_E=0$ globally.
-The constant elliptic principal part and the $C/y$ lower-order bound also give
-the height-scale interior estimate
-\[
-\abs{v(z,y)}\le C y^{-3/2}\norm v_{L^2(B((z,y),y/4))}
-\le C y^{-1/2}\norm{v/y}_2.
-\]
-At $p=\pm a$, write $\beta(p,y)=A_p(y)H+B_p(y)E+C_p(y)F$.
-Since $\phi(p,y)=0$, its vertical equation gives
-$A_p'=0$, $B_p'-U_yB_p=0$, $C_p'+U_yC_p=0$.
-The estimate as $y\to\infty$ kills $A_p$, the trace identity kills $B_p$, and
-$e^{U(p,y)}\le C_a y^2$ near the knot gives
-$\abs{e^{U(p,y)}C_p(y)}\le C_a y^{3/2}\norm{v/y}_2\to0$.
-The last expression is constant in $y$, so $\beta(p,y)=0$ on both root lines.
-
-\emph{Noncentral lift.} Let $g=e^{UH/2}$ carry the parallel holomorphic frame
-to the physical frame. Write
-$\beta^{\mathrm{hol}}=\Ad(g^{-1})\beta=\mathcal A_0H+\mathcal C_0F$,
-and put $\alpha=\Ad(g^{-1})\alpha^{\mathrm{phys}}$,
-$\eta=\Ad(g^{-1})\eta^{\mathrm{phys}}$.
-The reduced equations give
-\[
-\partial_{\bar z}\mathcal A_0=-P\alpha_E,\quad
-\partial_{\bar z}\mathcal C_0=2P\alpha_H,\quad
-\partial_y\mathcal A_0=-P\eta_E,\quad
-\partial_y\mathcal C_0=2P\eta_H.
-\]
-Both numerators vanish on the root lines. For a numerator $N$ with
-$\partial_{\bar z}N=Pq$, solve $\partial_{\bar z}u=q$ locally by a Cauchy transform;
-$N-Pu$ is holomorphic and vanishes at the simple root. Its quotient by $P$ is smooth.
-Thus
-\[
-\epsilon_0^{\mathrm{hol}}=\frac{\mathcal A_0}{P}E-
-\frac{\mathcal C_0}{2P}H,\qquad \epsilon_0=\Ad(g)\epsilon_0^{\mathrm{hol}}
-\]
-extends smoothly and satisfies $[\epsilon_0^{\mathrm{hol}},PF]=\beta^{\mathrm{hol}}$.
-Its physical form-domain estimate is
-\[
-\norm{\nabla\epsilon_0}_2+\norm{\epsilon_0/y}_2\le C\norm v_2.
-\]
-For completeness, choose a circle about $z$ with radius in $[y,3y]$ staying a fixed
-multiple of $y$ from both roots. On it $\abs P\asymp R_+R_-$ and
-$e^{U(z,y)}/\abs P\le Cy$. Cauchy--Pompeiu for the smooth quotients, together with
-$\abs{\nabla U}\le C/y$, gives
-$\abs{\epsilon_0(z,y)}\le Cy\sup_{|\zeta-z|\le3y}\abs{v(\zeta,y)}$.
-The interior estimate on height-scale cylinders and Fubini yield the bound for
-$\epsilon_0/y$. The displayed quotient equations then put
-$\partial_y\epsilon_0,\partial_{\bar z}\epsilon_0$ in $L^2$; the plane Fourier identity
-$\norm{\nabla_z h}_2=2\norm{\partial_{\bar z}h}_2$ supplies the remaining derivatives.
-Boundary and radial cutoffs followed by interior smoothing give approximation in
-$(\E_3^{\mathrm{par}})_\C$. In particular, the unbounded complex frame change has
-been estimated in the physical norm, rather than treated as a bounded gauge.
-
-\emph{Normalised centralizer primitive.} After this lift the parallel-frame residual
-is $(\alpha_FF,\eta_FF)$ with
-$\partial_{\bar z}\eta_F-\partial_y\alpha_F=0$.
-Set $r_0=e^{-U}\alpha_F$, $s_0=e^{-U}\eta_F$; these are in $L^2$, with norms bounded
-by $C\norm v_2$. Define
-\[
-f(z,y)=-\int_0^y e^{U(z,t)}s_0(z,t)\,\dd t,\qquad \chi_0=e^{-U}f.
-\]
-The scalar bracket gives $e^{U(z,t)-U(z,y)}\le Ct/y$ for $0<t<y$.
-The Hardy operator $s\mapsto y^{-2}\int_0^y t s(t)\,\dd t$, of $L^2$ norm at most
-$2/3$, therefore controls $\norm{\chi_0/y}_2$ by $C\norm{s_0}_2$ and gives
-$\partial_y\chi_0=-s_0-U_y\chi_0\in L^2$.
-The tangential equation requires its integration constant to be fixed as well:
-the closedness equation makes
-$\partial_{\bar z}f+e^U r_0$ independent of $y$ in distributions. On each compact
-planar set $K$, $e^{U(z,y)}\le C_Ky$ near zero and
-$\norm{f(\cdot,y)}_{L^2(K)}\le C_Ky^{3/2}
-\norm{s_0}_{L^2(K\times(0,y))}$.
-Averaging its pairing with a planar test function over $0<y<\varepsilon$ sends
-both terms to zero. Thus the integration constant is zero and
-$\partial_{\bar z}\chi_0=-r_0-U_{\bar z}\chi_0\in L^2$.
-The same Fourier identity and compact approximation give
-\[
-\epsilon=\epsilon_0+\chi_0F\in(\E_3^{\mathrm{par}})_\C,\qquad
-\norm\epsilon_{\E_3^{\mathrm{par}}}\le C\norm v_2.
-\]
-This full parameter reconstructs the retained field through
-$\alpha^{\mathrm{phys}}=-D_{\bar z}\epsilon$,
-$\eta^{\mathrm{phys}}=-D_y\epsilon+i[\Phi_t,\epsilon]$ and
-$\beta=[\epsilon,\phi]$.
-
-\emph{Actual real rows and form testing.} Split $\epsilon=k_1+i\ell$, with
-$k_1,\ell$ anti-Hermitian and trace free in $\E_3^{\mathrm{par}}$. Let $v_{k_1}$ and
-$v_\ell$ be their reconstructed real fields. Define the transverse scalar form
-operator
-\[
-\begin{aligned}
-\mathcal P&=-D_x^2-D_w^2-D_y^2
--\operatorname{ad}(\Phi_t)^2-\operatorname{ad}(\Phi_x)^2
--\operatorname{ad}(\Phi_w)^2,\\
-Q_{12}&=F_{xw}-[\Phi_x,\Phi_w]-D_y\Phi_t.
-\end{aligned}
-\]
-Direct substitution in the frozen component gauge $S_{\Psi_P}$ and the $xw$ row
-$r_{12}$ gives
-\[
-\begin{aligned}
-S_{\Psi_P}v_{k_1}&=\mathcal Pk_1,&
-S_{\Psi_P}v_\ell&=[Q_{12},\ell],\\
-r_{12}(v_{k_1})&=[k_1,Q_{12}],&
-r_{12}(v_\ell)&=\mathcal P\ell.
-\end{aligned}
-\]
-Since $Q_{12}=0$ and the original field has both rows zero,
-$\mathcal Pk_1=\mathcal P\ell=0$ distributionally. For either parameter $h$, the form
-\[
-\mathfrak p(h,h)=\sum_{j=x,w,y}\norm{D_jh}_2^2+
-\sum_{j=t,x,w}\norm{[\Phi_j,h]}_2^2
-\]
-is continuous on $\E_3^{\mathrm{par}}$ by the coefficient bounds. Compact-core
-approximation permits testing against $h$ itself, so $\mathfrak p(h,h)=0$.
-It follows that $D_Ah=0$, hence $\abs h$ is constant on connected $X$; $h/y\in L^2$
-forces that constant to be zero. This uses no physical $L^2$ assertion for the
-parameters and no four-dimensional parameter inverse. Thus $k_1=\ell=0$ and $v=0$.
-We have $K_0=0$, and Steps~2--4 give the isomorphism $H_P:\E_3\to L^2$.
-
-\emph{Step 6: four dimensions.} On compact core fields $\norm{Du}_2^2=\norm{\partial_t
-u}_2^2+\norm{H_Pu}_2^2$; apply Step~5 on each slice, and construct the inverse by the
-spectral argument of Theorem~\ref{thm:inverse}. Translation invariance in $t$ is used
-only here; transverse compactness does not lift to four dimensions (translates of a
-fixed bump in $t$ have no convergent restriction), which is why the transverse-first
-route is necessary.
-\end{proof}
-
-\subsection{Two independent bends}
-
-Fix profiles $f_+,f_-\in C^\infty_c(\R)$, amplitudes $s=(s_+,s_-)$, $\varrho=\abs{s_+}+
-\abs{s_-}$, and the strands $K_{s,p}=\{(t,p,s_pf_p(t),0)\}$, $p=\pm a$. Choose $0<r_1<
-r_2<a/4$ and cutoffs $\chi_p$ equal to one on the disc of radius $r_1$ about $(p,0)$ and
-zero outside radius $r_2$; the two strips $\abs{x-p}<r_2$ are disjoint. Let
-$\alpha_p=(1+s_p^2f_p'^2)^{1/2}$, $\gamma_p=(t,p,s_pf_p)$, $n_p=(-s_pf_p',0,1)/\alpha_p$,
-$F_p(t,x,w)=\gamma_p+(x-p)e_x+wn_p$, and
-\[
-\psi_s(q)=q+\sum_p\chi_p(x,w)\bigl(F_p(q)-q\bigr),
-\]
-an orientation-preserving diffeomorphism for small $\varrho$ that preserves $x$, so
-each strip is invariant. For these collar formulas put
-$W_1=(\operatorname{Re}P)\bX+(\operatorname{Im}P)\bY$ and
-$W_2=-(\operatorname{Im}P)\bX+(\operatorname{Re}P)\bY$, with
-$D=R_+R_-$. The \emph{collar fields} are, in the coframe $\theta$ and
-connection $\omega$ of $\psi_s^*g_{\mathrm{Eucl}}$,
-\[
-A_{\mathrm{col}}=A_P+\tfrac{W_2}D\omega^1{}_0+\bT\omega^2{}_1+\tfrac{W_1}D\omega^0{}_2,
-\qquad
-\Phi_{\mathrm{col}}=U_y\bT\theta^0+e^{-U}W_1\theta^1+e^{-U}W_2\theta^2,
-\]
-interpolated with $\Psi_P$ in $Y\le y\le2Y$ and aligned by $\Psi_s(q,y)=(\psi_{\chi(y)s}
-(q),y)$ with $\chi=1$ below $3Y$ and $0$ above $4Y$. The prescribed ordinary data in the
-transported reference frame are $\tau_s=\bT\theta^0+\tfrac{W_1}{\abs P}\theta^1+
-\tfrac{W_2}{\abs P}\theta^2$ and $B_s=-\bT\operatorname{Im}(\dd P/P)+\tfrac{W_2}{\abs P}
-\omega^1{}_0+\bT\omega^2{}_1+\tfrac{W_1}{\abs P}\omega^0{}_2$. The $SU(2)$ lift is the
-one inherited from the static background $\Psi_P$ (Corollary~\ref{cor:background}),
-and ``meridian'' means a fixed loop in the boundary plane chosen before $y\to0$.
-
-\begin{theorem}[two independent bends]\label{thm:twobends}
-\Cond{I1 at charges one and two; I3} Fix one weight $\epsilon\in(0,\tfrac14)$ small
-enough for the weighted inverse perturbation of Theorem~\ref{thm:twoinverse}, chosen
-before the amplitudes. For sufficiently small $\varrho$ there are smooth interior
-fields $\Psi_s$ solving \eqref{eq:KW} on $\Hp$ with strands exactly
-$K_{s,+a}\cup K_{s,-a}$, of the form (approximation above) $+\,v_s$ in the original
-affine gauge and aligned coordinates, with
-\[
-\norm{v_s}_{\E_4}+\norm{w_\epsilon^{-1}v_s}_{\E_4}\le C\varrho,
-\]
-unique in the stated small affine-gauge energy neighbourhood, and satisfying:
-\begin{itemize}
-\item[(O1)] $y\Phi_s\to\tau_s$ and $yA_s\to0$ on compact ordinary sets, in the transported
-prescribed frame, all components;
-\item[(O2)] the tangential connection $A_s\to B_s$ there, without a $y$ weight;
-\item[(K1)] $y\,\bigl(\Psi_s-\Psi_{1,p}\bigr)\to0$ uniformly on each entire knot
-hemisphere over compact $t$ intervals, where $\Psi_{1,p}$ is the charge-one model in the
-independent Fermi coframe at $p$ with phase $c_p=2p$;
-\item[(H1)] the holonomy of the limiting boundary connection is $-I$ around a fixed
-meridian of either strand and $+I$ around a fixed loop enclosing both, in the inherited
-lift;
-\item[(E1)] $\sup_{\abs q>D}y\abs{\Psi_s-\Psi_P}\to0$ as $D\to\infty$.
-\end{itemize}
-Common bends, opposite bends and unequal profiles are included; exchanging the strands,
-collisions, large braids and uniformity as $a\to0$ are not. This is a small fixed
-configuration and the affine-gauge branch only: no full corner expansion, no
-finite-gauge uniqueness, and no uniform longitudinal end rate is asserted.
-\end{theorem}
-
-\begin{proof}[Proof sketch]
-\emph{Residual.} In the Fermi core at $p$ the coframe is $\theta^0=\alpha_p(1-\kappa_pw)
-\dd t$, $\theta^1=\dd x$, $\theta^2=\dd w$ with $\kappa_p=s_pf_p''/\alpha_p^3$, and the
-seven residual rows give $\abs{e_s}\le C\abs{s_p}[y/r^2+y^{\beta-1}/r^\beta]$ for
-$y<\eta r$ and $\abs{e_s}\le C\abs{s_p}/R$ otherwise, $1<\beta<2$, on the whole
-hemisphere; the derivation contains neither the other profile nor any relation between
-the curvatures. On the ordinary transitions the compatible flat data cancel the
-leading terms and Proposition~\ref{prop:collar} leaves $\abs{e_s}\le C\varrho y^{\beta-2}$;
-the positive-height transition is smooth and $O(\varrho)$. At $\beta=7/4$,
-$\norm{w_\epsilon^{-1}e_s}_2\le C\varrho$ for $0\le\epsilon<1/4$; the nonlinear
-conclusion uses the one fixed $\epsilon$ of the statement. No superposition of
-singular backgrounds is used: there is one scalar background with local tangent
-adaptations.
-
-\emph{Coefficients and contraction.} $\abs{\bar\Psi_{\mathrm{app},s}-\Psi_P}\le C\varrho
-/y$ and $\mathcal L_s-\mathcal L_0=\sum C_s^\mu\partial_\mu+V_s$ with $\norm{C_s^\mu}_\infty
-\le C\varrho$, $\abs{V_s}\le C\varrho/y$, so $\norm{(\mathcal L_s-\mathcal L_0)v}_2\le
-C\varrho\norm v_{\E_4}$; the alignment is a bounded isomorphism of the homogeneous
-completions. Theorem~\ref{thm:twoinverse}, Neumann series and the four-dimensional
-Sobolev contraction give $v_s$; conjugation by $w_\epsilon$ gives the weighted bound.
-
-\emph{Pointwise entry, K1, O1.} All derivatives of the residual satisfy
-$\abs{\nabla^je_s}\le C_j\varrho/y^{j+1}$ in the cores and $C_j\varrho y^{\beta-2-j}$ in
-the ordinary transitions (these derivative estimates are separate from the weighted
-$L^2$ source control), so the forced critical interior bootstrap of stage~(a) in
-Section~\ref{sec:onestrand} applies on every bounded-height region and gives
-$y^{j+1}\abs{\nabla^jv_s}\le C_j\varrho\,w_\epsilon(y)$ there; large heights use the
-separate tail argument of E1. In particular $y\abs{v_s}\to0$ on both knot hemispheres,
-and Proposition~\ref{prop:knot} identifies the leading fields with $\Psi_{1,p}$ in the
-independent Fermi coframe.
-
-\emph{O2 (Import I3).} Flatten the compatible flat ordinary triple locally; it differs
-from the constant Nahm pole by $y^{\beta-1}$ and its source lies in $\varrho\,y^{\beta-2}
-A_0$. Starting from the weight $a_0=-1+\epsilon$ of the entry estimate, the localised
-equation in the original affine gauge has exactly the source weights $\beta-2$, $2a$,
-$a+\beta-1$, $a$ (including the cutoff commutator), and the one generalised inverse
-$G$ of I3 improves $a\mapsto\min(\tfrac12,2a+1)$; finitely many steps give
-$v_s\in\varrho\,y^{1/2}A_0$ locally off the knots. Returning each local gauge to the
-prescribed global frame proves O2; no assembly of the local phase gauges into a global
-$SU(2)$ gauge is assumed.
-
-\emph{H1.} Factor the ordinary triple rotation into the phase rotation from $P/\abs P$
-and the unphased frame rotation, in the order fixed by $\tau_s$. The unphased frame
-rotation is a smooth $SO(3)$ map homotopic to the identity through small maps and lifts
-globally; the phase rotation lifts locally, and along a loop its lift changes by $(-I)$
-to the power of the sum of the meridian windings. This computes the inherited
-holonomies of $B_s$; O2 and continuity of parallel transport then give the
-corresponding limits for the corrected interior connections on fixed loops. The
-phase-conjugated relative rotation need not extend across the roots, and no global
-phase gauge is asserted.
-
-\emph{E1.} Outside a compact set the approximation is $\Psi_P$, the alignment is the
-identity, and $v_s$ solves the homogeneous nonlinear equation; the height-scale tail
-estimate gives $\sup_{\abs q>D}y\abs{v_s}\to0$.
-
-\emph{Uniformity in longitudinal shifts.} If $f_-$ is replaced by $f_-(\cdot-T)$, every
-constant above is independent of $T$: the supports are translates of fixed compact sets,
-the strips remain disjoint, and the static inverse and background are $t$-invariant.
-\end{proof}
+Then $C\rho_0\le r_0$, including when $C=0$. For each $\amp<\rho_0$
+the weak construction gives valid geometry and $X$. The regularity
+proof gives a good correction $v$ for that $X$, and the corresponding
+uniqueness theorem compares all physical competitors. These are exactly
+the conclusions of Theorem~\ref{th:main}. In particular $v$ lies in the
+competitor ball by Proposition~\ref{prop:ball}.
+
+The direct endpoint eliminates the scalar existential of
+Section~\ref{sec:scalar}, takes $d=\mathsf{withScalar}(u)$, and uses
+$\mathsf{withScalar\_valid}(u)$, the scalar certificate for that datum,
+and \id{KWThreeInputsUnconditional.minimum_target} at $d$. The curvature
+endpoint chooses a witness from the same reference existence theorem
+and applies \id{KWAdjointCurvature.minimum_target} to the datum carrying
+that choice. In each case one witness satisfies
+$\mathsf{ValidData}\ d\land\mathsf{ScalarData}\ d\land\mathsf{MinimumKWTarget}\ d$.
+\hfill$\square$

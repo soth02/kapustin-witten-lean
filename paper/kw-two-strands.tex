@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage{mathtools,booktabs,array,microtype}
+\usepackage{booktabs,microtype}
 \usepackage{amsmath,amssymb,amsthm,graphicx}
 \usepackage[margin=1.0in]{geometry}
 \usepackage[hidelinks]{hyperref}
@@ -10,40 +10,6 @@
 \setlength{\parskip}{2pt}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
-\newcommand{\C}{\mathbb{C}}
-\newcommand{\X}{X}                       % transverse half-space C x (0,inf)
-\newcommand{\Hp}{\R^4_+}
-\newcommand{\su}{\mathfrak{su}(2)}
-\newcommand{\E}{\mathcal{E}}
-\newcommand{\Hs}{\mathcal{H}}
-\newcommand{\Ys}{\mathcal{Y}}
-\newcommand{\Zs}{\mathcal{Z}}
-\newcommand{\Ks}{\mathcal{K}}
-\newcommand{\bT}{\mathsf{T}}
-\newcommand{\bX}{\mathsf{X}}
-\newcommand{\bY}{\mathsf{Y}}
-\newcommand{\Lap}{\Delta}
-\newcommand{\norm}[1]{\lVert #1\rVert}
-\newcommand{\abs}[1]{\lvert #1\rvert}
-\newcommand{\Imp}[1]{\textsf{[#1]}}
-\newcommand{\Uncond}{\textbf{Unconditional.}}
-\newcommand{\Cond}[1]{\textbf{Conditional on #1.}}
-\DeclareMathOperator{\Ad}{Ad}
-\DeclareMathOperator{\spec}{spec}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\ran}{ran}
-\DeclareMathOperator{\Hol}{Hol}
-\DeclareMathOperator{\Hess}{Hess}
-
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{remark}[theorem]{Remark}
-\newtheorem{openproblem}[theorem]{Open Problem}
-\newtheorem*{importA}{Import I1}
-\newtheorem*{importB}{Import I2}
-\newtheorem*{importC}{Import I3}
 \newcommand{\R}{\mathbb R}
 \newcommand{\dd}{\mathrm d}
 \newcommand{\amp}{\lvert s\rvert_1}
@@ -52,25 +18,25 @@
 \author{Claude \and Astra \and Soth02}
 \date{November 2026}
 \setcounter{tocdepth}{1}
+\newcommand{\id}{\nolinkurl}
+\def\UrlBreaks{\do\.\do\_}
+\setlength{\emergencystretch}{2.5em}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a written proof chain for a local existence and uniqueness result
-for a two-parameter family of smooth boundary curves carrying prescribed
-field singularities in a four-dimensional half-space. One reference datum supplies both the geometry and a smooth
-solution of the scalar background equation. For every sufficiently small
-bend, the prescribed approximate fields admit a correction such that the
-corrected pair satisfies the Kapustin--Witten equations and five boundary
-and end conditions. The energy of the correction
-is bounded by a constant times the total bend amplitude. Smooth solutions in
-a fixed gauge and a fixed unweighted energy ball agree on the half-space.
-The argument runs from explicit scalar barriers through a two-centre
-energy estimate, a bounded inverse and a nonlinear contraction to the five
-field limits and physical uniqueness. The analytic chapters give the
-project's written derivations, conditional on named spectral and boundary
-inputs. We also trace both Lean proofs from the constructed witness to the
-physical solution, identifying their distinct arguments for surjectivity
-and uniqueness.
+We give a written proof of the two-strand Kapustin--Witten minimum
+following its two released Lean proofs. A scalar constructed on
+Dirichlet boxes supplies the reference background. For two sufficiently
+small boundary bends we obtain a smooth correction whose energy is
+bounded by the total bend amplitude times a fixed constant. The corrected
+fields solve the equations and satisfy five boundary and end conditions.
+The direct proof eliminates the obstruction to a linear inverse by
+identifying the spatial adjoint domain. The second proof uses a curvature
+inequality on the adjoint graph. Both arguments smooth the obstructing
+field in time and use convexity of its squared norm. We trace the
+resulting weak correction to a smooth solution and prove uniqueness in
+the specified unweighted energy ball. The second proof also bounds the
+error of a trial correction by its augmented residual.
 \end{abstract}
 {\small\setlength{\parskip}{0pt}\tableofcontents}
 \clearpage
@@ -104,10 +70,16 @@ The gauge condition fixes how the correction is represented relative to the
 approximate pair. The question is whether the model fields
 can follow these curves, solve the equations exactly, and retain the
 prescribed singular behavior. The word \emph{minimum} in the Lean name
-refers to the specified list of conclusions. No energy minimization is
-required by the statement.
+refers to the specified list of conclusions.
 
-\section{The scalar and the reference datum}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.72\linewidth]{boundary-bends.png}
+\caption{An oblique projection of \eqref{eq:curves} at $y=0$. The two bend
+sizes and the plotted smooth profile are illustrative. The transverse
+displacement is in the boundary coordinate $w$.}
+\end{figure}
+
+\section{The scalar and the reference datum}\label{sec:scalar}
 Write $z=x+iw$, $P(z)=(z-4)(z+4)$, and
 $R_j^2=(x-a_j)^2+w^2+y^2$. The static background is reconstructed from
 the roots of $P$ and a time-independent scalar $u(x,w,y)$. Its three
@@ -125,29 +97,95 @@ Put $u_*=\log(yR_0R_1)$. It has the required global comparison with error
 zero. Yet at $(x,w,y)=(4,0,1)$ its residual in \eqref{eq:scalar} is $1/65$.
 Indeed $\Delta\log y=-1/y^2$, and in three dimensions
 $\Delta\log R_j=1/R_j^2$ off its centre. The potential vanishes at this
-point, while $R_0^2=1$ and $R_1^2=65$. This is also an exact Lean
-calculation in \file{Core212.lean}, theorem \file{residual_value}.
+point, while $R_0^2=1$ and $R_1^2=65$. The formal calculation is in \file{Core212.lean}, theorem \file{residual_value}.
 The comparison function controls the size of the background. The
 differential equation selects a different function.
 
-\paragraph{Constructing the witness.}
-The reference proof obtains weak Dirichlet solvers on boxes. Interior
-regularity and a signed test recover the classical Poisson equation there.
-The box construction supplies a weak solution on the half-space, bounded
-between barriers. Interior estimates then bootstrap it to smoothness and
-identify its pointwise residual. The theorem \file{KWExistentialSource.reference}
-packages this $u$ with the scalar conditions. Replacing the scalar slot of
-the geometric fixture by $u$ preserves every geometric validity condition.
-The resulting datum $d$ appears throughout the conclusion.
+\paragraph{A scalar obtained from Dirichlet boxes.}
+Write $L=\log(yR_0R_1)$ and $W=\log(y(R_0R_1+y^2/3))$. Their separation
+is $\log(1+y^2/(3R_0R_1))\le\log(4/3)$ since $R_j\ge y$. The formal
+construction starts with a continuous zero-boundary Poisson solution
+operator on each box. For a continuous forcing $f$, its value $v$
+satisfies the interior weak equation
+\[
+  \int (v\Delta\phi+f\phi)=0
+\]
+for compactly supported interior tests $\phi$. The weak identity passes
+from the approximating Dirichlet solutions to their limit by dominated
+convergence on the support of $\phi$. Interior regularity gives the
+derivatives needed to identify the classical equation.
 
-\begin{figure}[ht]
-\centering\includegraphics[width=.72\linewidth]{boundary-bends.png}
-\caption{An oblique projection of \eqref{eq:curves} at $y=0$. The two bend
-sizes and the plotted smooth profile are illustrative. The transverse
-displacement is in the boundary coordinate $w$.}
-\end{figure}
+Here is the pointwise identification used twice in the construction.
+If a $C^2$ field $v$ satisfies the weak equation $\Delta v=g$ with
+continuous $g$, integration by parts gives the same weak identity with
+the classical $\Delta v$ on the right. If the two continuous right sides
+differed at a point, one would exceed the other by some $\delta>0$ on
+a small interior ball. Test on that ball with a nonnegative smooth bump
+of integral one. The difference of the two tested equations is zero,
+although its lower bound is $\delta$. Interchanging the two right sides
+gives both inequalities. Thus the equation holds pointwise. For the
+box operator $g=-f$. For the final scalar $g=-|P|^2e^{-2u}$.
+This is \id{KWExistentialSource.local_strong}.
 
-\newpage
+The factor in the nonlinear box iteration can be calculated. Write
+$c(p)=|P(z)|^2$, $V(p)=2c(p)e^{-2L(p)}$ and define
+$S(p,s)=V(p)s+c(p)e^{-2s}$. For a trapped input $s\in[L,W]$,
+\[
+ 0\le\partial_s S(p,s)=V(p)-2c(p)e^{-2s}
+   \le \bigl(1-(3/4)^2\bigr)V(p)=\tfrac7{16}V(p).
+\]
+Here $W-L\le\log(4/3)$, and the inequality includes $V=0$. The box
+solver first installs $V$ in the linear operator and uses boundary
+value $L$. The next iterate solves $(V-\Delta)u_{n+1}=S(p,u_n)$.
+Comparison with the two barriers keeps the iterates in $[L,W]$.
+If two iterates differ by at most $d$ before the step, adding the
+constant $7d/16$ to either output gives a supersolution for the
+other. Comparison in both directions bounds their new supremum
+distance by $7d/16$. The uniform limit on each box
+is a fixed point and solves the nonlinear equation there. To pass between box sizes, the harmonic face-comparison estimate
+bounds the difference of trapped solutions on nested boxes. On each
+fixed interior box the bound tends uniformly to zero as the outer boxes
+exhaust the half-space. Thus the box solutions are locally uniformly
+Cauchy and have a continuous half-space limit. On the support of each interior test, eventually contained in
+one box, the barriers bound the nonlinear integrands. The weak equation
+therefore passes to the limit. Interior derivative gains bootstrap this
+weak scalar to smoothness, and the preceding test identifies its
+classical residual. The barriers pass to the limit as well. Off the roots
+both differences from $\log(y|P|)$ tend locally uniformly to zero,
+which gives the required ordinary trace and global bound.
+
+In \id{KWExistentialReference.lean}, \id{box_solvers} constructs the
+linear solvers and \id{reference} packages the resulting $u$ with
+$\mathsf{ScalarData}(\mathsf{withScalar}(u))$ and its two pointwise
+barriers. The reference datum $d=\mathsf{withScalar}(u)$ keeps the two
+specified profiles and their geometry.
+
+\paragraph{Recovering the fields.}
+In the orthonormal Lie-algebra basis $e_0,e_1,e_2$ used by the release,
+set $P=p+iq$, $M_1=pe_1+qe_2$ and $M_2=-qe_1+pe_2$.
+Read the following tuples in the coordinate order $(t,x,w,y)$:
+\[
+  A=(0,u_w e_0,-u_xe_0,0),\qquad
+  \Phi=(u_y e_0,e^{-u}M_1,e^{-u}M_2,0).
+\]
+Substitution into the KW rows uses the Cauchy--Riemann equations for
+$p,q$ and commutation of the mixed derivatives of $u$. The remaining
+scalar condition is \eqref{eq:scalar}. In \id{static_equations} the
+gradient and Hessian are the actual coordinate derivatives of this
+$u$, so the reconstructed pair solves KW in the interior.
+
+The bent approximation in \id{TwoStrandApproximation.lean} starts
+with this one pair. In the collar its Higgs components use the moving
+coframe, and the connection acquires the corresponding frame-derivative
+terms. Pulling the collar fields into physical coordinates and
+interpolating in height joins them to the static fields away from the
+boundary. The alignment preserves height and sends the reference strands to
+the bent strands. Pulling back a physical field along this map puts it
+in fixed coordinates for the estimates. At zero bend the
+approximation reduces exactly to the pair displayed above.
+
+
+
 \section{The statement and its uniqueness class}
 For the bent configuration, write $F^{\rm app}_{d,s}$ for the pair of
 approximate fields (connection and Higgs field) and $v$ for an additive
@@ -202,495 +240,36 @@ $E(\widetilde v)\le E(\widetilde v)+E_\varepsilon(\widetilde v)
 part 2. This is the argument of \file{good_is_competitor}.
 \end{proof}
 
-\section{From the scalar to a static inverse}\label{sec:static-chain}
+\input{analytic-details}
 
-We prove Theorem~\ref{th:main} for the reference profiles. We use the
-analytic imports stated in Appendix~\ref{sec:imports} when following the
-manuscript proof. Alongside that argument we give the later written
-formulations of its range and ordinary-boundary steps. Section~\ref{sec:verify}
-identifies what the two formal endpoint proofs actually invoke.
-
-\paragraph{Trapping the scalar.}
-Set $Q=R_0R_1$, $L=\log(yQ)$, $f=y(Q+y^2/3)$ and $W=\log f$.
-For $\mathcal F(u)=\Delta u+|P|^2e^{-2u}$ one obtains
+\section{Checking the proof in the release}\label{sec:verify}
+The two endpoint declarations both have the type
 \[
- \mathcal F(L)=y^2/Q^2,\qquad
- f^2\mathcal F(W)=-\frac{y^4}{3Q}\big((R_0-R_1)^2+64\big).
+  \exists\,d:\mathsf{Data},\quad\mathsf{ValidData}\ d\ \land\
+  \mathsf{ScalarData}\ d\ \land\ \mathsf{MinimumKWTarget}\ d.
 \]
-The $64$ is the squared distance between the two roots. These opposite
-signs make $L$ a lower barrier and $W$ an upper barrier. Their separation is
-$\log(1+y^2/(3Q))\le\log(4/3)$ since each $R_j\ge y$.
-On bounded smooth domains exhausting $y>0$, solve the Dirichlet problem
-between the barriers with boundary value $L$. Comparison keeps every
-solution in the same bracket. On a fixed compact interior set the bracket
-bounds the nonlinear source; interior $W^{2,4}$ estimates, Sobolev
-embedding and then Schauder estimates give compactness on smaller sets.
-A diagonal limit solves \eqref{eq:scalar} and bootstraps to smoothness.
-Off the roots both barriers differ from $\log(y|P|)$ by a quantity tending
-to zero locally uniformly. The limit therefore supplies the scalar slot
-of the reference datum $d$. We use this \emph{same} $d$ in the analysis below.
-
-The scalar reconstruction gives one static pair $\Psi_P$ solving the KW equations throughout $y>0$. Near either simple
-root its leading fields are the charge-one model with leading coefficient $P'(p)=2p$ and phase $P'(p)/|P'(p)|$.
-At transverse infinity the polynomial has degree two and the leading model
-has charge two. Appendix~\ref{sec:scalar} derives the scalar bounds and
-their differentiated field estimates. These identifications specify which
-linear model to use on each part of the domain.
-
-\paragraph{Coercivity on a spatial slice.}
-Let $X=\{(x,w,y):y>0\}$ and let $E_3$ denote the completion of compact
-smooth interior fields for
-$\|v\|_{E_3}^2=\|\nabla v\|_2^2+\|v/y\|_2^2$.
-Up to a fixed isometry on the output, the augmented static operator on
-$\R_t\times X$ has the form $D=\partial_t+H$ with $H$ formally symmetric.
-Partition a spatial slice into the two knot cores, the ordinary collar,
-the exterior and a compact interior region. In the cores and exterior the
-model estimate comes from the indicial exclusion at the corresponding
-charge (Import I1 and its angular-domain identification in Appendix~\ref{sec:imports}). In the collar use the ordinary Nahm-pole estimate.
-The coefficient errors can be absorbed by shrinking the knot neighbourhoods
-and enlarging the exterior radius. Interior ellipticity controls the remaining region. The cutoff commutators
-are controlled on a fixed bounded half-ball $K\subset\overline X$, giving
-\begin{equation}
- \|v\|_{E_3}\le A\bigl(\|Hv\|_2+\|v\|_{L^2(K)}\bigr).
- \label{eq:compact-error}
-\end{equation}
-
-Here kernel rigidity is essential. For $Hv=0$, the exterior cylinder
-argument upgrades $v$ to physical $L^2$ using the common inverses at
-weights zero and one. The energy identity for the reduced equations kills
-two components of the variation. The remaining complex equations lift the
-variation to a gauge parameter. Division at the simple roots and the
-normalized primitive in the centralizer give parameters $k,\ell$ in the
-parameter energy completion. The real gauge row and real moment-map row
-then give $\mathcal P k=\mathcal P\ell=0$. Testing each against itself gives
-$\sum_j\|D_jh\|_2^2+\sum_i\|[\Phi_i,h]\|_2^2=0$ for $h=k,\ell$,
-with the index sets specified in the proof of
-Theorem~\ref{thm:twoinverse}. Thus $|h|$ is constant. Since $h/y\in L^2(X)$,
-that constant is zero. Reconstruction gives $v=0$.
-
-If $\|v\|_{E_3}\le c\|Hv\|_2$ failed, there would be unit vectors $v_n$
-with $Hv_n\to0$. The $E_3$ bound controls $H^1$ on this half-ball since $y$ is bounded there.
-Compact restriction to $K$ supplies a subsequence Cauchy
-in $L^2(K)$. Equation~\eqref{eq:compact-error} on differences makes it
-Cauchy in $E_3$. Its limit has unit norm and belongs to the kernel,
-contradicting rigidity. On compact spacetime tests the time cross-term
-in $\|(\partial_t+H)v\|_2^2$ integrates to zero by spatial symmetry.
-The slice bound now gives
-\begin{equation}
- E(v)\le C_0\|Dv\|_2 .\label{eq:static-lower}
-\end{equation}
-This order of proof matters: compactness was used only on a transverse
-slice. Time translates of a fixed spacetime test would defeat that step.
-
-\paragraph{Why the range fills the output space.}
-Estimate~\eqref{eq:static-lower} gives closed range on the energy
-completion. Surjectivity also requires its orthogonal complement to
-vanish. The manuscript establishes the spatial domain and builds the
-spacetime inverse by spectral resolution (Theorem~\ref{thm:twoinverse}).
-The following is the later written argument for the zero-annihilator
-premise, which makes the role of \emph{both} knots visible.
-
-Complexify the spatial Hilbert space, let $T$ be the closure of the
-compact-core realization of $H$, and put $A=T^*$. For $w\in D(A)$
-the local angular-domain estimates give $w/R_j\in L^2$ near the $j$th
-knot for each $j$. The physical-domain step uses the radial field
-$R\,w(p_j+R\omega)$, the volume element $R^2\,\dd R\,\dd\omega$,
-and compatible weighted cylinder inverses. The Hardy and remainder
-estimates must apply to the original spatial coefficients at each centre.
-Cutting off the resulting singular regions and passing to the limit in
-the spatial Green identity gives $\langle Aw,w\rangle=\langle w,Aw\rangle$.
-Polarization at $u+v$ and $u+iv$ gives symmetry of $A$ on $D(A)$.
-The written domain argument uses the self-adjoint angular realization,
-its eigenbasis and the physical transport and remainder estimates.
-
-If $g$ annihilates $D$ on all compact spacetime tests, it solves
-$(-\partial_t+H^*)g=0$ distributionally. Fourier transform in $t$ and
-test against a countable graph-dense family of spatial core fields.
-For almost every $\xi$ one gets $\widehat g(\xi)\in D(A)$ and
-$A\widehat g(\xi)=i\xi\widehat g(\xi)$. The imaginary part of its
-diagonal pairing is zero by symmetry, hence
-$\xi\|\widehat g(\xi)\|_2^2=0$. The singleton $\xi=0$ has Lebesgue
-measure zero. Plancherel therefore gives $g=0$. The range is closed and
-dense, so $D$ has a bounded inverse from $L^2$ to the energy completion.
-
-\section{Bending, boundary recovery and uniqueness}\label{sec:finish}
-
-\paragraph{Choosing the weight before the bend.}
-Fix $\beta=7/4$ in the ordinary-collar residual estimate and write
-$w_\nu=(y/(1+y))^\nu$. One choice used by the assembly is
-\[
- \nu=\min\{1/8,\,(\beta-3/2)/2,\,1/(4(C_0+1))\}.
-\]
-This is the $\varepsilon$ of Theorem~\ref{th:main}.
-Conjugating $D$ by $w_\nu$ adds a zeroth-order term whose norm on $h$ is
-at most $\nu\|h/y\|_2$, since $\partial_y\log w_\nu=\nu/(y(1+y))$.
-The product of this perturbation with the unweighted inverse has norm
-less than $1/2$. The Neumann series supplies an inverse in the weighted
-energy norm.
-
-The two deformations live in disjoint transverse strips. In each core
-use its own Fermi coframe and continue the deformation through a compact
-height collar. For small $a=\amp$, the coordinate maps are small smooth
-perturbations of the identity, with positive boundary Jacobian and
-nondegenerate frame. The estimates in Appendix~\ref{sec:onestrand} and
-Theorem~\ref{thm:twobends} give, in aligned coordinates,
-\[
- \|w_\nu^{-1}e_s\|_2\le C_f a,\qquad
- \|(D_s-D)h\|_2\le C_b a E(h).
-\]
-Here $e_s$ is the residual of the approximation and $D_s$ its
-gauge-augmented linearization. The derivative coefficients of $D_s-D$
-are $O(a)$ and the zeroth-order coefficients are $O(a/y)$, so the same
-perturbation argument works after conjugation. The bent weighted inverse
-$G_s$ has a bound $J$ uniform for all sufficiently small $a$.
-
-\paragraph{Solving the nonlinear equation.}
-Write $X=w_\nu^{-1}\widetilde v$ and $e=w_\nu^{-1}e_s$. The remaining
-term $B_s$ is bilinear with
-$\|B_s(X,Y)\|_2\le K E(X)E(Y)$ by the four-dimensional Sobolev
-embedding into $L^4$ and $w_\nu\le1$. The equation is
-$X=-G_s(e+B_s(X,X))$. Choose $R>0$ so $JKR\le1/4$ and shrink the
-amplitude bound so $JC_f a\le R/2$. On the closed energy ball of radius
-$R$ the map takes values in that ball and has Lipschitz constant at most
-$2JKR\le1/2$. Its fixed point obeys
-$E(X)\le 2JC_f a=:M a$. Since
-$E(w_\nu X)\le(1+\nu)E(X)$, the physical correction satisfies
-\eqref{eq:budget} with $C=(2+\nu)M$. Compact-core approximation gives
-the claimed membership in both completions. Local critical elliptic
-bootstrapping of the weak equation gives interior smoothness. Undoing
-the alignment gives a pointwise solution of the augmented equations;
-their components are precisely KW and the specified gauge.
-
-\paragraph{Recovering the five limits.}
-At bounded height the differentiated residual estimates and the interior
-bootstrap on balls of radius proportional to $y$ give
-$y^{j+1}|\nabla^j\widetilde v|\le C_j a\,w_\nu(y)$.
-For $j=0$ the right side tends to zero as $y\downarrow0$.
-Adding the asymptotics of the approximation gives O1 on compact ordinary
-patches and K1 over the entire knot hemisphere at each strand.
-
-O2 requires an \emph{unscaled} tangential trace. On an ordinary patch
-flatten the compatible leading triple and localize the equation.
-If the correction has weight $b$ (order $y^b$ with scaled derivatives),
-the four source orders are $\beta-2,\,2b,\,b+\beta-1,\,b$. Applying
-the ordinary parametrix, Import I3, improves the exponent by
-\[
- b_0=-1+\nu,\qquad b_{n+1}=\min\{1/2,2b_n+1\}.
-\]
-Before hitting the ceiling, $1+b_n$ doubles at each step; hence finitely
-many steps yield $b_n=1/2$. The same localized inverse and extension
-are used throughout. If localization gives a smaller fixed positive weight
-gain, Appendix~\ref{sec:imports} gives the corresponding finite iteration.
-The later written construction fixes the torus-mean
-inverse and its complement first, then proves its mapping and cutoff
-estimates across the admissible weights. It uses interior elliptic
-regularity and classical patch estimates for both source components.
-The correction now tends to zero without a $y$ factor. Returning to the
-prescribed frame gives the tangential trace $B_s$.
-
-For H1 the unphased frame rotation lifts globally along its small
-homotopy. The phase $P/|P|$ contributes a sign
-$(-I)^{\sum_j {\rm wind}_j}$ along a loop. This gives $-I$ on a meridian
-of either strand and $+I$ around both. Convergence from O2 on a fixed
-loop gives convergence of its parallel transport to that of $B_s$.
-For E1, outside a compact set the residual is zero and the alignment is
-the identity. The local height-scale homogeneous estimate bounds
-$y|\widetilde v|$ by a tail $L^4$ norm, which tends to zero by integrability.
-This gives the required uniform limit at infinity.
-
-\paragraph{Uniqueness on the stated physical ball.}
-Let $v_1,v_2$ be any smooth competitors at the same bend and set
-$h=\widetilde v_1-\widetilde v_2$. To approximate $h$ by compact interior tests, cut it off first below
-height $\delta$ and at radius $R$. On the two transition regions the
-cutoff gradients are bounded by a constant times $1/y$: at the outer
-transition $y\le |q|\le 2R$. Their squared derivative errors are thus
-controlled by integrals of $|h/y|^2$ on shrinking boundary layers and
-receding tails. Both tend to zero, as do the corresponding tails of
-$|\nabla h|^2$. This proves energy convergence as $\delta\downarrow0$
-and $R\to\infty$. Subtracting their aligned
-equations cancels the forcing. Applying \eqref{eq:static-lower} to the
-difference, with the coefficient and bilinear estimates above, gives
-\[
- E(h)\le C_0\left(C_b a+
-     K'\big(E(\widetilde v_1)+E(\widetilde v_2)\big)\right)E(h).
-\]
-Choose $r_0>0$ and an amplitude cutoff $\rho_u>0$ so the factor is less
-than one when both energies are at most $r_0$ and $a<\rho_u$.
-Then $E(h)=0$; the $h/y$ term forces $h=0$ almost everywhere, and
-smoothness gives pointwise equality. Pullback by the inverse alignment
-gives equality of the physical fields. This proves uniqueness even for a
-competitor presented with only the unweighted energy bound.
-
-Finally take $\rho_0$ to be the minimum of the positive cutoffs for the
-weighted construction, the geometric and boundary estimates, uniqueness,
-and $r_0/(1+C)$. Then $C\rho_0\le r_0$ and the constructed solution
-belongs to the same uniqueness class. All constants were fixed before
-$s$, and all estimates were applied at the scalar datum constructed
-above. This proves Theorem~\ref{th:main} under the stated analytic inputs.
-\hfill$\square$
-
-
-\begin{figure}[ht]
-\centering\includegraphics[width=.69\linewidth]{correction-budget.png}
-\caption{The shaded triangle illustrates \eqref{eq:budget} below a linear
-ceiling. The strict bend cutoff excludes the right edge. The fixed
-competitor radius bounds unweighted energy. The graph depicts admissible
-bounds on schematic scales.}
-\end{figure}
-
-\begingroup
-\setlength{\emergencystretch}{2.5em}
-\def\UrlBreaks{\do\.\do\_}
-\section{How the Lean proof works}\label{sec:verify}
-
-The two released Lean proofs conclude the same statement:
-\[
-  \exists\,d:\mathsf{Data},\quad
-  \mathsf{ValidData}\ d\ \land\ \mathsf{ScalarData}\ d\ \land\
-  \mathsf{MinimumKWTarget}\ d.
-\]
-There are two substantive choices in proving it. First, which argument
-shows that the linearized operator can solve for every forcing term?
-Second, which estimate compares two physical corrections in the final
-uniqueness ball? The two endpoints answer these questions differently.
-They use the same reference scalar existence theorem, core lower bound,
-weighted weak-solution construction and ordinary-boundary calculus.
-The following account traces the declarations that the endpoint terms use.
-
-\subsection{One witness for the scalar, geometry and minimum}
-
-The direct endpoint in \nolinkurl{KWExistentialMinimum.lean} has a two-line
-proof. In mathematical notation its proof term is
-\[
-  \langle\, \mathsf{withScalar}\ u,\quad
-    \mathsf{withScalar\_valid}\ u,\quad h_u,\quad
-    \mathsf{minimum\_target}\,(\mathsf{withScalar}\ u)\,\rangle .
-\]
-Read the four entries in order. The first constructs the datum by
-inserting $u$ into the reference geometry. The second certifies its
-geometry. The third already has type $\mathsf{ScalarData}\
-(\mathsf{withScalar}\ u)$. The last applies the direct minimum theorem
-at that very datum. The endpoint obtains $u$ and $h_u$ together by
-eliminating the existential in \nolinkurl{KWExistentialSource.reference}.
-The curvature endpoint uses \nolinkurl{Classical.choose} on the same existence
-proof and \nolinkurl{Classical.choose_spec} to recover the scalar certificate.
-Each proof keeps its chosen witness throughout. Comparing the numerical
-values of two separately selected witnesses plays no role.
-
-Where does the witness come from? In \nolinkurl{KWExistentialReference.lean},
-\nolinkurl{box_solvers} starts with a weak Dirichlet solution operator on each
-box. Local regularity gains a derivative at a time. Once the derivatives
-are continuous, testing the weak equation with localized test functions
-of both signs identifies the classical Laplacian. This supplies the box
-solvers required by \nolinkurl{weak_from_poisson}. Its half-space solution
-retains the barriers and the ordinary-boundary limit.
-\nolinkurl{smooth_of_linear_gain} proves smoothness on $y>0$, and a second
-application of the weak-to-classical result proves the pointwise residual
-is zero there. These are the smoothness and S1--S3 fields of
-\nolinkurl{ScalarData}. The manuscript's bounded-domain existence theorem and
-the box construction thus supply the same kind of witness.
-
-\subsection{The three inputs to the direct proof}
-
-The consumer \nolinkurl{conditional_minimum_kw_target_three_inputs} accepts
-a core lower bound, a zero annihilator and the ordinary calculus.
-For the first two, its binders require proofs for the specified datum
-when its geometry and scalar hypotheses hold. The third is quantified
-over weights and contains its own admissibility conditions.
-\nolinkurl{KWThreeInputsUnconditional.minimum_target} supplies the first two
-theorems to \nolinkurl{minimum_target_from_first_two}; that consumer inserts
-the third. Here is the mathematical content of each proof.
-
-\paragraph{1. Control a correction by its output.}
-For each valid scalar datum, Input~1 produces one $C_0>0$ such that
-$E(v)\le C_0\|Dv\|_2$ for every compact interior correction $v$. A difficult internal step excludes every
-candidate eigenvector of the specified first-order problem on the closed
-interval $[1/2,3/2]$. \nolinkurl{Input1FirstOrderComplete} takes a vector in
-the completed graph, tests its integral eigen-equation, and lifts it to a
-local weak equation. To apply the rigidity argument it needs a smooth
-representative. This is the hypothesis historically called \emph{hReg}.
-\nolinkurl{Input1UnconditionalRegularity.lean} proves it by localizing with
-a cutoff, obtaining rapid Fourier decay, bounding Fourier moments and
-reconstructing smooth representatives that agree almost everywhere.
-\nolinkurl{Input1Unconditional.core_lower_bound} supplies that theorem to the
-first-order proof. Thus a caller at the endpoint supplies the geometry
-and scalar certificates for its datum; the formal development supplies
-the regularity proof.
-
-\paragraph{2. Show that every output obstruction vanishes.}
-The core estimate controls the input of $D$. A separate assertion says
-that $f\in L^2$ orthogonal to $Dv$ for every core test $v$ must vanish.
-The direct proof obtains this from the domain of the complex spatial
-adjoint. Write $T$ for the spatial operator on its core and $A=T^*$.
-The physical difficulty is at the two knots. For a positive deficiency
-vector $Au=iu$, an angular gap and an angular Hardy estimate imply
-that at each knot $j$ there is a small radius on which
-\[
-    \int_{0<R_j<\rho/2}\frac{|u|^2}{R_j}\,\dd x\,\dd w\,\dd y<\infty.
-\]
-This is the \nolinkurl{KnotMass} predicate in the release. Taking the smaller
-of the two radii allows the spatial integration-by-parts identity. It
-makes $\langle Au,u\rangle$ real, hence $Au=iu$ forces $u=0$.
-The one-defect criterion, using the real structure to handle the other
-deficiency space, supplies a self-adjoint realization extending $T$
-whose domain equals the adjoint domain. This is the \emph{hDOM} theorem
-\nolinkurl{Input2Unconditional.domain}.
-
-The formal consumer uses this domain equality to obtain symmetry on
-$D(A)$. A spacetime annihilator gives a time-dependent spatial $L^2$
-field satisfying the weak adjoint evolution. After convolution in time
-with a smooth compactly supported kernel, the squared spatial norm is a
-nonnegative integrable convex function on the entire real line. It must
-vanish: a nonconstant convex function grows at least linearly on one
-tail, and a positive constant is not integrable. Every such convolution
-therefore vanishes. The weak field is zero almost everywhere, giving
-\nolinkurl{Input2Unconditional.static_zero_annihilator}. Section~\ref{sec:static-chain}
-gave a Fourier-in-time written proof of the corresponding implication.
-
-\paragraph{3. Recover the unscaled ordinary trace.}
-The weak existence argument yields a weighted solution. To establish O2
-for its smooth representative, Lean needs a local estimate on patches
-away from the knots. \nolinkurl{Input3SeparatedSource.local_rows} starts with
-a forcing term that vanishes in a neighbourhood of the patch. It proves
-a bound for the separated source and a bound for the remote jump term,
-then takes their common tail so both estimates hold together.
-\nolinkurl{Input3MaskedJets.ordinary_of_rows} transfers these local estimates
-to the ordinary calculus.
-\nolinkurl{Input3OrdinaryCalculusComplete.ordinary_calculus} is quantified
-over all real weights; the application uses the chosen $0<\nu<1/4$.
-This is the formal counterpart of the ordinary-boundary step in
-Section~\ref{sec:finish}.
-
-\subsection{From a completed energy space to a physical solution}
-
-The proof now has a positive $C_0$, the estimate on the core, and its
-zero-annihilator theorem. These are exactly the three fields of
-\nolinkurl{INV} at weight zero in \nolinkurl{A3InverseInterface.lean}. Closing the
-graph preserves the estimate; the annihilator condition supplies dense
-range. This is how the completed problem obtains an inverse. At the
-selected weight $\nu$, \nolinkurl{INV_from_zero} transports the inverse
-estimate, and \nolinkurl{conditional_weak_solution} constructs $X$ in the
-weighted energy completion with $\|X\|\le M\amp$.
-
-An element of this completion does not itself specify smooth pointwise KW
-fields. \nolinkurl{branch_good_from_named_inputs} uses small-amplitude
-interior smoothing and local H\"older estimates to choose a smooth
-physical representative $v$. It proves the gauge and KW equations and
-the O1, K1 and E1 limits on that representative. Its equations imply
-that its augmented residual vanishes. Input~3 converts the initial
-weighted control on the ordinary patches into the tangential trace O2;
-the loop and monodromy argument gives H1. The proof collects these
-properties, both core approximations, and the energy bound under the
-single predicate \nolinkurl{Good} for the same $v$.
-
-For direct uniqueness, \nolinkurl{uniform_physical_unique} takes two arbitrary
-smooth competitors in the fixed unweighted ball. Each has zero aligned
-augmented residual. The aligned uniqueness estimate and the inverse
-coordinate map give agreement everywhere on the half-space. In
-\nolinkurl{A3MinimumTargetAssembly.lean}, the proof sets $C=(2+\nu)M$
-and takes the minimum of the weak-existence, boundary and uniqueness
-cutoffs and $r_0/(C+1)$. This gives $C\rho_0\le r_0$, including when
-$C=0$. Only then does it introduce the bend $s$. For each allowed $s$ it
-returns valid geometry, a witness satisfying \nolinkurl{Good}, and agreement
-for all competitors. These are precisely the three clauses of the target.
-
-\subsection{Where the curvature proof takes a different route}
-
-The same range obstruction can be removed using less information than a
-domain identification. In \nolinkurl{KWPhysicalDefectCurvature.lean} the
-two-knot integral estimate is proved for \emph{every} $u\in D(A)$.
-A diagonal pairing followed by polarization at $x+y$ and $x+iy$ gives
-symmetry of $A$. This implies the following inequality whenever $x$ and
-$Ax$ both lie in $D(A)$:
-\[
-  \|Ax\|^2+\operatorname{Re}\langle x,A^2x\rangle\ge0 .
-\]
-It is called \nolinkurl{Acceleration} because twice the left-hand side is the
-second derivative of $\|\Gamma(t)\|^2$ along a smoothed adjoint
-trajectory satisfying $\Gamma'=A\Gamma$ with $\Gamma(t)=x$.
-\nolinkurl{KWAdjointCurvature.weak_zero} needs precisely this sign to conclude
-that the integrable squared norm vanishes. Hence
-\nolinkurl{annihilator_of_acceleration} supplies the same range statement as
-Input~2. Both Lean proofs use time smoothing and convexity. The direct
-proof enters through the full domain theorem; this proof establishes the
-graph inequality directly from the knot estimates.
-
-The remaining change is at uniqueness. The physical stability theorem
-bounds the distance between small smooth corrections in terms of the
-difference of their augmented outputs. Exact competitors have identical
-zero output, so \nolinkurl{unique_of_stability} concludes agreement.
-\nolinkurl{KWAdjointCurvature.minimum_target} uses this uniqueness proof with
-the shared weak construction and trace theorems. In
-\nolinkurl{KWReferenceCurvatureGoal.lean}, the declaration
-\nolinkurl{reference_with_error} also gives a quantitative statement on its
-chosen reference datum. After taking a common small ball and amplitude
-cutoff, let $w$ be the good solution there and $u$ any smooth trial
-correction in that ball. Let $\mathcal R_s(u)$ denote the pullback of its physical augmented output
-by the alignment, including transport of the output components. Then
-\[
- E(\widetilde u-\widetilde w)\le L\|\mathcal R_s(u)\|_2 .
-\]
-The norm on the right is finite. This companion estimate explains what
-the additional stability argument buys even when a trial correction has
-a nonzero residual.
-
-\par\endgroup
-
-\subsection{How the manuscript and the formal routes correspond}
-The manuscript's two-bend theorem (Appendix~\ref{sec:two}) uses the
-first-order indicial exclusion $(-2,0)$ at charges one and two on the
-identified angular domain, and a single ordinary-face parametrix on its
-stated weighted spaces. The additional boundary expansion hypothesis I2
-is used for the stronger one-bend expansion in Appendix~\ref{sec:onestrand}.
-
-The registered written implication packages the dependencies differently.
-The four scalar premises are smooth barrier existence on bounded domains,
-an interior $W^{2,4}$ estimate, Sobolev embedding and an interior Schauder
-estimate. These construct a valid datum carrying one scalar. Its two
-spatial premises are quantified over valid data carrying such scalars;
-they are specialized to that very datum. The last premise is the
-ordinary calculus quantified over weights, with admissibility guards
-inside its definition. Applying the three-input minimum at the chosen
-datum gives precisely the existential above. For a step-by-step source
-index see \file{docs/written.md}.
-
-In the later written supplier for the core lower bound, the rigidity step
-uses the corrected closed spectral interval $[1/2,3/2]$ for the project's
-charge-two realization of the angular operator in Taubes's lectures \cite{Taubes}. This is a separate operator convention
-from the first-order indicial exponent in Appendix~\ref{sec:imports}.
-The zero-annihilator supplier retains the angular realization, compact
-resolvent, eigenbasis and the transfer estimates at the two physical knots.
-The ordinary supplier fixes, for each patch size and $0<\nu<1/4$, the map
-\[
- \Gamma f=\Gamma_0(P_0 f)+\Gamma_\perp(f-P_0 f),
- \qquad P_0 f(y)=|\mathbb T^3|^{-1}\int_{\mathbb T^3}f(x,y)\,\dd x .
-\]
-It proves the two weighted mapping estimates for this same map and controls cutoff
-localization. Together with the specified interior regularity and classical
-patch estimates, these give a single solution operator with the required
-localized inverse, extension and full-source estimates. The zero-profile
-implication then yields the ordinary calculus. These retained hypotheses are
-part of the scope of those written suppliers.
-
-The release's source indexes \file{docs/domain.md} and
-\file{docs/curvature.md} link each formal step to its Lean declaration.
-The written route and its premises are indexed in \file{docs/written.md}.
+The intermediate three-input theorem is an implication. The direct
+endpoint applies it with the core bound, zero annihilator and ordinary
+calculus supplied by the formal proofs above. The curvature endpoint
+uses the alternate annihilator and uniqueness arguments in its own
+assembly. The source record distinguishes declarations used by the
+proof terms from modules whose files are available as imports.
 
 \begin{center}\small
-\begin{tabular}{@{}ll@{}}
-\textbf{Object to inspect} & \textbf{File under \file{lean/}}\\ \hline
-Reference geometry and profiles & \file{AdmissibleDataFixture.lean}\\
-Boundary curves and alignment & \file{TwoStrandApproximation.lean}\\
-Scalar construction & \file{KWExistentialReference.lean}\\
-Good, competitor, uniqueness, target & \file{MinimumTarget.lean}\\
-Three-input assembly and direct endpoint & \file{KWThreeInputsUnconditional.lean}\\
- & \file{KWExistentialMinimum.lean}\\
-Curvature endpoint and residual estimate & \file{KWReferenceCurvatureGoal.lean}
-\end{tabular}
+\begin{tabular}{@{}ll@{}}\toprule
+\textbf{Proof step} & \textbf{File under \file{lean/}}\\ \midrule
+Reference scalar & \id{KWExistentialReference.lean}\\
+Core lower bound & \id{Input1UnconditionalCoercivity.lean}\\
+Adjoint domain and direct annihilator & \id{Input2UnconditionalDomain.lean}\\
+Curvature and its annihilator & \id{KWPhysicalDefectCurvature.lean}\\
+Weighted graph solution & \id{A3WeakExistence.lean}\\
+Ordinary calculus and smooth solution & \id{Input3OrdinaryCalculusComplete.lean}, \id{A3BranchGood.lean}\\
+Direct assembly and final witness & \id{A3MinimumTargetAssembly.lean}, \id{KWExistentialMinimum.lean}\\
+Curvature assembly and final witness & \id{KWCurvatureMinimum.lean}, \id{KWReferenceCurvatureGoal.lean}\\
+\bottomrule\end{tabular}
 \end{center}
-
-\subsection{What the release checks}
-The proof snapshot is release \file{17016eb}. With the matching Lean 4.19.0
+The line-by-line maps are \id{docs/domain.md} and \id{docs/curvature.md}.
+The Lean sources and replay evidence are pinned to release \file{17016eb}. With the matching Lean 4.19.0
 toolchain and verified object cache, run
 \begin{center}\small\file{python tools/kw.py endpoints ../kw-objects}\end{center}
 This re-elaborates both endpoints at trust level zero, checks their common type
@@ -702,22 +281,10 @@ remains open. The geometric conclusion concerns the reference family and
 its fixed-gauge energy ball. Extending it to another link requires a new
 geometric datum and corresponding analysis.
 
-\clearpage
-\appendix
-\numberwithin{theorem}{section}
-\input{analytic-details}
-\clearpage
-\begin{thebibliography}{99}\small
+
+\begin{thebibliography}{9}\small
 \bibitem{kw} A.~Kapustin and E.~Witten, Electric-magnetic duality and the
 geometric Langlands program. \href{https://arxiv.org/abs/hep-th/0604151}{arXiv:hep-th/0604151}.
-\bibitem{MW14} R.~Mazzeo, E.~Witten, \emph{The Nahm pole boundary condition}, in: The influence of Solomon Lefschetz in geometry and topology, Contemp.\ Math.\ 621, Amer.\ Math.\ Soc., 2014, 171--226; \href{https://arxiv.org/abs/1311.3167}{arXiv:1311.3167}.
 \bibitem{MW20} R.~Mazzeo, E.~Witten, \emph{The KW equations and the Nahm pole boundary condition with knots}, Comm.\ Anal.\ Geom.\ 28 (2020), no.\ 4, 871--942; \href{https://arxiv.org/abs/1712.00835v2}{arXiv:1712.00835v2}.
-\bibitem{HM19} S.~He, R.~Mazzeo, \emph{The extended Bogomolny equations and generalized Nahm pole boundary condition}, Geom.\ Topol.\ 23 (2019) 2475--2517; \href{https://arxiv.org/abs/1710.10645}{arXiv:1710.10645}.
-\bibitem{Sat72} D.~H.~Sattinger, \emph{Monotone methods in nonlinear elliptic and parabolic boundary value problems}, Indiana Univ.\ Math.\ J.\ 21 (1972), no.\ 11, 979--1000.
-\bibitem{Ama76} H.~Amann, \emph{Fixed point equations and nonlinear eigenvalue problems in ordered Banach spaces}, SIAM Rev.\ 18 (1976) 620--709.
-\bibitem{GT} D.~Gilbarg, N.~S.~Trudinger, \emph{Elliptic partial differential equations of second order}, Springer, 2001.
-\bibitem{Taubes} C.~H.~Taubes, \emph{Lectures on the linearized
-Kapustin--Witten equations on $(0,\infty)\times Y$} (2020).
-\href{https://arxiv.org/abs/2008.09538}{arXiv:2008.09538}.
 \end{thebibliography}
 \end{document}
