@@ -1,0 +1,20 @@
+# Small bends of two boundary strands in the Kapustin–Witten equations
+
+> A Lean 4 formalization and mathematical paper about a fixed pair of boundary strands in Euclidean four-dimensional half-space. For every sufficiently small pair of bend amplitudes, the fields admit a smooth correction with a linear energy bound. Uniqueness holds in the specified gauge and unweighted energy ball.
+
+The profiles are fixed, smooth and compactly supported. The quantifiers and the choice of norm matter when comparing this result with other gauge-theoretic boundary problems. The repository uses “KW minimum” for this particular collection of conclusions.
+
+## Theorem and proofs
+
+- [Target and solution classes](lean/MinimumTarget.lean) defines `Good`, `Competitor` and `MinimumKWTarget`.
+- [Direct Lean endpoint](lean/KWExistentialMinimum.lean) proves `KWExistentialSource.exists_valid_scalar_minimum_kw_target` via the spatial adjoint domain.
+- [Curvature Lean endpoint](lean/KWReferenceCurvatureGoal.lean) proves `KWReferenceCurvature.exists_valid_scalar_minimum_kw_target` via an adjoint curvature estimate. The companion declaration `KWReferenceCurvature.reference_with_error` bounds the error of a trial correction by its augmented residual.
+- [Mathematical paper](paper/kw-two-strands.tex) states the theorem and includes the [proof sections](paper/analytic-details.tex) following both Lean arguments.
+
+## Evidence and reuse
+
+- [Proof routes and individual steps (JSON)](proof/routes.json) maps each route to source files. Its written route records the earlier conditional composition.
+- [Review decisions (JSON)](proof/reviews.json) records the status of each Lean endpoint and qualifications inherited from its dependencies.
+- [Verification record](proof/verification.md) describes the trust-level-zero endpoint checks against frozen compiled dependencies. A fresh bottom-up build of the full research target remains open.
+- [Replay commands](README.md#check-the-two-minimum-theorems) reproduce the endpoint checks. [Agent guide](AGENTS.md) explains how to find imports and consumers.
+- [Citation metadata](CITATION.cff) gives the software credit and subject keywords.

@@ -1,10 +1,12 @@
-# KW knot scaffold
+# Small bends of two boundary strands in the Kapustin–Witten equations
 
-Project by **Claude + Astra + Soth02**.
+KW knot scaffold is a Lean 4 and mathlib project by **Claude + Astra + Soth02**. It studies a gauge theory boundary problem with a generalized Nahm pole along two strands.
 
 **Two straight strands lie on the boundary of a four-dimensional half-space. Give each strand a small, localized bend. The Kapustin–Witten fields can be corrected to fit the new boundary and still solve the equations.** For this reference geometry the proof gives a bound on the correction. Any two smooth solutions in the specified gauge and energy ball agree throughout the open half-space.
 
 [Illustrated introduction](docs/guide.md) · [Mathematical proof following Lean (PDF)](paper/kw-two-strands.pdf) · [LaTeX source](paper/kw-two-strands.tex) · [Lean theorem](lean/KWExistentialMinimum.lean)
+
+[Theorem index for agents](llms.txt) · [Machine-readable proof routes](proof/routes.json) · [Cite the software](CITATION.cff)
 
 [![Oblique boundary view of two strands at x = +4 and x = −4, each with a localized bend.](docs/figures/boundary-bends.png)](docs/guide.md)
 

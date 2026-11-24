@@ -1,9 +1,10 @@
 {
   ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
   ".gitignore": "6594338ddd8d4d0a98df8a0ad3e1661d53dedfed9ac0cbeae74cdd44c98c6c05",
-  "AGENTS.md": "61aff3be35713c1273c445f7cfdba120892a500843d23699881e1f7d3e641d2a",
+  "AGENTS.md": "fe52011a9459f52156efc96b415f91cf910441368753c6836aa74b7784f33152",
   "checks/Endpoints.lean": "8ec6901ee10850d68585c97ec0f302104bc6240c5902b7ae39840803b19f8549",
   "checks/Imports.lean": "124d435fb6de0f32ecaef0ffbdbcfb89d301e20f04f88b66ba9dcd4b325b9e4b",
+  "CITATION.cff": "0157162460480de02271186d39deba354a94995fbacf21e64ebb2b6f6634160d",
   "docs/curvature.md": "c6c4450f3130ff9dba5d6fd14d8fc32d573e9fc0c2b361fa8b75f72789ad9d14",
   "docs/domain.md": "b948e124fd50ba18828fb010b40c928ff6c3d492ae43346e4ab3f25848cf5101",
   "docs/figures/boundary-bends.gif": "cf551b7038b77372100e046f142a17e4be36ffe7634bea13e1090d6536091d19",
@@ -5244,6 +5245,7 @@
   "lean/ZPNRows7209.lean": "b4ed90c63256019335322351961fd23ae54e5c4d708deebd50f28531087a194e",
   "lean/ZPNStageXx209.lean": "4b997b3b2d7eb204e34388f853218d3233546835b7f73845a688f3d333e2db61",
   "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "llms.txt": "0d61d9b0fc0751efb9679c6e38a8b89789f29f1442a7899d5a3feed1c92f5a2a",
   "notices/aesop-LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
   "notices/batteries-LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
   "notices/Cli-LICENSE": "48b9d91732f2ff7e5e74150d9d3a6454ff8cec17ca8be0eb28b745f9ee4f3ffe",
@@ -5290,6 +5292,6 @@
   "proof/routes.json": "84563827f10a8a299589ef25e62986ab5679bb4bafbf8b158c77f2629249b170",
   "proof/source-gaps.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "proof/verification.md": "3960e3cfe097eb1b4cd7ad9d185f175f0f48e708890c794c6f380ed573321558",
-  "README.md": "e6c5a8db4c60fd39a4efc5c98a0fc16ee18d8912d71b231cd4ed230c2d1a0d2d",
+  "README.md": "4edea39eca2a12fb34c5de25dcfc94890772dc422fe220e65c9f97347f18ccac",
   "tools/kw.py": "84b91339bf2c3702a409582f6dc5fe11061ddba13290458bbde060578fb8effc"
 }

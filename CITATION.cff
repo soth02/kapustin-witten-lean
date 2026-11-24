@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+type: software
+message: "Cite this software when using the Lean proofs or the two-strand scaffold. Include the release identifier or Git commit you used."
+title: "KW knot scaffold: Small bends of two boundary strands in the Kapustin–Witten equations"
+authors:
+  - name: "Claude + Astra + Soth02"
+abstract: >-
+  Two Lean 4 proofs establish existence of a smooth correction for sufficiently
+  small, compactly supported bends of a fixed pair of boundary strands in the
+  Kapustin-Witten equations on Euclidean four-dimensional half-space. The
+  correction obeys a linear energy bound and is unique among smooth solutions
+  in the specified gauge and unweighted energy ball. The package contains the
+  theorem statements, a mathematical account of both proofs, and the commands
+  for checking the endpoints against the frozen compiled dependencies.
+keywords:
+  - Kapustin-Witten equations
+  - gauge theory
+  - generalized Nahm pole
+  - elliptic partial differential equations
+  - geometric analysis
+  - boundary knots
+  - Lean 4
+  - mathlib
+  - formalized mathematics
