@@ -13,6 +13,9 @@ The profiles are fixed, smooth and compactly supported. The quantifiers and the 
 
 ## Evidence and reuse
 
+- [Searchable interfaces (JSON)](proof/interfaces.json) links mathematical terms to qualified Lean declarations, direct imports, source lines and paper sections.
+- [Reuse guide](docs/reuse.md) explains which hypotheses to supply for a new datum. Its [checked example](examples/OneStrandBend.lean) specializes the two-strand family by varying only the first bend amplitude.
+
 - [Proof routes and individual steps (JSON)](proof/routes.json) maps each route to source files. Its written route records the earlier conditional composition.
 - [Review decisions (JSON)](proof/reviews.json) records the status of each Lean endpoint and qualifications inherited from its dependencies.
 - [Verification record](proof/verification.md) describes the trust-level-zero endpoint checks against frozen compiled dependencies. A fresh bottom-up build of the full research target remains open.

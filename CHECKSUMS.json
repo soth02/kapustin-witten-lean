@@ -1,7 +1,7 @@
 {
   ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
   ".gitignore": "6594338ddd8d4d0a98df8a0ad3e1661d53dedfed9ac0cbeae74cdd44c98c6c05",
-  "AGENTS.md": "fe52011a9459f52156efc96b415f91cf910441368753c6836aa74b7784f33152",
+  "AGENTS.md": "d3b058191c1bd22cc72fb80a5ea5c6fd9c5b1ba2e989d0f636fe94f7fdd6d79f",
   "checks/Endpoints.lean": "8ec6901ee10850d68585c97ec0f302104bc6240c5902b7ae39840803b19f8549",
   "checks/Imports.lean": "124d435fb6de0f32ecaef0ffbdbcfb89d301e20f04f88b66ba9dcd4b325b9e4b",
   "CITATION.cff": "0157162460480de02271186d39deba354a94995fbacf21e64ebb2b6f6634160d",
@@ -15,7 +15,9 @@
   "docs/figures/correction-budget.png": "a7b056917419302233e3f43f83bbe4e938f717f386560671a052e0adb5e908d9",
   "docs/figures/scenes.py": "84cf3cee59faa919dbc8d3b73cd9e8a58907706da983988b52de27a92c72575f",
   "docs/guide.md": "ab4ffe9347bcdb347378a01ae1fd058dc7d642692cac2674b438d2cc2cdae3c6",
+  "docs/reuse.md": "a3b48ce6043f00507d2c3a62c9086fbf27c6dbcfe29f529eb013542b7bc1476f",
   "docs/written.md": "255296236a84900c75ebfe247d9725ad1199b6d358325c1e04512fb95ea03c4e",
+  "examples/OneStrandBend.lean": "0b5c1f5a69833f090daf74762e4217dac050fbf745b5b30b9c50b781783dcc27",
   "lake-manifest.json": "4b97071dd01e1dd5db571993419723a765f829f5c3a67e7fd2498266c5ff2ca5",
   "lakefile.toml": "8dc49ad9a224b6f33a5787630b8e0b628d45ff28f22efb0afc29d45eae3d07a5",
   "lean/A1ActualCoefficients.lean": "1e10a92e5df3599247321b46544847a7b1e0c623ac5d05297d6304b337e7d6d6",
@@ -5245,7 +5247,7 @@
   "lean/ZPNRows7209.lean": "b4ed90c63256019335322351961fd23ae54e5c4d708deebd50f28531087a194e",
   "lean/ZPNStageXx209.lean": "4b997b3b2d7eb204e34388f853218d3233546835b7f73845a688f3d333e2db61",
   "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
-  "llms.txt": "0d61d9b0fc0751efb9679c6e38a8b89789f29f1442a7899d5a3feed1c92f5a2a",
+  "llms.txt": "dc176ed003535ed90e63e52e8064de3d10fc73cc87597f6841e20cb2c961f995",
   "notices/aesop-LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
   "notices/batteries-LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
   "notices/Cli-LICENSE": "48b9d91732f2ff7e5e74150d9d3a6454ff8cec17ca8be0eb28b745f9ee4f3ffe",
@@ -5286,12 +5288,13 @@
   "proof/excerpts/kw-proof-written--w-ord-proof-69-77.txt": "81db9c9fce655e2334306ce8629ceaef7fecc14a87600519eb2328dea463dd91",
   "proof/excerpts/kw-proof-written--w-ord-proof-98-107.txt": "33a148ca94069b4c8323accfcd1ccd3b652a9387b5a8e6cebbcc014829fd35e1",
   "proof/excerpts/kw-proof-written--w-sattinger-17-23.txt": "c25428f17f7a2e23640054325804b0c5ea1e32cd3fe9416a291306bfcd7755ed",
+  "proof/interfaces.json": "f20afcf6f51f01edc90779158c08c308ed5cdc7a55ec586e393a51e6bf8b9008",
   "proof/modules.json": "598dc2c802d853f65b4dab9a05b7a8041cb7858abf3131d1c62f3a37c3a8afa8",
   "proof/replay-parts.json": "8b0ec379f5f6f0c21096b5a5a2c302ed0379621bcdb5122f5c2edc4f99ac391b",
   "proof/reviews.json": "06d4b2cbb04bca3802cf00dbb83d1deab112c9b2716c9d29c42fb96c6910447f",
   "proof/routes.json": "84563827f10a8a299589ef25e62986ab5679bb4bafbf8b158c77f2629249b170",
   "proof/source-gaps.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "proof/verification.md": "3960e3cfe097eb1b4cd7ad9d185f175f0f48e708890c794c6f380ed573321558",
-  "README.md": "4edea39eca2a12fb34c5de25dcfc94890772dc422fe220e65c9f97347f18ccac",
-  "tools/kw.py": "84b91339bf2c3702a409582f6dc5fe11061ddba13290458bbde060578fb8effc"
+  "README.md": "8c0a90cba60df1355b86780192fe525bc21a8fd1a2ac5c078c295869dcc06fa0",
+  "tools/kw.py": "764afc7551330de1ac7299dc9ad674eff8ee24a26e0221749b3b3f3d881371aa"
 }

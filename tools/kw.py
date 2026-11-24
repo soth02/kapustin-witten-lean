@@ -24,6 +24,28 @@ def load(name):
     return json.loads((ROOT / name).read_bytes())
 
 
+def find_interfaces(query, as_json):
+    """Search the curated paper-to-Lean index without loading the compiled module graph."""
+    words = " ".join(query).casefold().split()
+    check(words, "Enter a mathematical term or Lean name.")
+    entries = load("proof/interfaces.json")["entries"]
+    matches = []
+    for entry in entries:
+        text = " ".join(entry[key] for key in ("symbol", "module", "title", "summary")).casefold()
+        if all(word in text for word in words):
+            matches.append(entry)
+    if as_json:
+        print(json.dumps(matches, indent=2))
+    elif matches:
+        for entry in matches:
+            sections = ", ".join(map(str, entry["paper_sections"]))
+            print(f"{entry['symbol']}  ({entry['title']})")
+            print(f"  {entry['source']}:{entry['line']} | paper section(s) {sections}")
+            print(f"  {entry['summary']}")
+    else:
+        print("No matching interface. For the full source tree, search lean/ or proof/routes.json.")
+
+
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -182,14 +204,19 @@ def compiled(mode, cache, executable):
         else:
             for name in roots:
                 build(name)
-            run = subprocess.run([lean, "-t", "0", "Endpoints.lean"], env=env, cwd=ROOT/"checks",
-                                 check=True, capture_output=True, text=True, encoding="utf8")
-            for decl in ["KWExistentialSource.exists_valid_scalar_minimum_kw_target",
-                         "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target"]:
-                found = re.search(re.escape("'"+decl+"' depends on axioms:")+"\\s*\\[([^\\]]+)\\]", run.stdout)
-                check(found and {s.strip() for s in found[1].split(",")} == {"propext","Quot.sound","Classical.choice"},
-                      "Unexpected axiom report for " + decl)
-            print(run.stdout.strip())
+            consumers = {
+                "checks/Endpoints.lean": ["KWExistentialSource.exists_valid_scalar_minimum_kw_target",
+                                          "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target"],
+                "examples/OneStrandBend.lean": ["KWScaffold.one_strand_bend"],
+            }
+            for source, declarations in consumers.items():
+                run = subprocess.run([lean, "-t", "0", source], env=env, cwd=ROOT,
+                                     check=True, capture_output=True, text=True, encoding="utf8")
+                for decl in declarations:
+                    found = re.search(re.escape("'"+decl+"' depends on axioms:")+"\\s*\\[([^\\]]+)\\]", run.stdout)
+                    check(found and {s.strip() for s in found[1].split(",")} == {"propext","Quot.sound","Classical.choice"},
+                          "Unexpected axiom report for " + decl)
+                print(run.stdout.strip())
 
 
 def main():
@@ -199,6 +226,9 @@ def main():
     sub.add_parser("headers").add_argument("--lean", default="lean")
     mod = sub.add_parser("module")
     mod.add_argument("name")
+    search = sub.add_parser("find", help="search mathematical terms and Lean names in the interface index")
+    search.add_argument("terms", nargs="+")
+    search.add_argument("--json", action="store_true", help="emit matching entries as a JSON array")
     unpack = sub.add_parser("unpack")
     unpack.add_argument("assets", type=Path)
     unpack.add_argument("cache", type=Path)
@@ -211,6 +241,8 @@ def main():
         verify()
     elif args.command == "headers":
         headers(args.lean)
+    elif args.command == "find":
+        find_interfaces(args.terms, args.json)
     elif args.command == "module":
         modules = load("proof/modules.json")
         check(args.name in modules, "Unknown module: " + args.name)

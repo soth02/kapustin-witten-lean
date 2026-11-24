@@ -6,7 +6,7 @@ KW knot scaffold is a Lean 4 and mathlib project by **Claude + Astra + Soth02**.
 
 [Illustrated introduction](docs/guide.md) · [Mathematical proof following Lean (PDF)](paper/kw-two-strands.pdf) · [LaTeX source](paper/kw-two-strands.tex) · [Lean theorem](lean/KWExistentialMinimum.lean)
 
-[Theorem index for agents](llms.txt) · [Machine-readable proof routes](proof/routes.json) · [Cite the software](CITATION.cff)
+[Apply the theorem to a bend](docs/reuse.md) · [Searchable Lean interfaces](proof/interfaces.json) · [Theorem index for agents](llms.txt) · [Cite the software](CITATION.cff)
 
 [![Oblique boundary view of two strands at x = +4 and x = −4, each with a localized bend.](docs/figures/boundary-bends.png)](docs/guide.md)
 
@@ -30,7 +30,7 @@ Read the [direct endpoint](lean/KWExistentialMinimum.lean) alongside the [defini
 | [Curvature Lean proof](docs/curvature.md) | A curvature estimate replaces the spatial adjoint-domain step. A companion theorem controls error by the residual. | Theorem review 4325 was partial. Review 4327 accepted the corrected path. |
 | [Earlier conditional composition](docs/written.md) | A shorter argument shows how four scalar PDE premises and three analytic inputs give the existential statement. | The composition retains those seven premises. |
 
-Each proof map links individual steps to source lines. The [module index](proof/modules.json) records the direct imports of the selected compiled objects. The [agent guide](AGENTS.md) explains how to trace a supplier to a theorem that uses it.
+Each proof map links individual steps to source lines. The [machine-readable routes](proof/routes.json) describe the steps. The [module index](proof/modules.json) records the direct imports of the selected compiled objects. The [agent guide](AGENTS.md) explains how to trace a supplier to a theorem that uses it.
 
 ## Read the mathematical proof
 
@@ -44,6 +44,7 @@ With Python 3.11 or later, these commands run offline from the repository root.
 
 ```sh
 python tools/kw.py verify
+python tools/kw.py find loop holonomy
 python tools/kw.py module AdmissibleDataFixture
 ```
 
@@ -69,6 +70,8 @@ python tools/kw.py endpoints ../kw-objects
 ```
 
 Use `--lean /path/to/lean` on the last two commands to select an executable. The seed command compiles every project dependency of the geometry fixture from source against the frozen upstream objects. The endpoint command re-elaborates both endpoint files against the frozen compiled library at trust level zero, applies each theorem to the displayed existential, and checks both transitive axiom reports. The expected axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+The endpoint command also checks the [one-strand bend example](examples/OneStrandBend.lean). This downstream proof keeps both strands and sets the second amplitude to zero. The [reuse guide](docs/reuse.md) explains which hypotheses an extension needs and connects the statement to the gauge-theory literature.
 
 ## Release scope
 

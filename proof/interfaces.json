@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "symbol": "KWTargetApproximation.Data",
+      "kind": "structure",
+      "module": "TwoStrandApproximation",
+      "source": "lean/TwoStrandApproximation.lean",
+      "line": 13,
+      "paper_sections": [
+        1,
+        2
+      ],
+      "title": "Two-strand datum",
+      "summary": "Two opposite centers, two bend profiles, cutoffs and a reference scalar."
+    },
+    {
+      "symbol": "KWTargetApproximation.ValidData",
+      "kind": "def",
+      "module": "TwoStrandApproximation",
+      "source": "lean/TwoStrandApproximation.lean",
+      "line": 27,
+      "paper_sections": [
+        1,
+        2
+      ],
+      "title": "Admissible geometry",
+      "summary": "Separation, support, smoothness and cutoff hypotheses for a supplied datum."
+    },
+    {
+      "symbol": "KWMinimumTarget.ScalarData",
+      "kind": "def",
+      "module": "MinimumTarget",
+      "source": "lean/MinimumTarget.lean",
+      "line": 34,
+      "paper_sections": [
+        2
+      ],
+      "title": "Reference scalar hypotheses",
+      "summary": "Interior smoothness, scalar equation S1, global logarithmic bound S2 and ordinary boundary limit S3."
+    },
+    {
+      "symbol": "KWExistentialSource.reference",
+      "kind": "theorem",
+      "module": "KWExistentialReference",
+      "source": "lean/KWExistentialReference.lean",
+      "line": 25,
+      "paper_sections": [
+        2
+      ],
+      "title": "Construct the reference scalar",
+      "summary": "Dirichlet boxes produce a scalar satisfying the scalar hypotheses on the reference geometry."
+    },
+    {
+      "symbol": "KWDataExist212.residual_value",
+      "kind": "theorem",
+      "module": "Core212",
+      "source": "lean/Core212.lean",
+      "line": 171,
+      "paper_sections": [
+        2
+      ],
+      "title": "Counterexample to the scalar ansatz",
+      "summary": "The explicit logarithmic candidate has scalar residual 1/65 at the test point."
+    },
+    {
+      "symbol": "KWTargetEnergy.energy",
+      "kind": "def",
+      "module": "EnergyFunctionals",
+      "source": "lean/EnergyFunctionals.lean",
+      "line": 34,
+      "paper_sections": [
+        3
+      ],
+      "title": "Unweighted energy norm",
+      "summary": "Square root of the energy integral, used on the aligned correction in the uniqueness ball."
+    },
+    {
+      "symbol": "KWTargetEnergy.weightedEnergy",
+      "kind": "def",
+      "module": "EnergyFunctionals",
+      "source": "lean/EnergyFunctionals.lean",
+      "line": 43,
+      "paper_sections": [
+        3
+      ],
+      "title": "Weighted energy norm",
+      "summary": "Applies the energy norm to the weighted field, including derivatives of the weight."
+    },
+    {
+      "symbol": "KWMinimumTarget.Good",
+      "kind": "def",
+      "module": "MinimumTarget",
+      "source": "lean/MinimumTarget.lean",
+      "line": 48,
+      "paper_sections": [
+        3,
+        7
+      ],
+      "title": "Constructed smooth correction",
+      "summary": "Energy bound, gauge, field equations and all five boundary and end conditions for one correction."
+    },
+    {
+      "symbol": "KWMinimumTarget.Competitor",
+      "kind": "def",
+      "module": "MinimumTarget",
+      "source": "lean/MinimumTarget.lean",
+      "line": 63,
+      "paper_sections": [
+        3,
+        8
+      ],
+      "title": "Uniqueness class",
+      "summary": "Smooth exact corrections in the prescribed gauge and a fixed unweighted energy ball."
+    },
+    {
+      "symbol": "KWMinimumTarget.good_is_competitor",
+      "kind": "theorem",
+      "module": "MinimumTarget",
+      "source": "lean/MinimumTarget.lean",
+      "line": 120,
+      "paper_sections": [
+        3,
+        8
+      ],
+      "title": "Place the solution in the uniqueness ball",
+      "summary": "Converts Good into Competitor using the small amplitude bound and the radius budget."
+    },
+    {
+      "symbol": "KWMinimumTarget.MinimumKWTarget",
+      "kind": "def",
+      "module": "MinimumTarget",
+      "source": "lean/MinimumTarget.lean",
+      "line": 73,
+      "paper_sections": [
+        3,
+        8
+      ],
+      "title": "Quantified minimum target",
+      "summary": "Fix the datum, then the constants, then choose the bend amplitudes. Gives existence and local uniqueness."
+    },
+    {
+      "symbol": "KWTargetBoundary.O1",
+      "kind": "def",
+      "module": "BoundaryConclusions",
+      "source": "lean/BoundaryConclusions.lean",
+      "line": 40,
+      "paper_sections": [
+        7
+      ],
+      "title": "Ordinary Nahm pole limit",
+      "summary": "Height-scaled Higgs and connection components converge in the orthonormal frame on ordinary boundary compact sets."
+    },
+    {
+      "symbol": "KWTargetBoundary.O2",
+      "kind": "def",
+      "module": "BoundaryConclusions",
+      "source": "lean/BoundaryConclusions.lean",
+      "line": 47,
+      "paper_sections": [
+        7
+      ],
+      "title": "Ordinary tangential connection trace",
+      "summary": "The tangential chart pullback converges uniformly on ordinary boundary compact sets."
+    },
+    {
+      "symbol": "KWTargetBoundary.K1",
+      "kind": "def",
+      "module": "BoundaryConclusions",
+      "source": "lean/BoundaryConclusions.lean",
+      "line": 85,
+      "paper_sections": [
+        7
+      ],
+      "title": "Charge-one strand limit",
+      "summary": "The scaled difference from the knot model tends uniformly to zero in the Fermi frame over a bounded strand interval and the upper hemisphere."
+    },
+    {
+      "symbol": "KWTargetBoundary.H1",
+      "kind": "def",
+      "module": "BoundaryConclusions",
+      "source": "lean/BoundaryConclusions.lean",
+      "line": 143,
+      "paper_sections": [
+        7
+      ],
+      "title": "Loop holonomy and prescribed monodromy",
+      "summary": "Along each fixed ordinary loop the connection trace converges and the limiting connection has the prescribed parallel transport."
+    },
+    {
+      "symbol": "KWTargetBoundary.E1",
+      "kind": "def",
+      "module": "BoundaryConclusions",
+      "source": "lean/BoundaryConclusions.lean",
+      "line": 97,
+      "paper_sections": [
+        7
+      ],
+      "title": "Uniform escape at infinity",
+      "summary": "Height times the size of the difference from the static background tends to zero as radius tends to infinity."
+    },
+    {
+      "symbol": "Input1Unconditional.interior_regularity",
+      "kind": "theorem",
+      "module": "Input1UnconditionalRegularity",
+      "source": "lean/Input1UnconditionalRegularity.lean",
+      "line": 13,
+      "paper_sections": [
+        4
+      ],
+      "title": "Interior regularity (hReg)",
+      "summary": "Supplies the interior regularity used in the static core estimate."
+    },
+    {
+      "symbol": "Input1Unconditional.core_lower_bound",
+      "kind": "theorem",
+      "module": "Input1UnconditionalCoercivity",
+      "source": "lean/Input1UnconditionalCoercivity.lean",
+      "line": 12,
+      "paper_sections": [
+        4
+      ],
+      "title": "Coercivity (Input 1)",
+      "summary": "Gives the lower bound for the unweighted static core on valid scalar data."
+    },
+    {
+      "symbol": "Input2Unconditional.domain",
+      "kind": "theorem",
+      "module": "Input2UnconditionalDomain",
+      "source": "lean/Input2UnconditionalDomain.lean",
+      "line": 10,
+      "paper_sections": [
+        5
+      ],
+      "title": "Spatial adjoint domain (hDOM)",
+      "summary": "The direct argument identifies the minimal and maximal domains on valid scalar data."
+    },
+    {
+      "symbol": "Input2Unconditional.static_zero_annihilator",
+      "kind": "theorem",
+      "module": "Input2UnconditionalDomain",
+      "source": "lean/Input2UnconditionalDomain.lean",
+      "line": 17,
+      "paper_sections": [
+        5
+      ],
+      "title": "Zero annihilator (Input 2)",
+      "summary": "Eliminates the spacetime obstruction to solving via the spatial domain theorem."
+    },
+    {
+      "symbol": "KWAdjointCurvature.physical_acceleration",
+      "kind": "theorem",
+      "module": "KWPhysicalDefectCurvature",
+      "source": "lean/KWPhysicalDefectCurvature.lean",
+      "line": 33,
+      "paper_sections": [
+        5
+      ],
+      "title": "Adjoint curvature estimate",
+      "summary": "Supplies the acceleration inequality used by the alternative proof of the zero annihilator."
+    },
+    {
+      "symbol": "KWA3WeakExistence.conditional_weak_solution",
+      "kind": "theorem",
+      "module": "A3WeakExistence",
+      "source": "lean/A3WeakExistence.lean",
+      "line": 15,
+      "paper_sections": [
+        6
+      ],
+      "title": "Weighted weak correction",
+      "summary": "Constructs a solution in the completed space using the supplied weighted inverse and other explicit hypotheses."
+    },
+    {
+      "symbol": "Input3OrdinaryCalculusComplete.ordinary_calculus",
+      "kind": "theorem",
+      "module": "Input3OrdinaryCalculusComplete",
+      "source": "lean/Input3OrdinaryCalculusComplete.lean",
+      "line": 10,
+      "paper_sections": [
+        7
+      ],
+      "title": "Ordinary boundary calculus (Input 3)",
+      "summary": "Supplies the ordinary boundary estimates used to recover the smooth physical solution."
+    },
+    {
+      "symbol": "KWThreeInputsUnconditional.minimum_target",
+      "kind": "theorem",
+      "module": "KWThreeInputsUnconditional",
+      "source": "lean/KWThreeInputsUnconditional.lean",
+      "line": 10,
+      "paper_sections": [
+        8
+      ],
+      "title": "Apply the minimum to your datum",
+      "summary": "Use with proofs of ValidData and ScalarData for the same datum to obtain the uniform constants and solution family."
+    },
+    {
+      "symbol": "KWExistentialSource.exists_valid_scalar_minimum_kw_target",
+      "kind": "theorem",
+      "module": "KWExistentialMinimum",
+      "source": "lean/KWExistentialMinimum.lean",
+      "line": 8,
+      "paper_sections": [
+        8,
+        9
+      ],
+      "title": "Direct existence theorem",
+      "summary": "One datum has valid geometry, scalar data and the full minimum via the spatial adjoint domain proof."
+    },
+    {
+      "symbol": "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target",
+      "kind": "theorem",
+      "module": "KWReferenceCurvatureGoal",
+      "source": "lean/KWReferenceCurvatureGoal.lean",
+      "line": 16,
+      "paper_sections": [
+        8,
+        9
+      ],
+      "title": "Curvature existence theorem",
+      "summary": "A second proof constructs a datum with the same three properties by the curvature route."
+    },
+    {
+      "symbol": "KWReferenceCurvature.SolutionError",
+      "kind": "def",
+      "module": "KWReferenceCurvatureGoal",
+      "source": "lean/KWReferenceCurvatureGoal.lean",
+      "line": 21,
+      "paper_sections": [
+        8
+      ],
+      "title": "Residual stability statement",
+      "summary": "Within the specified ball the energy of the aligned error is bounded by a constant times the augmented residual norm."
+    },
+    {
+      "symbol": "KWReferenceCurvature.reference_with_error",
+      "kind": "theorem",
+      "module": "KWReferenceCurvatureGoal",
+      "source": "lean/KWReferenceCurvatureGoal.lean",
+      "line": 67,
+      "paper_sections": [
+        8
+      ],
+      "title": "Residual stability for the named datum",
+      "summary": "Curvature-route companion giving valid geometry, scalar data, the minimum and SolutionError for its named datum."
+    }
+  ]
+}
