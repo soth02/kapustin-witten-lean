@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Small bends of two boundary strands in the Kapustin-Witten equations},pdfauthor={Claude, Astra and Soth02}}
+\graphicspath{{../docs/figures/}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\amp}{\lvert s\rvert_1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\title{Small bends of two boundary strands\\in the Kapustin--Witten equations}
+\author{Claude \and Astra \and Soth02}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We describe a Lean formalization of a local existence and uniqueness result
+for a two-parameter family of smooth boundary curves carrying prescribed
+field singularities in a four-dimensional half-space. One reference datum supplies both the geometry and a smooth
+solution of the scalar background equation. For every sufficiently small
+bend, the prescribed approximate fields admit a correction such that the
+corrected pair satisfies the Kapustin--Witten equations and five boundary
+and end conditions. The energy of the correction
+is bounded by a constant times the total bend amplitude. Smooth solutions in
+a fixed gauge and a fixed unweighted energy ball agree on the half-space.
+We give the quantified statement, explain how a scalar construction and
+three operator estimates meet, and specify the scope of the two Lean replays.
+\end{abstract}
+
+\section{A local question about boundary curves}
+A boundary curve in a gauge-theoretic problem can prescribe where fields
+develop a singularity. The Kapustin--Witten equations grew out of
+four-dimensional gauge theory \cite{kw}. Mazzeo and Witten formulate the
+generalized Nahm pole condition for a boundary with knots and study its
+ellipticity and boundary regularity \cite{mw}. Here the geometry is explicit.
+Write the half-space as
+\[
+  M=\{(t,x,w,y)\in\R^4:y>0\}.
+\]
+On its boundary take two parallel lines at $(x,w)=(4,0),(-4,0)$.
+Let $b_j(t)$ be their fixed smooth compactly supported profiles. For bend
+amplitudes $s=(s_0,s_1)$ the prescribed curves are
+\begin{equation}
+ \gamma_{j,s}(t)=(t,a_j,s_j b_j(t)),\qquad a_0=4,\quad a_1=-4. \label{eq:curves}
+\end{equation}
+Each agrees with its straight line outside the support of its profile.
+A collar map and a height-dependent alignment extend the boundary
+deformation into the half-space. The unknowns are a connection $A$ and an
+adjoint-valued one-form $\Phi$. In the coordinate convention of the package
+their equations are
+\[
+ (F_A)_{ij}-[\Phi_i,\Phi_j]+(*\dd_A\Phi)_{ij}=0,
+ \qquad \dd_A^*\Phi=0 .
+\]
+The gauge condition fixes how the correction is represented relative to the
+approximate pair. The question is whether the model fields
+can follow these curves, solve the equations exactly, and retain the
+prescribed singular behavior. The word \emph{minimum} in the Lean name
+refers to the specified list of conclusions. No energy minimization is
+required by the statement.
+
+\newpage
+\section{The scalar and the reference datum}
+Write $z=x+iw$, $P(z)=(z-4)(z+4)$, and
+$R_j^2=(x-a_j)^2+w^2+y^2$. The static background is reconstructed from
+the roots of $P$ and a time-independent scalar $u(x,w,y)$. Its three
+spatial variables are essential here. The scalar equation is
+\begin{equation}
+ \Delta u+ |P(z)|^2 e^{-2u}=0,\qquad y>0 . \label{eq:scalar}
+\end{equation}
+The required scalar is smooth in the open half-space. Its difference from
+$\log(y R_0 R_1)$ is bounded there. As $y\downarrow0$, its difference from
+$\log(y|P(z)|)$ tends uniformly to zero on compact subsets of the ordinary
+boundary (away from both strands).
+
+\paragraph{An exact test of a tempting candidate.}
+Put $u_*=\log(yR_0R_1)$. It has the required global comparison with error
+zero. Yet at $(x,w,y)=(4,0,1)$ its residual in \eqref{eq:scalar} is $1/65$.
+Indeed $\Delta\log y=-1/y^2$, and in three dimensions
+$\Delta\log R_j=1/R_j^2$ off its centre. The potential vanishes at this
+point, while $R_0^2=1$ and $R_1^2=65$. This is also an exact Lean
+calculation in \file{Core212.lean}, theorem \file{residual_value}.
+The comparison function controls the size of the background. The
+differential equation selects a different function.
+
+\paragraph{Constructing the witness.}
+The reference proof obtains weak Dirichlet solvers on boxes. Interior
+regularity and a signed test recover the classical Poisson equation there.
+The box construction supplies a weak solution on the half-space, bounded
+between barriers. Interior estimates then bootstrap it to smoothness and
+identify its pointwise residual. The theorem \file{KWExistentialSource.reference}
+packages this $u$ with the scalar conditions. Replacing the scalar slot of
+the geometric fixture by $u$ preserves every geometric validity condition.
+The resulting datum $d$ appears throughout the conclusion.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.72\linewidth]{boundary-bends.png}
+\caption{An oblique projection of \eqref{eq:curves} at $y=0$. The two bend
+sizes and the plotted smooth profile are illustrative. The transverse
+displacement is in the boundary coordinate $w$.}
+\end{figure}
+
+\newpage
+\section{The statement and its uniqueness class}
+For the bent configuration, write $F^{\rm app}_{d,s}$ for the pair of
+approximate fields (connection and Higgs field) and $v$ for an additive
+correction. Use $\widetilde v$ for its pullback by the alignment. For a
+coefficient field $h$ in these coordinates the energy convention is
+\[
+ E(h)^2=\int_M \left(|\nabla h|^2+y^{-2}|h|^2\right)\,\dd t\,\dd x\,\dd w\,\dd y,
+ \qquad E_\varepsilon(h)= E\!\left(\left(\frac{y}{1+y}\right)^{-\varepsilon}h\right).
+\]
+The squared norms sum over both fields and their real components. The
+derivative in $E_\varepsilon$ acts on the weighted field itself.
+Set $\amp=|s_0|+|s_1|$.
+
+\begin{theorem}[Reference two-strand minimum]\label{th:main}
+There exists a datum $d$ with valid geometry and scalar data and there exist
+constants $0<\varepsilon<1/4$, $C\ge0$, $\rho_0>0$ and $r_0>0$ with
+$C\rho_0\le r_0$ such that for every $s$ with $\amp<\rho_0$ the following hold.
+\begin{enumerate}
+\item The collar and alignment maps are smooth bijections with smooth
+inverses. The boundary coordinate map has positive Jacobian determinant
+and the three vectors used to construct its frame are nondegenerate.
+\item There is a smooth correction $v$. The aligned field $\widetilde v$
+and its weighted version are approximable in energy by smooth compactly
+supported interior fields. Moreover,
+\begin{equation}
+ E(\widetilde v)+E_\varepsilon(\widetilde v)\le C\amp .\label{eq:budget}
+\end{equation}
+The corrected pair solves the full KW equations in the specified gauge on
+$M$ and satisfies the boundary and end conditions below.
+\item Any two smooth corrections satisfying that gauge and the equations
+with $E(\widetilde v)\le r_0$ agree pointwise on $M$.
+\end{enumerate}
+\end{theorem}
+
+The five conditions on the constructed solution control the rescaled
+ordinary-boundary fields (O1), the tangential connection trace (O2), the
+rescaled error against the model at each strand (K1), the loop traces and
+prescribed monodromy (H1), and height-weighted departure from the static
+background at infinity (E1). The Lean definitions specify the compact sets,
+frames and limiting variables. The competitor class in part 3 asks only
+for smoothness, the same gauge and equations, and the unweighted energy
+bound.
+
+\begin{proposition}\label{prop:ball}
+For each allowed $s$, the correction in part 2 belongs to the competitor
+class of part 3.
+\end{proposition}
+\begin{proof}
+The weighted energy is nonnegative. Therefore
+$E(\widetilde v)\le E(\widetilde v)+E_\varepsilon(\widetilde v)
+\le C\amp\le C\rho_0\le r_0$. Smoothness, gauge and equations come from
+part 2. This is the argument of \file{good_is_competitor}.
+\end{proof}
+
+\newpage
+\section{How the analytical estimates meet}
+An approximate pair adapted to the bent boundary generally leaves a
+residual in the equations. A correction has to remove that residual
+without destroying the boundary behavior. Three assertions serve different
+purposes on the direct route.
+
+\paragraph{I. A lower bound on the static core.}
+Let $L$ denote the unweighted static, gauge-augmented linearization on its
+smooth compact interior core. For a constant $C_0>0$,
+$\|h\|_{\rm core}\le C_0\|Lh\|_{L^2}$. This controls the size of a
+correction from the size of its output. The direct proof uses interior
+regularity in its first-order spectral argument.
+
+\paragraph{II. The annihilator of the range.}
+If $f$ in the output $L^2$ space is orthogonal to $Lh$ for every core
+test field $h$, then $f=0$. In Hilbert space this identifies the closure
+of the range with the output space. The lower bound alone would permit a
+proper closed range. The direct route uses control at both knots to identify
+the domain of a spatial adjoint, then derives the spacetime assertion.
+On the completed graph these first two inputs yield the unweighted inverse.
+An estimate transferring the inverse to a small weight gives the operator
+used in a contraction argument. Small bend amplitude controls the forcing
+and gives a weak solution with a linear norm bound.
+
+\paragraph{III. Regularity at the ordinary boundary.}
+Local estimates for the separated sources on ordinary-boundary patches
+supply the boundary calculus at the chosen weight. The assembly combines
+this with interior smoothing and the scalar estimates to recover physical
+fields and their traces from the weak correction. The smallness threshold
+and energy radius are chosen before the bend.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.69\linewidth]{correction-budget.png}
+\caption{The shaded triangle illustrates \eqref{eq:budget} below a linear
+ceiling. The strict bend cutoff excludes the right edge. The fixed
+competitor radius bounds unweighted energy. The graph depicts admissible
+bounds on schematic scales.}
+\end{figure}
+
+\newpage
+\section{Reading and checking the formal result}
+The direct endpoint takes the scalar from the reference construction, uses
+it in the very datum whose geometry is valid, and applies the three-input
+minimum there. In the Lean namespaces opened by the endpoint the result is
+\begin{center}\small\ttfamily
+$\exists$ d : Data, ValidData d $\land$ ScalarData d $\land$ MinimumKWTarget d.
+\end{center}
+Here \file{MinimumKWTarget d} itself takes the validity and scalar facts as
+premises. Supplying both alongside the same witness gives the inhabited
+statement of Theorem~\ref{th:main}.
+
+A second endpoint selects a scalar from the same reference existence theorem.
+It obtains the annihilator conclusion from a curvature estimate on the
+adjoint graph and uses a physical residual estimate for fixed-ball
+uniqueness. Its companion theorem bounds the energy distance from a small
+smooth trial correction to a good solution by a constant times the norm of
+the trial's augmented residual. The separate written composition explicitly
+assumes four scalar PDE inputs and three analytic inputs. These routes have
+different review records.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\textbf{Object to inspect} & \textbf{File under \file{lean/}}\\ \hline
+Reference geometry and profiles & \file{AdmissibleDataFixture.lean}\\
+Boundary curves and alignment & \file{TwoStrandApproximation.lean}\\
+Scalar construction & \file{KWExistentialReference.lean}\\
+Good, competitor, uniqueness, target & \file{MinimumTarget.lean}\\
+Three-input assembly and direct endpoint & \file{KWThreeInputsUnconditional.lean}\\
+ & \file{KWExistentialMinimum.lean}\\
+Curvature endpoint and residual estimate & \file{KWReferenceCurvatureGoal.lean}
+\end{tabular}
+\end{center}
+
+\paragraph{Checks and scope.}
+The proof snapshot is release \file{17016eb}. With the matching Lean 4.19.0
+toolchain and verified object cache, run
+\begin{center}\small\file{python tools/kw.py endpoints ../kw-objects}\end{center}
+This re-elaborates both endpoints at trust level zero, checks their common type
+and reports \file{propext}, \file{Classical.choice} and \file{Quot.sound}.
+The direct endpoint has corrected-path acceptance with inherited supplier
+qualifications. The curvature endpoint has corrected-path acceptance and
+partial theorem review. A fresh bottom-up build of all 5,225 project modules
+remains open. The geometric conclusion concerns the reference family and
+its fixed-gauge energy ball. Extending it to another link requires a new
+geometric datum and corresponding analysis.
+
+\begin{thebibliography}{9}\small
+\bibitem{kw} A.~Kapustin and E.~Witten, Electric-magnetic duality and the
+geometric Langlands program. \href{https://arxiv.org/abs/hep-th/0604151}{arXiv:hep-th/0604151}.
+\bibitem{mw} R.~Mazzeo and E.~Witten, The KW equations and the Nahm pole
+boundary condition with knots. \href{https://arxiv.org/abs/1712.00835}{arXiv:1712.00835}.
+\end{thebibliography}
+\end{document}
