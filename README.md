@@ -30,11 +30,11 @@ Read the [direct endpoint](lean/KWExistentialMinimum.lean) alongside the [defini
 
 Each proof map links individual steps to source lines. The [module index](proof/modules.json) records the direct imports of the selected compiled objects. The [agent guide](AGENTS.md) explains how to trace a supplier to a theorem that uses it.
 
-## Follow the written proof
+## Follow the written and Lean proofs
 
 Sections 4 and 5 of the [paper](paper/kw-two-strands.pdf) give the argument in order. Explicit lower and upper barriers trap a scalar solution. A two-centre estimate on spatial slices and a zero-annihilator argument produce a bounded inverse. A weighted perturbation and a contraction then correct the bent fields. The proof recovers the five limits and compares arbitrary smooth competitors in the unweighted energy ball.
 
-Read Appendix A for the angular-domain and ordinary-boundary inputs used in the manuscript. Appendices B through F give the model fields, scalar bounds, linear estimates and two-bend construction. Section 6 compares those written inputs with the seven hypotheses of the checked composition and the two released Lean endpoints. The source consists of the [main paper](paper/kw-two-strands.tex) and its [analytic chapters](paper/analytic-details.tex).
+Read Appendix A for the angular-domain and ordinary-boundary inputs used in the manuscript. Appendices B through F give the model fields, scalar bounds, linear estimates and two-bend construction. Section 6 walks through the Lean proof from its scalar witness to a smooth correction. It traces the three inputs, explains how the direct and curvature proofs each eliminate the same obstruction, and shows how a bound on the residual gives the curvature route its additional error estimate. The section also identifies the seven premises of the checked written implication. The source consists of the [main paper](paper/kw-two-strands.tex) and its [analytic chapters](paper/analytic-details.tex).
 
 ## Try the geometry first
 

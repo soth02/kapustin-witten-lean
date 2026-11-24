@@ -68,8 +68,9 @@ The argument runs from explicit scalar barriers through a two-centre
 energy estimate, a bounded inverse and a nonlinear contraction to the five
 field limits and physical uniqueness. The analytic chapters give the
 project's written derivations, conditional on named spectral and boundary
-inputs. We identify separately the lemmas that supply the corresponding
-obligations in the released Lean proof.
+inputs. We also trace both Lean proofs from the constructed witness to the
+physical solution, identifying their distinct arguments for surjectivity
+and uniqueness.
 \end{abstract}
 {\small\setlength{\parskip}{0pt}\tableofcontents}
 \clearpage
@@ -437,26 +438,205 @@ competitor radius bounds unweighted energy. The graph depicts admissible
 bounds on schematic scales.}
 \end{figure}
 
-\section{The formal endpoints and their verification}\label{sec:verify}
-The direct endpoint takes the scalar from the reference construction, uses
-it in the very datum whose geometry is valid, and applies the three-input
-minimum there. In the Lean namespaces opened by the endpoint the result is
-\begin{center}\small\ttfamily
-$\exists$ d : Data, ValidData d $\land$ ScalarData d $\land$ MinimumKWTarget d.
-\end{center}
-Here \file{MinimumKWTarget d} itself takes the validity and scalar facts as
-premises. Supplying both alongside the same witness gives the inhabited
-statement of Theorem~\ref{th:main}.
+\begingroup
+\setlength{\emergencystretch}{2.5em}
+\def\UrlBreaks{\do\.\do\_}
+\section{How the Lean proof works}\label{sec:verify}
 
-A second endpoint selects a scalar from the same reference existence theorem.
-It obtains the annihilator conclusion from a curvature estimate on the
-adjoint graph and uses a physical residual estimate for fixed-ball
-uniqueness. Its companion theorem bounds the energy distance from a small
-smooth trial correction to a good solution by a constant times the norm of
-the trial's augmented residual. The separate written composition explicitly
-assumes four scalar PDE inputs and three analytic inputs.
+The two released Lean proofs conclude the same statement:
+\[
+  \exists\,d:\mathsf{Data},\quad
+  \mathsf{ValidData}\ d\ \land\ \mathsf{ScalarData}\ d\ \land\
+  \mathsf{MinimumKWTarget}\ d.
+\]
+There are two substantive choices in proving it. First, which argument
+shows that the linearized operator can solve for every forcing term?
+Second, which estimate compares two physical corrections in the final
+uniqueness ball? The two endpoints answer these questions differently.
+They use the same reference scalar existence theorem, core lower bound,
+weighted weak-solution construction and ordinary-boundary calculus.
+The following account traces the declarations that the endpoint terms use.
 
-\paragraph{What is assumed in each written formulation.}
+\subsection{One witness for the scalar, geometry and minimum}
+
+The direct endpoint in \nolinkurl{KWExistentialMinimum.lean} has a two-line
+proof. In mathematical notation its proof term is
+\[
+  \langle\, \mathsf{withScalar}\ u,\quad
+    \mathsf{withScalar\_valid}\ u,\quad h_u,\quad
+    \mathsf{minimum\_target}\,(\mathsf{withScalar}\ u)\,\rangle .
+\]
+Read the four entries in order. The first constructs the datum by
+inserting $u$ into the reference geometry. The second certifies its
+geometry. The third already has type $\mathsf{ScalarData}\
+(\mathsf{withScalar}\ u)$. The last applies the direct minimum theorem
+at that very datum. The endpoint obtains $u$ and $h_u$ together by
+eliminating the existential in \nolinkurl{KWExistentialSource.reference}.
+The curvature endpoint uses \nolinkurl{Classical.choose} on the same existence
+proof and \nolinkurl{Classical.choose_spec} to recover the scalar certificate.
+Each proof keeps its chosen witness throughout. Comparing the numerical
+values of two separately selected witnesses plays no role.
+
+Where does the witness come from? In \nolinkurl{KWExistentialReference.lean},
+\nolinkurl{box_solvers} starts with a weak Dirichlet solution operator on each
+box. Local regularity gains a derivative at a time. Once the derivatives
+are continuous, testing the weak equation with localized test functions
+of both signs identifies the classical Laplacian. This supplies the box
+solvers required by \nolinkurl{weak_from_poisson}. Its half-space solution
+retains the barriers and the ordinary-boundary limit.
+\nolinkurl{smooth_of_linear_gain} proves smoothness on $y>0$, and a second
+application of the weak-to-classical result proves the pointwise residual
+is zero there. These are the smoothness and S1--S3 fields of
+\nolinkurl{ScalarData}. The manuscript's bounded-domain existence theorem and
+the box construction thus supply the same kind of witness.
+
+\subsection{The three inputs to the direct proof}
+
+The consumer \nolinkurl{conditional_minimum_kw_target_three_inputs} accepts
+a core lower bound, a zero annihilator and the ordinary calculus.
+For the first two, its binders require proofs for the specified datum
+when its geometry and scalar hypotheses hold. The third is quantified
+over weights and contains its own admissibility conditions.
+\nolinkurl{KWThreeInputsUnconditional.minimum_target} supplies the first two
+theorems to \nolinkurl{minimum_target_from_first_two}; that consumer inserts
+the third. Here is the mathematical content of each proof.
+
+\paragraph{1. Control a correction by its output.}
+For each valid scalar datum, Input~1 produces one $C_0>0$ such that
+$E(v)\le C_0\|Dv\|_2$ for every compact interior correction $v$. A difficult internal step excludes every
+candidate eigenvector of the specified first-order problem on the closed
+interval $[1/2,3/2]$. \nolinkurl{Input1FirstOrderComplete} takes a vector in
+the completed graph, tests its integral eigen-equation, and lifts it to a
+local weak equation. To apply the rigidity argument it needs a smooth
+representative. This is the hypothesis historically called \emph{hReg}.
+\nolinkurl{Input1UnconditionalRegularity.lean} proves it by localizing with
+a cutoff, obtaining rapid Fourier decay, bounding Fourier moments and
+reconstructing smooth representatives that agree almost everywhere.
+\nolinkurl{Input1Unconditional.core_lower_bound} supplies that theorem to the
+first-order proof. Thus a caller at the endpoint supplies the geometry
+and scalar certificates for its datum; the formal development supplies
+the regularity proof.
+
+\paragraph{2. Show that every output obstruction vanishes.}
+The core estimate controls the input of $D$. A separate assertion says
+that $f\in L^2$ orthogonal to $Dv$ for every core test $v$ must vanish.
+The direct proof obtains this from the domain of the complex spatial
+adjoint. Write $T$ for the spatial operator on its core and $A=T^*$.
+The physical difficulty is at the two knots. For a positive deficiency
+vector $Au=iu$, an angular gap and an angular Hardy estimate imply
+that at each knot $j$ there is a small radius on which
+\[
+    \int_{0<R_j<\rho/2}\frac{|u|^2}{R_j}\,\dd x\,\dd w\,\dd y<\infty.
+\]
+This is the \nolinkurl{KnotMass} predicate in the release. Taking the smaller
+of the two radii allows the spatial integration-by-parts identity. It
+makes $\langle Au,u\rangle$ real, hence $Au=iu$ forces $u=0$.
+The one-defect criterion, using the real structure to handle the other
+deficiency space, supplies a self-adjoint realization extending $T$
+whose domain equals the adjoint domain. This is the \emph{hDOM} theorem
+\nolinkurl{Input2Unconditional.domain}.
+
+The formal consumer uses this domain equality to obtain symmetry on
+$D(A)$. A spacetime annihilator gives a time-dependent spatial $L^2$
+field satisfying the weak adjoint evolution. After convolution in time
+with a smooth compactly supported kernel, the squared spatial norm is a
+nonnegative integrable convex function on the entire real line. It must
+vanish: a nonconstant convex function grows at least linearly on one
+tail, and a positive constant is not integrable. Every such convolution
+therefore vanishes. The weak field is zero almost everywhere, giving
+\nolinkurl{Input2Unconditional.static_zero_annihilator}. Section~\ref{sec:static-chain}
+gave a Fourier-in-time written proof of the corresponding implication.
+
+\paragraph{3. Recover the unscaled ordinary trace.}
+The weak existence argument yields a weighted solution. To establish O2
+for its smooth representative, Lean needs a local estimate on patches
+away from the knots. \nolinkurl{Input3SeparatedSource.local_rows} starts with
+a forcing term that vanishes in a neighbourhood of the patch. It proves
+a bound for the separated source and a bound for the remote jump term,
+then takes their common tail so both estimates hold together.
+\nolinkurl{Input3MaskedJets.ordinary_of_rows} transfers these local estimates
+to the ordinary calculus.
+\nolinkurl{Input3OrdinaryCalculusComplete.ordinary_calculus} is quantified
+over all real weights; the application uses the chosen $0<\nu<1/4$.
+This is the formal counterpart of the ordinary-boundary step in
+Section~\ref{sec:finish}.
+
+\subsection{From a completed energy space to a physical solution}
+
+The proof now has a positive $C_0$, the estimate on the core, and its
+zero-annihilator theorem. These are exactly the three fields of
+\nolinkurl{INV} at weight zero in \nolinkurl{A3InverseInterface.lean}. Closing the
+graph preserves the estimate; the annihilator condition supplies dense
+range. This is how the completed problem obtains an inverse. At the
+selected weight $\nu$, \nolinkurl{INV_from_zero} transports the inverse
+estimate, and \nolinkurl{conditional_weak_solution} constructs $X$ in the
+weighted energy completion with $\|X\|\le M\amp$.
+
+An element of this completion does not itself specify smooth pointwise KW
+fields. \nolinkurl{branch_good_from_named_inputs} uses small-amplitude
+interior smoothing and local H\"older estimates to choose a smooth
+physical representative $v$. It proves the gauge and KW equations and
+the O1, K1 and E1 limits on that representative. Its equations imply
+that its augmented residual vanishes. Input~3 converts the initial
+weighted control on the ordinary patches into the tangential trace O2;
+the loop and monodromy argument gives H1. The proof collects these
+properties, both core approximations, and the energy bound under the
+single predicate \nolinkurl{Good} for the same $v$.
+
+For direct uniqueness, \nolinkurl{uniform_physical_unique} takes two arbitrary
+smooth competitors in the fixed unweighted ball. Each has zero aligned
+augmented residual. The aligned uniqueness estimate and the inverse
+coordinate map give agreement everywhere on the half-space. In
+\nolinkurl{A3MinimumTargetAssembly.lean}, the proof sets $C=(2+\nu)M$
+and takes the minimum of the weak-existence, boundary and uniqueness
+cutoffs and $r_0/(C+1)$. This gives $C\rho_0\le r_0$, including when
+$C=0$. Only then does it introduce the bend $s$. For each allowed $s$ it
+returns valid geometry, a witness satisfying \nolinkurl{Good}, and agreement
+for all competitors. These are precisely the three clauses of the target.
+
+\subsection{Where the curvature proof takes a different route}
+
+The same range obstruction can be removed using less information than a
+domain identification. In \nolinkurl{KWPhysicalDefectCurvature.lean} the
+two-knot integral estimate is proved for \emph{every} $u\in D(A)$.
+A diagonal pairing followed by polarization at $x+y$ and $x+iy$ gives
+symmetry of $A$. This implies the following inequality whenever $x$ and
+$Ax$ both lie in $D(A)$:
+\[
+  \|Ax\|^2+\operatorname{Re}\langle x,A^2x\rangle\ge0 .
+\]
+It is called \nolinkurl{Acceleration} because twice the left-hand side is the
+second derivative of $\|\Gamma(t)\|^2$ along a smoothed adjoint
+trajectory satisfying $\Gamma'=A\Gamma$ with $\Gamma(t)=x$.
+\nolinkurl{KWAdjointCurvature.weak_zero} needs precisely this sign to conclude
+that the integrable squared norm vanishes. Hence
+\nolinkurl{annihilator_of_acceleration} supplies the same range statement as
+Input~2. Both Lean proofs use time smoothing and convexity. The direct
+proof enters through the full domain theorem; this proof establishes the
+graph inequality directly from the knot estimates.
+
+The remaining change is at uniqueness. The physical stability theorem
+bounds the distance between small smooth corrections in terms of the
+difference of their augmented outputs. Exact competitors have identical
+zero output, so \nolinkurl{unique_of_stability} concludes agreement.
+\nolinkurl{KWAdjointCurvature.minimum_target} uses this uniqueness proof with
+the shared weak construction and trace theorems. In
+\nolinkurl{KWReferenceCurvatureGoal.lean}, the declaration
+\nolinkurl{reference_with_error} also gives a quantitative statement on its
+chosen reference datum. After taking a common small ball and amplitude
+cutoff, let $w$ be the good solution there and $u$ any smooth trial
+correction in that ball. Let $\mathcal R_s(u)$ denote the pullback of its physical augmented output
+by the alignment, including transport of the output components. Then
+\[
+ E(\widetilde u-\widetilde w)\le L\|\mathcal R_s(u)\|_2 .
+\]
+The norm on the right is finite. This companion estimate explains what
+the additional stability argument buys even when a trial correction has
+a nonzero residual.
+
+\par\endgroup
+
+\subsection{How the manuscript and the formal routes correspond}
 The manuscript's two-bend theorem (Appendix~\ref{sec:two}) uses the
 first-order indicial exclusion $(-2,0)$ at charges one and two on the
 identified angular domain, and a single ordinary-face parametrix on its
@@ -492,12 +672,9 @@ localized inverse, extension and full-source estimates. The zero-profile
 implication then yields the ordinary calculus. These retained hypotheses are
 part of the scope of those written suppliers.
 
-On the direct Lean route the scalar comes from the box construction.
-The core estimate uses the proved interior-regularity supplier, the
-zero-annihilator theorem uses the proved spatial-domain supplier, and the
-ordinary calculus comes from physical patch estimates for separated
-sources. See \file{docs/domain.md} and \file{docs/curvature.md} for the
-two formal proof paths and their respective review scopes.
+The release's source indexes \file{docs/domain.md} and
+\file{docs/curvature.md} link each formal step to its Lean declaration.
+The written route and its premises are indexed in \file{docs/written.md}.
 
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
@@ -512,7 +689,7 @@ Curvature endpoint and residual estimate & \file{KWReferenceCurvatureGoal.lean}
 \end{tabular}
 \end{center}
 
-\paragraph{Checks and scope.}
+\subsection{What the release checks}
 The proof snapshot is release \file{17016eb}. With the matching Lean 4.19.0
 toolchain and verified object cache, run
 \begin{center}\small\file{python tools/kw.py endpoints ../kw-objects}\end{center}
