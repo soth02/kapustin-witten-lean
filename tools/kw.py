@@ -12,6 +12,11 @@ import tempfile
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+RELEASE_MODULES = {
+    "KWSeed": ("lean", ["Init", "AdmissibleDataFixture"]),
+    "KWTwoStrandReference": ("lean", ["Init", "KWReferenceCurvatureGoal"]),
+    "OneStrandBend": ("examples", ["Init", "KWTwoStrandReference"]),
+}
 MATHLIB_ADAPTATIONS = ("Norm517", "Input3MathlibAddCircleMulti")
 SNAPSHOT_LICENSE_LINE = b"Released under Apache 2.0 license as described in the file LICENSE."
 RELEASE_LICENSE_LINE = (
@@ -24,15 +29,22 @@ def load(name):
     return json.loads((ROOT / name).read_bytes())
 
 
+def search_words(value):
+    unbroken = re.findall(r"[^\W_]+", value.casefold())
+    value = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", value)
+    return set(unbroken).union(re.findall(r"[^\W_]+", value.casefold()))
+
+
 def find_interfaces(query, as_json):
     """Search the curated paper-to-Lean index without loading the compiled module graph."""
-    words = " ".join(query).casefold().split()
+    phrase = " ".join(query)
+    words = search_words(phrase)
     check(words, "Enter a mathematical term or Lean name.")
     entries = load("proof/interfaces.json")["entries"]
     matches = []
     for entry in entries:
-        text = " ".join(entry[key] for key in ("symbol", "module", "title", "summary")).casefold()
-        if all(word in text for word in words):
+        text = " ".join(entry[key] for key in ("symbol", "module", "title", "summary"))
+        if words <= search_words(text) or phrase.casefold() == entry["symbol"].casefold():
             matches.append(entry)
     if as_json:
         print(json.dumps(matches, indent=2))
@@ -154,15 +166,15 @@ def headers(executable):
     lean = find_lean(executable)
     rows = load("proof/modules.json")
     expected = {n:r["imports"] for n,r in rows.items() if r["kind"]=="project" and "source" in r}
-    run = subprocess.run([lean, "--run", "checks/Imports.lean", "lean"], cwd=ROOT, env=dict(os.environ,LEAN_PATH=""),
-                         capture_output=True, check=True, text=True, encoding="utf8")
-    for line in run.stdout.splitlines():
-        name, dependencies = line.split("\t")
-        if name == "KWSeed":
-            continue
-        check(expected.pop(name, None)==dependencies.split(), "Source import mismatch: "+name)
+    expected.update({name: deps for name, (_, deps) in RELEASE_MODULES.items()})
+    for directory in ("lean", "examples"):
+        run = subprocess.run([lean, "--run", "checks/Imports.lean", directory], cwd=ROOT, env=dict(os.environ,LEAN_PATH=""),
+                             capture_output=True, check=True, text=True, encoding="utf8")
+        for line in run.stdout.splitlines():
+            name, dependencies = line.split("\t")
+            check(expected.pop(name, None)==dependencies.split(), "Source import mismatch: "+name)
     check(not expected, "Source headers missing: "+", ".join(expected))
-    print("All exported project source headers match the selected compiled import lists.")
+    print("Historical source headers match the selected objects. Release source imports match their declarations.")
 
 
 def compiled(mode, cache, executable):
@@ -187,9 +199,19 @@ def compiled(mode, cache, executable):
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
         paths = [out, cache / "upstream"]
-        if mode == "endpoints":
+        if mode != "seed":
             paths.append(cache / "project")
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str,paths)), LEAN_SYSROOT=str(sysroot))
+        if mode == "kernel":
+            marker = False
+            with subprocess.Popen([lean, "-t", "0", "--run", "checks/KernelReplay.lean"], cwd=ROOT,
+                                  env=env, stdout=subprocess.PIPE, text=True, encoding="utf8") as process:
+                for line in process.stdout:
+                    print(line, end="", flush=True)
+                    marker |= "KERNEL_REPLAY_OK" in line.split()
+                check(process.wait() == 0, "Kernel replay failed")
+            check(marker, "Kernel replay did not reach its success marker")
+            return
         def build(name):
             obj = out / filename(name)
             subprocess.run([lean, "-t", "0", "-o", str(obj), name + ".lean"],
@@ -202,11 +224,15 @@ def compiled(mode, cache, executable):
                 build(name)
             print(f"Rebuilt the {len(project)} project dependencies and KWSeed from source.")
         else:
-            for name in roots:
+            for name in [*roots, "KWTwoStrandReference"]:
                 build(name)
             consumers = {
                 "checks/Endpoints.lean": ["KWExistentialSource.exists_valid_scalar_minimum_kw_target",
-                                          "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target"],
+                                          "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target",
+                                          "KWReferenceCurvature.reference_with_error",
+                                          "KWTwoStrandReference.reference_minimum",
+                                          "KWTwoStrandReference.one_strand_reference",
+                                          "KWTwoStrandReference.genuinely_bent"],
                 "examples/OneStrandBend.lean": ["KWScaffold.one_strand_bend"],
             }
             for source, declarations in consumers.items():
@@ -232,7 +258,7 @@ def main():
     unpack = sub.add_parser("unpack")
     unpack.add_argument("assets", type=Path)
     unpack.add_argument("cache", type=Path)
-    for mode in ("seed","endpoints"):
+    for mode in ("seed","endpoints","kernel"):
         p = sub.add_parser(mode)
         p.add_argument("cache", type=Path)
         p.add_argument("--lean", default="lean")
@@ -245,6 +271,10 @@ def main():
         find_interfaces(args.terms, args.json)
     elif args.command == "module":
         modules = load("proof/modules.json")
+        for name, (directory, imports) in RELEASE_MODULES.items():
+            source = f"{directory}/{name}.lean"
+            modules[name] = {"kind": "release source", "imports": imports,
+                             "source": {"path": source, "sha256": digest(ROOT / source)}}
         check(args.name in modules, "Unknown module: " + args.name)
         row = modules[args.name]
         print(json.dumps({**row,"used_by":[n for n,r in modules.items() if args.name in r["imports"]]},indent=2))

@@ -15,13 +15,35 @@ $E(v)\le C_0\|Dv\|_2$ for every smooth compact interior correction $v$.
 Write $X=\{(x,w,y):y>0\}$ and denote by $E_3$ the spatial completion in
 the norm $\|z\|_{E_3}^2=\|\nabla z\|_2^2+\|z/y\|_2^2$.
 In normalized output coordinates $D$ acts as $\partial_t+H$, where $H$
-is the spatial operator for the chosen background. The compact-error
-estimate on its core has the form
+is the spatial operator for the chosen background. Write $J_\rho z$ for
+the restriction of the field to the Euclidean ball of radius $2\rho+1$
+in $X$. For some $\rho\ge0$ and $K$ depending on the datum, one has
 \[
  \|z\|_{E_3}\le K\bigl(\|Hz\|_2+\|J_\rho z\|_2\bigr).
 \]
-Here $J_\rho$ restricts to a bounded spatial region at a radius supplied
-by the estimates on this datum. Density extends the estimate to $E_3$.
+To obtain the estimate, first choose the exterior threshold $R_{\rm ext}$
+and take $\rho=\max(R_{\rm ext},2a)$, where the roots are at $\pm a$. Localize the
+core field to the exterior, the two knot balls, ordinary boundary
+strips, and an interior region. The exterior and knot estimates bound
+the localized energy by the localized operator norm. On an ordinary
+strip the estimate also retains a multiple of $\|J_\rho z\|_2$.
+On the interior piece $y>h/2$, split $H=P+V$ into its constant
+principal part and the background potential. The principal-part
+identity controls $\|\nabla z\|_2$ by $\|Pz\|_2$, the potential on
+the compact cap has $\|Vz\|_2\le B\|z\|_2$, and
+$\|z/y\|_2\le(2/h)\|z\|_2$. This accounts for the interior
+zeroth-order error. For a partition cutoff $\chi$, the term from
+differentiating $\chi$ is supported in the restriction region and
+\[
+  \|H(\chi z)\|_2\le \|Hz\|_2+C_\chi\|J_\rho z\|_2 .
+\]
+The sum of the finitely many cutoff constants is fixed before $z$ is
+chosen. The regional estimates used here are assembled in
+\id{KWStepC3SeamAppCoherent690.stepC3_of_pInt}. The interior estimate
+and the cutoff inequality are \id{StepC3InteriorAssembly411.p_int_of_potential_bound}
+and \id{KWGlueHpt156.cutoff_norm_le}. Identifying $Hz$ on core fields
+with its $L^2$ class gives \id{KWCoreTFromStepC3OnS705.coreT_of_scalarData}.
+Density extends the estimate to $E_3$.
 The restriction at that same radius is compact. The resulting Peetre
 estimate bounds $\|z\|_{E_3}$ by a multiple of $\|Hz\|_2$ on the
 orthogonal complement of the kernel. To see the role of compactness,
@@ -30,16 +52,22 @@ which $J_\rho z_n$ is Cauchy. Applying the displayed estimate to
 differences gives convergence in $E_3$ to a unit kernel vector still in
 the orthogonal complement. This is impossible.
 
-The kernel theorem makes this estimate valid on all of $E_3$. Two of its
-ingredients deserve emphasis. First, a locally square-integrable weak
+The kernel theorem makes this estimate valid on all of $E_3$. The
+projection argument uses interior regularity. A locally square-integrable weak
 solution of the specified spatial first-order elliptic system has a
 smooth representative in the interior. For a compact interior cutoff,
 the Fourier transform of the localized solution has the decay needed
 for every derivative. The weighted Fourier moments give a smooth
 representative equal almost everywhere to the localized field. Compatible
 representatives give interior regularity on $X$. This is the theorem
-called \emph{hReg}. Second, a candidate eigenvector on the completed
-angular graph at any $\lambda\in[1/2,3/2]$ gives an integral
+called \emph{hReg}.
+
+The formal kernel interface also receives an angular bound and a spectral
+exclusion theorem. The even-six and odd-six projection suppliers accept
+both arguments. They are unused in the projection proofs, which proceed
+from interior regularity and the sector identities below. To see how the
+spectral exclusion itself is proved, consider a candidate eigenvector on the completed
+angular graph at any $\lambda\in[1/2,3/2]$. It gives an integral
 eigen-equation and a local weak equation after lifting to the cone.
 The first-order recovery theorem uses hReg to obtain a smooth disk
 representative of this same angular class. On its homogeneous cone lift,
@@ -48,20 +76,55 @@ and the Hardy bound. For the other sectors the equations reduce to
 vanishing on the punctured domain, with the collar and pole estimates
 needed there. Recovery of all three sectors gives zero on the smooth
 cone. Recovery of the original completed class then gives a zero
-eigenvector. The kernel assembly applies this exclusion, hReg and the angular bounds
-to the actual spatial operator. Thus $\ker H=0$.
+eigenvector.
+
+For the original two-knot operator take $Z\in E_3$ with $HZ=0$.
+Interior regularity supplies a smooth representative $f$ of its realized
+field, with finite spatial energy and $Hf=0$ on $X$. Decompose $f$ by
+the five fiber projections $\Pi_0,\ldots,\Pi_4$ of the spatial system.
+The type I cutoff-energy identity gives $\Pi_0 f=0$ almost everywhere,
+hence everywhere in the interior by continuity. The remaining squared
+norms then satisfy the pointwise identity
+\[
+     |Hf|^2=\sum_{j=1}^{4}|H(\Pi_j f)|^2 .
+\]
+Every summand vanishes. The even two-component projection $\Pi_1 f$
+vanishes by vertical exclusion using the projected Hardy bound.
+
+For the even six-component projection $\Pi_2 f$, reconstruct the field
+from a two-component primitive $\phi$ and its derivatives. Its equation
+gives $\Delta|\phi|^2\ge0$, and the energy bound gives
+$\int_X |\phi|^2 y^{-4}<\infty$. The half-space Liouville lemma says
+that any nonnegative $C^2$ subharmonic function $h$ with
+$\int_X h y^{-4}<\infty$ vanishes. Apply it to $|\phi|^2$ and
+substitute in the reconstruction. For the odd four-component projection
+$\Pi_3 f$, the corresponding subharmonic function is the squared norm
+of the primitive conjugated by the inverse scalar weight. Its weighted
+integral is finite, so the same lemma and the four reconstruction
+equations give $\Pi_3 f=0$. These are the arguments in
+\id{KerRealEvenSixOriginal209.kre6_original209} and
+\id{KerRealOddFourOriginal175.kro4_original175}. Their reconstruction
+uses the established bottom-trace, vertical integration and
+zero-integration-constant lemmas.
+
+The odd six-component case uses a separate extension and vanishing
+lemma. It forces the three coefficient families which determine
+$\Pi_4 f$ to vanish (\id{KerRealOriginalSector4Vanishing1644.original_sector4_zero1644}).
+With the type I and even two-component lemmas, these conclusions give
+the almost-everywhere vanishing of the realized field in
+\id{KerRealKernelZero228.kerreal_1219_228}. Finally a zero realization
+has zero weak-gradient slots and zero inverse-height slot. Thus $Z=0$
+in the energy completion by \id{KWRootTerminal075.realize_injective}.
 
 It follows that $\|z\|_{E_3}\le c\|Hz\|_2$. On the spacetime core, the
 integrated mixed term in $\|(\partial_t+H)v\|_2^2$ vanishes by spatial
 symmetry and compact time support. Applying the spatial estimate on each
 slice gives the asserted bound with $C_0=\max(1,c)$.
 \end{proof}
-The source chain is \id{Input1Unconditional.interior_regularity},
-\id{Input1FirstOrderComplete.spectral_exclusion},
-\id{Input1KernelAssembly.kernel_eq_bot} and
-\id{Input1Unconditional.core_lower_bound}.
-The estimate is uniform in the test correction, a requirement for passing
-to the closed graph.
+The Lean proof obtains hReg from \id{interior_regularity}. Its call to
+\id{kernel_eq_bot} passes the proved angular exclusion through the interface.
+The resulting \id{Input1Unconditional.core_lower_bound} is uniform in
+the test correction, as required for passage to the closed graph.
 
 \section{Two proofs that the range has zero annihilator}\label{sec:range}
 
@@ -172,8 +235,43 @@ gives a unique input for each output. In this way \id{static_graph_inverse}
 constructs a bounded linear inverse with norm at most $C_0$ and with
 each solution pair in the closure of the actual core graph.
 
-Use the scalar Schauder and knot estimates to upgrade the scalar data at
-$\beta=7/4$. Before choosing a bend, set
+\paragraph{Scalar estimates at the two types of boundary point.}
+Put $\delta(q)=\min_j|z(q)-a_j|$, the planar distance to the nearest
+root, and $e=u-\log(y|P|)$ off the roots. For each $1<\beta<2$, the
+thin-collar lemma supplies $0<c\le1/4$ and $C\ge0$ such that, for
+$0<y<c\delta(q)$ and spatial indices $i,j$,
+\[
+ \max\bigl\{|e|,\ y|\partial_i e|,\ y^2|\partial_j\partial_i e|\bigr\}
+ \le C\bigl(y/\delta(q)\bigr)^\beta .
+\]
+On a ball rescaled by its center height, the value bound for the
+remainder and the normalized scalar equation give first- and
+second-derivative bounds at the center by the small-value Schauder
+estimate. Undoing the rescaling gives the two powers of $y$ on the
+left. On compact ordinary sets $\delta$ has a positive lower bound,
+so the same estimate gives the required compact gradient bound.
+The analytic inputs are \id{KWActualScalarSchauder.actual_classical_scalar_schauder}
+and \id{KWScalarCollarJets.thin_scalar_jets_from_schauder}.
+
+At root $a_j$ the scalar comparison on a punctured half-ball first
+subtracts $\log|z-a_{1-j}|+\log(yR_j)$ from $u$. The resulting
+remainder has absolute value bounded by $C y/r_0$ at a fixed small
+radius $r_0$ for $0<R_j<r_0$. Rescaling gives the gradient estimate
+for this reduced remainder. Restoring the smooth other-root factor
+and comparing it with its value at $a_j$ gives, componentwise,
+\[
+ |u-u_j|\le C_j R_j,\qquad
+ y|\partial_i(u-u_j)|\le C_j R_j ,
+ \qquad u_j=\log(|2a_j|\,yR_j).
+\]
+These estimates hold throughout each sufficiently small open knot
+hemisphere. The value comparison is \id{KWKnotValueBound.actual_reduced_knot_value},
+and \id{KWKnotJetAssembly.actual_knots_estimate} supplies the full
+knot bound. Taking $\beta=7/4$ in the collar estimate now gives
+\id{KWScalarUpgradePackage.packaged_scalar_seven_fourths} with these
+knot estimates and the original scalar data.
+
+Before choosing a bend, set
 \[
  \nu=\min\{1/8,\ (\beta-3/2)/2,\ 1/(4(C_0+1))\}.
 \]
@@ -210,7 +308,7 @@ for this $X$. Together with small-bend geometry this gives
 \id{KWA3WeakExistence.conditional_weak_solution}. Its conditional
 inverse and scalar arguments have now both been supplied.
 
-\section{One smooth representative and five limits}\label{sec:regular}
+\section{One smooth representative and five boundary and end conclusions}\label{sec:regular}
 
 The target asks for a smooth physical correction. Here $X$ is still an
 element of a completion. \id{KWA3BranchGood.branch_good_from_named_inputs}
@@ -239,15 +337,49 @@ ordinary weight $-1+\nu$.
 \paragraph{Input 3 and the unscaled trace.}
 A quantity of order $y^{-1+\nu}$ disappears after multiplication by $y$
 but may diverge by itself. The tangential connection in O2 needs an
-unscaled limit. On a patch separated by positive distance from the
-forcing, \id{Input3SeparatedSource.local_rows} bounds the localized
-source contribution and the remote jump contribution on one common
-tail of truncations. Bounds for the masked fields and their derivatives
-give local state bounds by the mean-value estimate on balls inside the
-separation region. \id{Input3MaskedJets.ordinary_of_rows} transfers these
-to the all-period calculus. Thus \id{ordinary_calculus} supplies a fixed
-Green map and remainder for the specified patch family at the admissible
-weight. The same two maps are used at every step of that finite iteration.
+unscaled limit. In the period-six slab let $V$ be a differentiable,
+horizontally periodic field with continuous forcing $G$, integrable on
+the fundamental box. Use the localized equation and its Green mode
+formula. Suppose that around every $p$ of the height patch $\Gamma$
+there is a slab neighborhood of fixed radius contained in the box
+on which $G=0$. Let $V_T$ denote one component of the finite Fourier
+sum with the specified frequency window at truncation $T$. Its five
+rows $R_{T,0},\ldots,R_{T,4}$ consist of the value and four
+first-order multiplier rows. Write $S_T$ for the masked forcing in
+the normal equation. Separation puts every nonzero source contribution
+either a fixed distance away in height or a fixed distance away in a
+horizontal periodic coordinate. Integrating the separated kernel
+against $G$ bounds the five rows. In the jump term the source is at
+the same height, so the horizontal separation alone gives the required
+window bound. Precisely, for some $\eta>0$, $B\ge0$, each $p\in\Gamma$
+and each height floor $h>0$, all sufficiently large $T$ satisfy
+\[
+   |R_{T,k}(q)|\le B y_q\quad(0\le k\le4),\qquad |S_T(q)|\le1
+\]
+simultaneously for all components and slab points with
+$\operatorname{dist}(p,q)<\eta$ and $h\le y_q\le2$.
+This is \id{Input3SeparatedSource.local_rows}.
+
+The mode equation gives $R_{T,0}=V_T$ and
+$y\partial_i V_T=R_{T,i+1}+\mathbf 1_{\{i=3\}}y S_T$,
+where $i=0,1,2$ are horizontal and $i=3$ is normal.
+Distances on the four-coordinate slab and the norm on the 24 real field
+slots use the coordinate maximum. For a complex mode component $V_T$,
+$\|D V_T\|$ is the induced operator norm into $\mathbb C$ with its usual
+modulus. Summing the four axis bounds gives $\|D V_T\|\le4(B+1)$,
+and the value row gives $|V_T|\le By$.
+The mean-value bound on interior balls applies also to pairs shifted
+by the same small horizontal vector. The window transfer for continuous
+periodic slices then gives $\|V(p)\|\le B y_p$ and
+$\|V(p)-V(q)\|\le4(B+1)\operatorname{dist}(p,q)$ whenever
+$p,q\in\Gamma$, $\operatorname{dist}(p,q)<\eta/8$ and
+$\operatorname{dist}(p,q)\le y_p/2$. The jet identity and the
+transfer are \id{Input3MaskedJets.read_slot} and
+\id{Input3MaskedJets.local_state_bounds}. The period transfer used by
+\id{Input3MaskedJets.ordinary_of_rows} gives the ordinary calculus
+for $0<\nu<1/4$. For each admissible nested patch family and finite
+iteration length, its Green map and remainder are fixed at reference
+weight $-1+\nu/2$ and H\"older exponent $1/3$ throughout the iteration.
 
 In the localized equation the source from the approximation, the
 quadratic term, the change of background and the cutoff have respective
@@ -261,11 +393,31 @@ ordinary set $K$. Its unscaled trace is therefore zero. The approximation
 has its own tangential trace, the prescribed connection $B_s$.
 Adding these two limits proves O2 for the corrected connection.
 
-Restricting that convergence to each segment of a fixed ordinary loop
-gives the trace clause of H1. The bent monodromy theorem gives the
-parallel lift of the limiting connection, whose terminal sign is
-$(-I)^n$ for the integer phase winding $n$. Both clauses concern the
-same loop. Finally \id{small_actual_good_of_same_representative}
+\paragraph{The central endpoint for a fixed loop.}
+Restrict O2 to the compact image of each segment of a fixed ordinary
+piecewise $C^1$ loop $\gamma$. This supplies the solution-dependent
+trace clause of H1. Its other clause concerns the prescribed limiting
+connection $B_s$ alone. In the static frame the cumulative phase has
+total increment $2\pi n$ along the loop for an integer $n$. The
+normalized parallel lift $g_0$ has diagonal entries
+$\exp(\mp i\theta/2)$ at cumulative phase $\theta$, so its endpoint
+is $(-1)^n\operatorname{Id}$.
+
+For small bends the frame and normalized polynomial phase give a
+single-valued $\mathrm{SU}(2)$ gauge $k$ on the ordinary boundary.
+Writing $k(t)=k(\gamma(t))$ and $b_s(t)=B_s(\dot\gamma(t))$ on
+each segment, the differentiated frame identity gives
+$b_s=k b_0 k^*-\dot k k^*$.
+Thus $g_s(t)=k(t)g_0(t)k(\gamma(0))^*$ starts at the identity,
+agrees at successive joins, and satisfies $\dot g_s=-b_s g_s$.
+Closure of the loop conjugates the static endpoint by the same
+matrix at both ends. Since that endpoint is central, the holonomy
+of $B_s$ is $(-1)^n\operatorname{Id}$. The gauge law is
+\id{KWA4ActualGauge.small_actual_boundary_gauge}, and the transport
+argument is \id{KWA4LoopGauge.prescribed_monodromy_of_boundary_gauge}.
+\id{KWA3OrdinaryTracePreservation.H1_of_O2_and_monodromy} pairs this
+holonomy with the trace just obtained for the same loop.
+Finally \id{small_actual_good_of_same_representative}
 combines O1, O2, K1, H1 and E1 with the equations, gauge, energy and two
 core approximations for the same $v$. In the notation of the target this
 is $\mathsf{Good}\ d\ \nu\ ((2+\nu)M)\ s\ v$.

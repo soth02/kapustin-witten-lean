@@ -1094,7 +1094,7 @@
           "id": "curv-ordinary",
           "title": "Input 3 · ordinary boundary calculus",
           "declaration": "Input3OrdinaryCalculusComplete.ordinary_calculus",
-          "detail": "Separated-source local estimates prove OrdinaryCalculus for every real weight. The minimum assembly evaluates this theorem at its selected weight ν and passes the result to branch_good_from_named_inputs to recover the ordinary boundary trace.",
+          "detail": "Separated-source local estimates give the ordinary boundary bounds when 0 < ν < 1/4. OrdinaryCalculus has these bounds on ν as premises. The minimum assembly supplies them at its selected weight and passes the estimates to branch_good_from_named_inputs.",
           "sources": [
             "kw-proof-lean/lean-ord",
             "kw-proof-lean/lean-curv-min",
@@ -1981,7 +1981,7 @@
           "id": "dom-ordinary",
           "title": "Input 3 · ordinary boundary calculus",
           "declaration": "Input3OrdinaryCalculusComplete.ordinary_calculus",
-          "detail": "For every real weight ν, the proof applies ordinary_of_rows to the separated-source local estimates on the physical patches. This supplies the third input used for ordinary boundary regularity and trace.",
+          "detail": "For 0 < ν < 1/4, ordinary_of_rows gives the ordinary boundary estimates from separated-source local estimates on the physical patches. The minimum uses this third input at its selected weight.",
           "sources": [
             "kw-proof-lean/lean-ord",
             "kw-proof-lean/lean-first-two",

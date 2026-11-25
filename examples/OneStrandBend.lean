@@ -1,7 +1,10 @@
-import KWExistentialMinimum
+import KWTwoStrandReference
 
 /-! Apply the two-strand theorem along the amplitude slice (a, 0).
-The second strand stays in the boundary geometry with zero bend amplitude. -/
+The import exposes the named reference geometry and the realized displacement.
+The existential below preserves the original example interface. For the constant
+bounds and the constructed solution's membership in the competitor ball, use
+KWTwoStrandReference.one_strand_reference. -/
 namespace KWScaffold
 open KWTargetApproximation KWTargetPerturbation KWMinimumTarget
 
@@ -11,14 +14,18 @@ theorem one_strand_bend :
         ∀ a : ℝ, |a| < ρ →
           ∃ v : Correction, Good d ε C ![a, 0] v ∧
             ∀ w : Correction, Competitor d r ![a, 0] w → AgreeOnHalfSpace v w := by
-  obtain ⟨d, hd, hs, minimum⟩ := KWExistentialSource.exists_valid_scalar_minimum_kw_target
-  obtain ⟨ε, _, _, C, hC, ρ, hρ, r, hr, budget, solve⟩ := minimum hd hs
-  refine ⟨d, hd, hs, ε, C, ρ, r, hρ, hr, ?_⟩
+  obtain ⟨_, _, _, hd, hs, _⟩ := KWTwoStrandReference.reference_minimum
+  obtain ⟨ε, C, ρ, r, _, _, _, hρ, hr, _, solve⟩ := KWTwoStrandReference.one_strand_reference
+  refine ⟨KWReferenceCurvature.datum, hd, hs, ε, C, ρ, r, hρ, hr, ?_⟩
   intro a small
-  have smallPair : amplitudeSize ![a, 0] < ρ := by simpa [amplitudeSize] using small
-  obtain ⟨_, ⟨v, good⟩, unique⟩ := solve ![a, 0] smallPair
-  have inBall := good_is_competitor d ε C ρ r ![a, 0] v hC smallPair budget good
-  exact ⟨v, good, fun w hw => unique v w inBall hw⟩
+  obtain ⟨_, _, _, v, good, _, unique⟩ := solve a small
+  exact ⟨v, good, unique⟩
+
+-- A positive allowed amplitude changes the first physical curve.
+example : ∃ (s : Amplitude) (ε C : ℝ) (v : Correction),
+    gamma KWReferenceCurvature.datum s 0 0 2 ≠ gamma KWReferenceCurvature.datum 0 0 0 2 ∧
+    Good KWReferenceCurvature.datum ε C s v :=
+  KWTwoStrandReference.genuinely_bent
 
 end KWScaffold
 

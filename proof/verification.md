@@ -21,4 +21,49 @@ The [module index](modules.json) gives each project file’s distributed source 
 
 The optional replay cache preserves one selected object per module outside the Lean toolchain. The unpacker checks every archive and every object. The seed command builds the geometry fixture and its project imports in an empty object directory using only upstream dependencies. The endpoint command recompiles the two endpoint sources, checks their type against the shared existential and reads the transitive axioms from Lean. The [review snapshot](reviews.json) also includes the original proof-walk summaries and receipt digests.
 
-A full bottom-up source build of all research modules on a fresh machine remains a separate milestone. Many historical sources became available through archived producer receipts. Compilation options, the original program’s acceptance of individual suppliers, and the physical interpretation of the theorem each have their own scope. For the intended mathematical application read the route’s review and the definitions of `ValidData`, `ScalarData` and `MinimumKWTarget`.
+## What is admitted in the historical sources?
+
+Both import graphs include four files containing direct `sorry` proof bodies. Importing a module makes its declarations available. Lean's `#print axioms` follows the constants used by a particular declaration.
+
+| Imported module | Direct admitted proof bodies |
+| --- | ---: |
+| [CPhysZeroEncodedBlock0Matching180](../lean/CPhysZeroEncodedBlock0Matching180.lean) | 16 |
+| [CPhysZeroEncodedBlock7Matching180](../lean/CPhysZeroEncodedBlock7Matching180.lean) | 1 |
+| [KerRealSeamBPortContract1183](../lean/KerRealSeamBPortContract1183.lean) | 11 |
+| [MWLitSpModeContract784](../lean/MWLitSpModeContract784.lean) | 26 |
+
+The total is 54. The endpoint command audits both existential endpoints, the residual companion, the named minimum, both bend corollaries and the worked example. The three allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. A downstream theorem can use different declarations from the same modules, so its own `#print axioms` report matters.
+
+## Reproduce the checks in v0.1.1
+
+The historical [module inventory](modules.json) has SHA-256 `598dc2c802d853f65b4dab9a05b7a8041cb7858abf3131d1c62f3a37c3a8afa8`. The reference corollaries and example are release sources layered on that inventory. The [endpoint driver](../checks/Endpoints.lean) re-elaborates against the frozen objects and audits the declarations. The [kernel driver](../checks/KernelReplay.lean) rechecks stored proof terms starting from the two historical existential endpoints and the residual-error companion. The release commands use the matching Windows toolchain and hash-pinned dependencies. A different platform or Lean version needs its own verification.
+
+The earlier [review decisions](reviews.json) concern the original theorem submissions and their suppliers. For the mathematical scope of an application, read the definitions of `ValidData`, `ScalarData` and `MinimumKWTarget` for the datum in question.
+
+### Reference results and controls
+
+The same three axioms occurred for each of the seven advertised declarations. The 32 entries in the interface index resolved under Lean 4.19.0. Two altered copies of the reference theorem failed to compile at the corresponding proof steps. The first supplied $a<\rho$ where $|a|<\rho$ was needed. The second asserted a displacement of $a+1$ where the curve definition and unit profile give $a$.
+
+Two controls exercised the stored-proof checker itself. Giving the real dependency `Eq.symm` the proof term `True.intro` made the kernel reject its type. Giving `Classical.choice` the type `True` while retaining its permitted name failed the signature comparison against the pinned toolchain. The checker also tests a valid and a deliberately mistyped proof of the curvature datum's scalar hypotheses as part of a successful run.
+
+The kernel command reports progress every 10,000 declarations submitted to the kernel. Some intervals can take over an hour on the reference machine. A completed run prints the three roots, the result of the control, and `KERNEL_REPLAY_OK`. The CLI checks the marker and process exit status.
+
+### Frozen proof replay on November 24, 2026
+
+The command exited successfully after checking the two historical minimum theorems and the residual companion. It verified the hashes of 5,225 project, 2,620 upstream and 1,272 toolchain objects, then submitted declarations to the Lean 4.19.0 kernel in a fresh environment at trust level zero. Constructor families and quotient primitives can introduce several names in one submission.
+
+| Root added to the replay | Cumulative distinct names reached |
+| --- | ---: |
+| `KWExistentialSource.exists_valid_scalar_minimum_kw_target` | 174,938 |
+| `KWReferenceCurvature.exists_valid_scalar_minimum_kw_target` | 174,972 |
+| `KWReferenceCurvature.reference_with_error` | 174,977 |
+
+The kernel accepted **173,713 submissions** in 2 h 46 min. The reached axioms were `propext`, `Classical.choice` and `Quot.sound`. The valid scalar proof passed and its mistyped replacement failed. This replay uses the official Lean kernel and follows the declaration dependencies of these three roots. The source rebuild checks a different property. It asks whether the distributed Lean text elaborates using only freshly compiled project dependencies.
+
+### Full project source rebuild on Windows
+
+All **5,225 historical project modules** elaborated from the distributed Lean sources with the pinned Windows Lean 4.19.0 toolchain. The build began with an empty project-object directory. It checked source and import hashes, built modules in dependency order at trust level zero and imported only fresh project objects, the 2,620 pinned upstream objects and the pinned toolchain. Resumed stages reverified the hashes of every inherited project source and object. Both terminal proofs checked against the shared existential on this build.
+
+Of the 5,225 rebuilt objects, 1,646 exactly reproduced the archived SHA-256. A declaration-by-declaration comparison covered all 3,579 differing objects. After pairing 2,094 generated private names and nine path-sensitive instance or auxiliary names, all 217,652 declaration types and all 24 recursor rule bodies agreed up to renaming of bound variables. All definition bodies in the comparison agreed. Of 217,574 stored bodies, 97 theorem proofs differed structurally. Historical-path controls accounted for the 54 labeled admissions. The other 43 were different proof terms at matching theorem types. The comparison also checked import lists and extension entry counts. Those counts do not certify the contents of every extension entry.
+
+The build produced the 54 expected admission warnings in the four modules listed above. The named reference results and the worked example also compiled using the fresh project objects. All seven public declarations had the same three transitive axioms on both builds. [Machine-readable verification record](validation.json)

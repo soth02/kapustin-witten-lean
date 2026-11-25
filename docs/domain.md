@@ -302,7 +302,7 @@ Pass the two supplied hypotheses and the proved ordinary_calculus theorem to the
 
 `Input3OrdinaryCalculusComplete.ordinary_calculus`
 
-For every real weight ν, the proof applies ordinary_of_rows to the separated-source local estimates on the physical patches. This supplies the third input used for ordinary boundary regularity and trace.
+For 0 < ν < 1/4, ordinary_of_rows gives the ordinary boundary estimates from separated-source local estimates on the physical patches. The minimum uses this third input at its selected weight.
 
 [Ordinary calculus for every weight](../lean/Input3OrdinaryCalculusComplete.lean) · [Ordinary-calculus consumer](../lean/Input3OrdinaryCalculusConsumer.lean) · [Weak branch to Good correction](../lean/A3BranchGood.lean) · [Separated-source estimates for both local rows](../lean/Input3SeparatedLocalRows.lean) · [From the local rows to ordinary calculus](../lean/Input3MaskedStationTransfer.lean)
 

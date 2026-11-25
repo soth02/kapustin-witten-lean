@@ -12,7 +12,7 @@
         2
       ],
       "title": "Two-strand datum",
-      "summary": "Two opposite centers, two bend profiles, cutoffs and a reference scalar."
+      "summary": "Two boundary knot strands with opposite centers, two bend profiles, cutoffs and a reference scalar."
     },
     {
       "symbol": "KWTargetApproximation.ValidData",
@@ -185,7 +185,7 @@
         7
       ],
       "title": "Loop holonomy and prescribed monodromy",
-      "summary": "Along each fixed ordinary loop the connection trace converges and the limiting connection has the prescribed parallel transport."
+      "summary": "O2 restricts to each fixed ordinary loop. For phase increment 2 pi n, the limiting connection has transport (-1)^n times the identity."
     },
     {
       "symbol": "KWTargetBoundary.E1",
@@ -197,7 +197,7 @@
         7
       ],
       "title": "Uniform escape at infinity",
-      "summary": "Height times the size of the difference from the static background tends to zero as radius tends to infinity."
+      "summary": "At the noncompact end, height times the size of the difference from the static background tends to zero as radius tends to infinity."
     },
     {
       "symbol": "Input1Unconditional.interior_regularity",
@@ -233,7 +233,7 @@
         5
       ],
       "title": "Spatial adjoint domain (hDOM)",
-      "summary": "The direct argument identifies the minimal and maximal domains on valid scalar data."
+      "summary": "The self-adjoint domain argument identifies the minimal and maximal spatial domains on valid scalar data."
     },
     {
       "symbol": "Input2Unconditional.static_zero_annihilator",
@@ -281,7 +281,7 @@
         7
       ],
       "title": "Ordinary boundary calculus (Input 3)",
-      "summary": "Supplies the ordinary boundary estimates used to recover the smooth physical solution."
+      "summary": "For weights strictly between zero and one quarter, supplies the ordinary boundary estimates used to recover the smooth physical solution."
     },
     {
       "symbol": "KWThreeInputsUnconditional.minimum_target",
@@ -344,6 +344,62 @@
       ],
       "title": "Residual stability for the named datum",
       "summary": "Curvature-route companion giving valid geometry, scalar data, the minimum and SolutionError for its named datum."
+    },
+    {
+      "symbol": "KWTwoStrandReference.reference_minimum",
+      "kind": "theorem",
+      "module": "KWTwoStrandReference",
+      "source": "lean/KWTwoStrandReference.lean",
+      "line": 9,
+      "paper_sections": [
+        1,
+        2,
+        8,
+        9
+      ],
+      "title": "Minimum for the two reference knot strands",
+      "summary": "The same datum has centers +4 and -4, both profiles equal to one at zero, valid geometry, scalar data and the minimum."
+    },
+    {
+      "symbol": "KWTwoStrandReference.one_strand_reference",
+      "kind": "theorem",
+      "module": "KWTwoStrandReference",
+      "source": "lean/KWTwoStrandReference.lean",
+      "line": 19,
+      "paper_sections": [
+        3,
+        8,
+        9
+      ],
+      "title": "Bend one strand of the reference pair",
+      "summary": "Keeps the second knot strand straight, exhibits the first displacement and supplies admissible constants and uniqueness ball membership."
+    },
+    {
+      "symbol": "KWTwoStrandReference.genuinely_bent",
+      "kind": "theorem",
+      "module": "KWTwoStrandReference",
+      "source": "lean/KWTwoStrandReference.lean",
+      "line": 42,
+      "paper_sections": [
+        3,
+        9
+      ],
+      "title": "A genuinely bent knot strand",
+      "summary": "Some amplitude moves the first strand at parameter zero and has a good correction. The proof takes half the threshold from the one-strand theorem."
+    },
+    {
+      "symbol": "KWScaffold.one_strand_bend",
+      "kind": "theorem",
+      "module": "OneStrandBend",
+      "source": "examples/OneStrandBend.lean",
+      "line": 11,
+      "paper_sections": [
+        3,
+        8,
+        9
+      ],
+      "title": "Worked one strand bend example",
+      "summary": "Projects existence and uniqueness along the amplitude slice (a, 0) from the stronger named reference theorem."
     }
   ]
 }

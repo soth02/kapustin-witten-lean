@@ -1,9 +1,13 @@
 cff-version: 1.2.0
 type: software
+version: "0.1.1"
+date-released: 2026-11-24
 message: "Cite this software when using the Lean proofs or the two-strand scaffold. Include the release identifier or Git commit you used."
 title: "KW knot scaffold: Small bends of two boundary strands in the Kapustin–Witten equations"
 authors:
-  - name: "Claude + Astra + Soth02"
+  - name: "Claude"
+  - name: "Astra"
+  - name: "Soth02"
 abstract: >-
   Two Lean 4 proofs establish existence of a smooth correction for sufficiently
   small, compactly supported bends of a fixed pair of boundary strands in the

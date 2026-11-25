@@ -24,12 +24,13 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a written proof of the two-strand Kapustin--Witten minimum
+We give an annotated mathematical account of the two-strand Kapustin--Witten minimum
 following its two released Lean proofs. A scalar constructed on
 Dirichlet boxes supplies the reference background. For two sufficiently
 small boundary bends we obtain a smooth correction whose energy is
 bounded by the total bend amplitude times a fixed constant. The corrected
-fields solve the equations and satisfy five boundary and end conditions.
+fields solve the equations and satisfy five boundary and end conclusions.
+The loop conclusion pairs the ordinary trace with the monodromy of its limiting connection.
 The direct proof eliminates the obstruction to a linear inverse by
 identifying the spatial adjoint domain. The second proof uses a curvature
 inequality on the adjoint graph. Both arguments smooth the obstructing
@@ -224,7 +225,9 @@ The five conditions on the constructed solution control the rescaled
 ordinary-boundary fields (O1), the tangential connection trace (O2), the
 rescaled error against the model at each strand (K1), the loop traces and
 prescribed monodromy (H1), and height-weighted departure from the static
-background at infinity (E1). The Lean definitions specify the compact sets,
+background at infinity (E1). In H1 the trace O2 restricts to each fixed loop,
+and the prescribed limiting connection has holonomy $(-1)^n\operatorname{Id}$
+for phase increment $2\pi n$. The Lean definitions specify the compact sets,
 frames and limiting variables. The competitor class in part 3 asks only
 for smoothness, the same gauge and equations, and the unweighted energy
 bound.
@@ -255,6 +258,14 @@ uses the alternate annihilator and uniqueness arguments in its own
 assembly. The source record distinguishes declarations used by the
 proof terms from modules whose files are available as imports.
 
+The release corollary \id{KWTwoStrandReference.reference_minimum}
+fixes the centers $+4,-4$ and gives unit profile values at parameter zero
+for that same datum. In \id{one_strand_reference}, the slice $(a,0)$ moves
+the first strand by $a$ there and fixes the second curve everywhere.
+Taking $a=\rho_0/2$ supplies a nonzero displacement within the existence
+interval. These corollaries use the datum and solution family already
+constructed by the curvature proof.
+
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}\toprule
 \textbf{Proof step} & \textbf{File under \file{lean/}}\\ \midrule
@@ -269,15 +280,17 @@ Curvature assembly and final witness & \id{KWCurvatureMinimum.lean}, \id{KWRefer
 \bottomrule\end{tabular}
 \end{center}
 The line-by-line maps are \id{docs/domain.md} and \id{docs/curvature.md}.
-The Lean sources and replay evidence are pinned to release \file{17016eb}. With the matching Lean 4.19.0
+The source, examples and checking tools are distributed together in local release \file{v0.1.1}. With the matching Lean 4.19.0
 toolchain and verified object cache, run
 \begin{center}\small\file{python tools/kw.py endpoints ../kw-objects}\end{center}
 This re-elaborates both endpoints at trust level zero, checks their common type
 and reports \file{propext}, \file{Classical.choice} and \file{Quot.sound}.
 The direct endpoint has corrected-path acceptance with inherited supplier
 qualifications. The curvature endpoint has corrected-path acceptance and
-partial theorem review. A fresh bottom-up build of all 5,225 project modules
-remains open. The geometric conclusion concerns the reference family and
+partial theorem review. The build and kernel replay scopes are recorded
+in \file{proof/verification.md}. Four imported modules contain a total of
+54 admitted proof bodies whose axiom does not occur in the audited
+conclusions. The geometric conclusion concerns the reference family and
 its fixed-gauge energy ball. Extending it to another link requires a new
 geometric datum and corresponding analysis.
 

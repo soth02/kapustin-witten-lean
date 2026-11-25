@@ -4,7 +4,7 @@ KW knot scaffold is a Lean 4 and mathlib project by **Claude + Astra + Soth02**.
 
 **Two straight strands lie on the boundary of a four-dimensional half-space. Give each strand a small, localized bend. The Kapustin–Witten fields can be corrected to fit the new boundary and still solve the equations.** For this reference geometry the proof gives a bound on the correction. Any two smooth solutions in the specified gauge and energy ball agree throughout the open half-space.
 
-[Illustrated introduction](docs/guide.md) · [Mathematical proof following Lean (PDF)](paper/kw-two-strands.pdf) · [LaTeX source](paper/kw-two-strands.tex) · [Lean theorem](lean/KWExistentialMinimum.lean)
+[Illustrated introduction](docs/guide.md) · [Annotated mathematical account (PDF)](paper/kw-two-strands.pdf) · [LaTeX source](paper/kw-two-strands.tex) · [Reference-geometry theorem](lean/KWTwoStrandReference.lean)
 
 [Apply the theorem to a bend](docs/reuse.md) · [Searchable Lean interfaces](proof/interfaces.json) · [Theorem index for agents](llms.txt) · [Cite the software](CITATION.cff)
 
@@ -17,6 +17,10 @@ The straight strands sit at transverse positions +4 and −4. Each has a fixed s
 Uniqueness compares smooth exact corrections in the same gauge inside a fixed **unweighted** energy ball. The constructed correction lies in that ball. The term *minimum target* names this list of required conclusions. The result concerns the chosen two-strand family. Other knot configurations require their own data and estimates.
 
 ## Read the statement
+
+For the named reference datum, `KWTwoStrandReference.reference_minimum` states that the centers are +4 and −4, both bend profiles equal one at parameter zero, and this same datum satisfies the scalar hypotheses and the minimum. In the slice with amplitudes $(a,0)$, the first strand moves by $a$ at parameter zero and the second strand stays straight. Taking $a=\rho/2$ with the positive threshold supplied by the theorem exhibits a genuinely bent solution. [Reference theorem and both corollaries](lean/KWTwoStrandReference.lean)
+
+The two historical endpoints expose their common conclusion in existential form.
 
 ```lean
 ∃ d : Data, ValidData d ∧ ScalarData d ∧ MinimumKWTarget d
@@ -36,7 +40,7 @@ Each proof map links individual steps to source lines. The [machine-readable rou
 
 The [paper](paper/kw-two-strands.pdf) presents both released Lean proofs in mathematical prose. Section 2 constructs the reference scalar using Dirichlet boxes. Section 4 derives the uniform core estimate. Section 5 gives the two arguments that eliminate a possible obstruction to solving the linearized equation. The direct proof identifies the spatial adjoint domain. The curvature proof controls its squared norm along a smoothed solution. Both use convolution in time and convexity.
 
-Sections 6–8 construct the weak correction, recover all five limits for one smooth representative, and prove uniqueness for physical competitors. Section 8 also derives the curvature route’s estimate for a trial solution with a nonzero residual. Section 9 lists the Lean files for these steps and the replay command. The [main LaTeX source](paper/kw-two-strands.tex) includes the [mathematical proof sections](paper/analytic-details.tex).
+Sections 6–8 construct the weak correction, establish five boundary and end conclusions for one smooth representative, and prove uniqueness for physical competitors. In H1 the ordinary trace O2 restricts to each fixed loop. The limiting connection has holonomy $(-1)^n\operatorname{Id}$ for phase increment $2\pi n$. Section 8 also derives the curvature route’s estimate for a trial solution with a nonzero residual. The account cites individual analytic estimates where it uses them. [Main LaTeX source](paper/kw-two-strands.tex) · [Analytic arguments](paper/analytic-details.tex)
 
 ## Try the geometry first
 
@@ -57,7 +61,7 @@ lake exe cache get
 lake build KWSeed
 ```
 
-The full source-build target is `lake build KWResearch`. A clean Lake rebuild of the full research target is still open. See [verification](proof/verification.md) for the checks performed on this release candidate.
+The full research target is `lake build KWResearch`. The worked example is available as `lake build KWExamples`. In a clean Windows build, all 5,225 historical project modules compiled from their distributed sources using pinned upstream dependencies. Both minimum theorems also passed using those fresh objects. [Source build and comparison](proof/verification.md#full-project-source-rebuild-on-windows)
 
 ## Check the two minimum theorems
 
@@ -67,9 +71,10 @@ The optional companion consists of 35 ZIP parts, totaling about 3.4 GiB. It cont
 python tools/kw.py unpack ../replay ../kw-objects
 python tools/kw.py seed ../kw-objects
 python tools/kw.py endpoints ../kw-objects
+python tools/kw.py kernel ../kw-objects
 ```
 
-Use `--lean /path/to/lean` on the last two commands to select an executable. The seed command compiles every project dependency of the geometry fixture from source against the frozen upstream objects. The endpoint command re-elaborates both endpoint files against the frozen compiled library at trust level zero, applies each theorem to the displayed existential, and checks both transitive axiom reports. The expected axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Use `--lean /path/to/lean` on a compile or replay command to select an executable. The seed command compiles the geometry fixture and its project dependencies from source. The endpoint command re-elaborates both endpoints, the reference geometry corollaries and the example at trust level zero against the hash-checked compiled library. It checks the transitive axioms of all seven declarations, including the residual-error companion. The expected set is `propext`, `Classical.choice` and `Quot.sound`. The kernel command follows the stored proof terms for both historical endpoints and the companion and checks their declaration dependencies with the pinned Lean kernel. [Verification record](proof/verification.md)
 
 The endpoint command also checks the [one-strand bend example](examples/OneStrandBend.lean). This downstream proof keeps both strands and sets the second amplitude to zero. The [reuse guide](docs/reuse.md) explains which hypotheses an extension needs and connects the statement to the gauge-theory literature.
 
@@ -77,6 +82,10 @@ The endpoint command also checks the [one-strand bend example](examples/OneStran
 
 This candidate includes the 5,225 project modules used across the two endpoints. The selected objects also import 2,620 upstream modules and 1,272 Lean toolchain modules. [Source evidence](proof/verification.md) describes how each exported file was matched. The [review snapshot](proof/reviews.json) records the endpoint decisions and the original proof-walk findings. Replaying this snapshot and certifying a new theorem are separate operations.
 
-The geometry, estimates and solution classes are specific to the displayed target. An extension to another knot configuration needs a new datum and proofs of the corresponding hypotheses. The project-code license is an owner decision for publication. Third-party notices are under [notices](notices/README.md).
+Four historical modules in both import graphs contain 54 admitted proof bodies. The seven audited declarations have no transitive dependency on `sorryAx`. A downstream extension can check its own proof with `#print axioms`. [Admission inventory and verification scope](proof/verification.md)
+
+In v0.1.1 the Lean 4.19.0 kernel also replayed the stored proofs of both minimum theorems and the residual companion from an empty environment at trust level zero. It reached 174,977 distinct names and accepted 173,713 kernel submissions. [Kernel replay record](proof/verification.md#frozen-proof-replay-on-november-24-2026)
+
+Local release **v0.1.1** packages the reference corollaries and the updated account. The geometry, estimates and solution classes are specific to the displayed target. An extension to another knot configuration needs a new datum and proofs of the corresponding hypotheses. The project-code license is an owner decision for publication. [Third-party notices](notices/README.md)
 
 To rebuild the paper, run `pdflatex kw-two-strands.tex` twice from `paper/`. The figures are included. The [ManimGX scenes](docs/figures/scenes.py) contain the commands to regenerate the illustrations and animations.

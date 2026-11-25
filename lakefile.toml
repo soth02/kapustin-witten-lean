@@ -1,5 +1,5 @@
 name = "kw_knot_scaffold"
-version = "0.1.0"
+version = "0.1.1"
 defaultTargets = ["KWSeed"]
 
 [[require]]
@@ -5223,5 +5223,11 @@ roots = [
   "ZeroVerticalScalar779",
   "ZerothSquare858",
   "Zex606",
-  "ZexCurrent606"
+  "ZexCurrent606",
+  "KWTwoStrandReference"
 ]
+
+[[lean_lib]]
+name = "KWExamples"
+srcDir = "examples"
+roots = ["OneStrandBend"]

@@ -422,7 +422,7 @@ flowchart LR
 
 `Input3OrdinaryCalculusComplete.ordinary_calculus`
 
-Separated-source local estimates prove OrdinaryCalculus for every real weight. The minimum assembly evaluates this theorem at its selected weight ν and passes the result to branch_good_from_named_inputs to recover the ordinary boundary trace.
+Separated-source local estimates give the ordinary boundary bounds when 0 < ν < 1/4. OrdinaryCalculus has these bounds on ν as premises. The minimum assembly supplies them at its selected weight and passes the estimates to branch_good_from_named_inputs.
 
 [Ordinary calculus for every weight](../lean/Input3OrdinaryCalculusComplete.lean) · [Minimum theorem and its assembly](../lean/KWCurvatureMinimum.lean) · [Weak branch to Good correction](../lean/A3BranchGood.lean) · [Curvature proof-walk checks](../proof/evidence/kw-proof-lean--lean-curv-walk.lean) · [Separated-source estimates for both local rows](../lean/Input3SeparatedLocalRows.lean) · [From the local rows to ordinary calculus](../lean/Input3MaskedStationTransfer.lean)
 

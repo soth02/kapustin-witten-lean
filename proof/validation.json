@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "release": "v0.1.1",
+  "verified_at_utc": "2026-11-25T02:40:01.702201+00:00",
+  "platform": "Windows x86_64",
+  "lean_version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "lean_exe_sha256": "f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c",
+  "historical_module_inventory_sha256": "598dc2c802d853f65b4dab9a05b7a8041cb7858abf3131d1c62f3a37c3a8afa8",
+  "historical_modules": {
+    "project": 5225,
+    "upstream": 2620,
+    "toolchain": 1272
+  },
+  "frozen_kernel_replay": {
+    "roots": [
+      {
+        "name": "KWExistentialSource.exists_valid_scalar_minimum_kw_target",
+        "cumulative_names": 174938
+      },
+      {
+        "name": "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target",
+        "cumulative_names": 174972
+      },
+      {
+        "name": "KWReferenceCurvature.reference_with_error",
+        "cumulative_names": 174977
+      }
+    ],
+    "checker_sha256": "19c78f7122f3a91e619c81168520fb999976c5ea35b4fcbbc14839115bcb294c",
+    "visited_names": 174977,
+    "kernel_additions": 173713,
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "elapsed_ms": 9962968,
+    "cli_log_sha256": "5806d55bb6e171693e65918dbe33605c0ad7742a76035b9a53166a17a0b99a98",
+    "exit_code": 0,
+    "matched_toolchain": "Lean 4.19.0",
+    "environment_trust_level": 0
+  },
+  "project_source_build": {
+    "project_modules_elaborated": 5225,
+    "project_modules_failed": 0,
+    "frozen_project_objects_imported": 0,
+    "pinned_upstream_objects_used": 2620,
+    "object_hashes_matching_historical": 1646,
+    "modules_with_admission_warnings": [
+      "CPhysZeroEncodedBlock0Matching180",
+      "CPhysZeroEncodedBlock7Matching180",
+      "KerRealSeamBPortContract1183",
+      "MWLitSpModeContract784"
+    ],
+    "initial_output_directory": "empty",
+    "resumed_from_verified_fresh_outputs": true,
+    "historical_endpoints_verified_at_utc": "2026-11-24T16:07:36.725810+00:00",
+    "trust_level": 0
+  },
+  "differing_object_comparison": {
+    "objects_compared": 3579,
+    "declaration_counts": {
+      "rebuiltDecls": 217652,
+      "frozenDecls": 217652,
+      "pairs": 217652,
+      "bodyPairs": 217574,
+      "rawAlphaTypes": 217350,
+      "rawAlphaBodies": 216428,
+      "normalizedAlphaTypes": 217652,
+      "normalizedAlphaBodies": 217477,
+      "recursorRhsPairs": 24,
+      "rawAlphaRecursorRhs": 24,
+      "normalizedAlphaRecursorRhs": 24,
+      "privatePairs": 2094,
+      "instancePairs": 9
+    },
+    "structurally_different_theorem_proofs": 97,
+    "differences_in_admitted_proofs_explained_by_source_paths": 54,
+    "other_structurally_different_proofs_of_matching_types": 43,
+    "extension_check": "entry counts per name"
+  },
+  "axioms_by_declaration": {
+    "KWExistentialSource.exists_valid_scalar_minimum_kw_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KWReferenceCurvature.reference_with_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KWTwoStrandReference.reference_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KWTwoStrandReference.one_strand_reference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KWTwoStrandReference.genuinely_bent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KWScaffold.one_strand_bend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "axiom_audits_passed_against": [
+    "frozen dependency objects",
+    "fresh project build"
+  ],
+  "negative_controls": {
+    "bend_smallness": "replacing abs(a) < rho by a < rho failed at the amplitude bound",
+    "bend_displacement": "replacing a by a + 1 failed at the physical curve identity",
+    "transitive_proof": "replacing Eq.symm proof by True.intro failed with a kernel type mismatch",
+    "axiom_signature": "changing the stored type of Classical.choice to True failed the signature check"
+  }
+}

@@ -7,6 +7,7 @@ The profiles are fixed, smooth and compactly supported. The quantifiers and the 
 ## Theorem and proofs
 
 - [Target and solution classes](lean/MinimumTarget.lean) defines `Good`, `Competitor` and `MinimumKWTarget`.
+- [Named reference theorems](lean/KWTwoStrandReference.lean) gives the centers and profile values in `KWTwoStrandReference.reference_minimum`, the one-strand family in `one_strand_reference`, and an actual nonzero displacement in `genuinely_bent`.
 - [Direct Lean endpoint](lean/KWExistentialMinimum.lean) proves `KWExistentialSource.exists_valid_scalar_minimum_kw_target` via the spatial adjoint domain.
 - [Curvature Lean endpoint](lean/KWReferenceCurvatureGoal.lean) proves `KWReferenceCurvature.exists_valid_scalar_minimum_kw_target` via an adjoint curvature estimate. The companion declaration `KWReferenceCurvature.reference_with_error` bounds the error of a trial correction by its augmented residual.
 - [Mathematical paper](paper/kw-two-strands.tex) states the theorem and includes the [proof sections](paper/analytic-details.tex) following both Lean arguments.
@@ -18,6 +19,7 @@ The profiles are fixed, smooth and compactly supported. The quantifiers and the 
 
 - [Proof routes and individual steps (JSON)](proof/routes.json) maps each route to source files. Its written route records the earlier conditional composition.
 - [Review decisions (JSON)](proof/reviews.json) records the status of each Lean endpoint and qualifications inherited from its dependencies.
-- [Verification record](proof/verification.md) describes the trust-level-zero endpoint checks against frozen compiled dependencies. A fresh bottom-up build of the full research target remains open.
+- [Verification record](proof/verification.md) gives the build scopes and the successful Lean kernel replay of 174,977 names reachable from the two historical endpoint proofs and residual companion. Four imported modules contain 54 historical admissions. The audited minimum theorems, residual companion and reference corollaries have no transitive dependence on `sorryAx`.
 - [Replay commands](README.md#check-the-two-minimum-theorems) reproduce the endpoint checks. [Agent guide](AGENTS.md) explains how to find imports and consumers.
 - [Citation metadata](CITATION.cff) gives the software credit and subject keywords.
+- [Machine-readable verification](proof/validation.json) records the clean 5,225-module project build, three kernel replay roots, object comparison and theorem-specific axiom reports.
