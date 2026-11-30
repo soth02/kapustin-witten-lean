@@ -32,8 +32,9 @@ bounded by the total bend amplitude times a fixed constant. The corrected
 fields solve the equations and satisfy five boundary and end conclusions.
 The loop conclusion pairs the ordinary trace with the monodromy of its limiting connection.
 The direct proof eliminates the obstruction to a linear inverse by
-identifying the spatial adjoint domain. The second proof uses a curvature
-inequality on the adjoint graph. Both arguments smooth the obstructing
+testing the two deficiency spaces of the spatial operator. The second
+proves symmetry on the full adjoint domain by a Green identity and
+uses the resulting curvature inequality. Both arguments smooth the obstructing
 field in time and use convexity of its squared norm. We trace the
 resulting weak correction to a smooth solution and prove uniqueness in
 the specified unweighted energy ball. The second proof also bounds the
@@ -67,11 +68,26 @@ their equations are
  (F_A)_{ij}-[\Phi_i,\Phi_j]+(*\dd_A\Phi)_{ij}=0,
  \qquad \dd_A^*\Phi=0 .
 \end{equation}
-The gauge condition fixes how the correction is represented relative to the
-approximate pair. The question is whether the model fields
+Write $(A^{\rm app},\Phi^{\rm app})$ for the approximate pair and
+$(a,\varphi)$ for the correction. The background gauge imposed throughout,
+including on every competitor in the uniqueness theorem, is
+\[
+ \sum_{\mu=0}^3\bigl(\partial_\mu a_\mu+[A^{\rm app}_\mu,a_\mu]
+                         +[\Phi^{\rm app}_\mu,\varphi_\mu]\bigr)=0 .
+\]
+The question is whether the model fields
 can follow these curves, solve the equations exactly, and retain the
 prescribed singular behavior. The word \emph{minimum} in the Lean name
 refers to the specified list of conclusions.
+
+This account follows the two formal proofs and identifies the local
+estimates they use. The companion manuscript, \emph{A small-bend theorem
+for two Kapustin--Witten boundary strands}, gives the regional model,
+angular and boundary calculations for the direct route. Its final section
+identifies the physical component identities supplied by Lean.
+Section~\ref{sec:verify}
+records their library dependencies and explains the hypotheses of the
+earlier conditional argument.
 
 \begin{figure}[htbp]
 \centering\includegraphics[width=.72\linewidth]{boundary-bends.png}
@@ -255,8 +271,22 @@ The intermediate three-input theorem is an implication. The direct
 endpoint applies it with the core bound, zero annihilator and ordinary
 calculus supplied by the formal proofs above. The curvature endpoint
 uses the alternate annihilator and uniqueness arguments in its own
-assembly. The source record distinguishes declarations used by the
-proof terms from modules whose files are available as imports.
+assembly.
+
+\paragraph{The earlier conditional argument.}
+An earlier proof of the same existential conclusion takes seven premises.
+Four concern the scalar equation. They are existence between a subsolution
+and a supersolution (Sattinger~\cite[Thm.~2.1]{Sattinger}), an interior
+$W^{2,4}$ estimate, a Sobolev embedding, and an interior Schauder estimate
+(Gilbarg and Trudinger~\cite[Thms.~9.11, 7.26(ii), and 4.8]{GT}).
+The remaining three are a lower bound on the linearized core, vanishing
+of the annihilator of its range, and the calculus at the ordinary boundary.
+The archived theorem \id{MinimumKWActualDatum947.exists_guarded_minimum_kw_target}
+lists all seven as hypotheses. Its source in the release is
+\path{proof/evidence/kw-proof-written--w-composition.lean}.
+The two released endpoints construct the
+scalar on Dirichlet boxes (Section~\ref{sec:scalar}) and prove the estimates
+used in their respective arguments.
 
 The release corollary \id{KWTwoStrandReference.reference_minimum}
 fixes the centers $+4,-4$ and gives unit profile values at parameter zero
@@ -280,17 +310,27 @@ Curvature assembly and final witness & \id{KWCurvatureMinimum.lean}, \id{KWRefer
 \bottomrule\end{tabular}
 \end{center}
 The line-by-line maps are \id{docs/domain.md} and \id{docs/curvature.md}.
-The source, examples and checking tools are distributed together in local release \file{v0.1.1}. With the matching Lean 4.19.0
-toolchain and verified object cache, run
+\paragraph{Libraries and axioms.}
+Release \file{v0.1.1} pins Lean 4.19.0 and a revision of mathlib.
+The two endpoint import graphs include 2,620 upstream library modules.
+To audit the declarations actually used in the proofs, run the following
+command with the verified object cache.
 \begin{center}\small\file{python tools/kw.py endpoints ../kw-objects}\end{center}
-This re-elaborates both endpoints at trust level zero, checks their common type
-and reports \file{propext}, \file{Classical.choice} and \file{Quot.sound}.
+It re-elaborates the endpoints at trust level zero and checks their common
+type. Each proof depends on exactly three foundational axioms. These are
+propositional extensionality (\file{propext}), classical choice
+(\file{Classical.choice}), and soundness of quotients (\file{Quot.sound}).
+The transitive audit rules out both an additional axiom for a result from
+the literature and an admitted proof (\file{sorryAx}) in either dependency
+chain. Each KW-specific input used by these endpoints has a checked proof.
 The direct endpoint has corrected-path acceptance with inherited supplier
-qualifications. The curvature endpoint has corrected-path acceptance and
-partial theorem review. The build and kernel replay scopes are recorded
-in \file{proof/verification.md}. Four imported modules contain a total of
-54 admitted proof bodies whose axiom does not occur in the audited
-conclusions. The geometric conclusion concerns the reference family and
+qualifications. Review 4327 accepted the corrected curvature path. Its
+record retains a partial review of the adjoint-curvature estimate and a
+provenance item linking that path to the theorem review. These
+qualifications also apply to the named corollaries using this path.
+The build and kernel replay scopes are recorded
+in \file{proof/verification.md}. Four modules in the import graphs contain
+54 admitted proof bodies elsewhere in the library. The geometric conclusion concerns the reference family and
 its fixed-gauge energy ball. Extending it to another link requires a new
 geometric datum and corresponding analysis.
 
@@ -299,5 +339,7 @@ geometric datum and corresponding analysis.
 \bibitem{kw} A.~Kapustin and E.~Witten, Electric-magnetic duality and the
 geometric Langlands program. \href{https://arxiv.org/abs/hep-th/0604151}{arXiv:hep-th/0604151}.
 \bibitem{MW20} R.~Mazzeo, E.~Witten, \emph{The KW equations and the Nahm pole boundary condition with knots}, Comm.\ Anal.\ Geom.\ 28 (2020), no.\ 4, 871--942; \href{https://arxiv.org/abs/1712.00835v2}{arXiv:1712.00835v2}.
+\bibitem{Sattinger} D.~H.~Sattinger, \emph{Monotone methods in nonlinear elliptic and parabolic boundary value problems}, Indiana Univ.\ Math.\ J.\ 21 (1972), 979--1000. \href{https://iumj.org/article/2220/}{Journal article}.
+\bibitem{GT} D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic Partial Differential Equations of Second Order}, Classics in Mathematics, Springer, 2001. \href{https://doi.org/10.1007/978-3-642-61798-0}{Publisher edition}.
 \end{thebibliography}
 \end{document}

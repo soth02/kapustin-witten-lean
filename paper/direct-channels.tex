@@ -1,0 +1,90 @@
+\paragraph{From the physical operator to angular channels.}
+For reproducibility we give the matrices and the two angular forms in the
+preceding comparison. Order the slots as $(a_x,a_w,a_t,a_y,b_x,b_w,b_t,b_y)$,
+each with internal basis $(T,X_f,Y_f)$. A signed entry $\pm j$
+in the following table means that row takes $\pm1$ times column $j$,
+in one-based indices.
+\[
+\begin{array}{c|rrrrrrrr}
+ N_x&-4&7&-6&1&-8&3&-2&5\\
+ N_w&-7&-4&5&2&-3&-8&1&6\\
+ K_0&8&3&-2&5&-4&-7&6&-1\\
+ K_1&-3&8&1&6&7&-4&-5&-2\\
+ K_2&2&-1&8&7&-6&5&-4&-3
+\end{array}
+\]
+Set $X=N_x\otimes I$, $Y=N_w\otimes I$,
+$L=I\otimes\operatorname{ad}T$,
+$j=(N_x N_w-K_0 K_1)/2$ and $G=j\otimes I+L$.
+All are in the Euclidean coefficient convention,
+$\operatorname{ad}(v)w=v\times w$. Let $r$ be spatial radius,
+$h=y/r$, $\sigma=\sqrt{1-h^2}$, $p=1-h^2$, $q=1+h^2/3$ and
+$\ell=-2p/q$. The azimuthal frame is $\exp(\varphi G)$.
+Multiplication of the signed matrices gives $j^*=-j$, $j^3=-j$,
+$[G,X]=Y$, $[G,Y]=-X$ and $[G,L]=0$. Thus the frame is periodic and
+the eigenvalues of $G$ are $i m$ with $m\in\{-2,-1,0,1,2\}$.
+In this frame the connection contributes $\ell L$ in azimuth, by
+substituting the charge-two scalar into $A_x=u_wT,A_w=-u_xT$.
+The multiplication part from the Higgs field at unit radius and
+azimuth zero is
+\[
+ V_0=\frac{p}{hq}(K_0\otimes\operatorname{ad}X_f+
+                   K_1\otimes\operatorname{ad}Y_f)
+       +\frac{1+3h^2}{hq}K_2\otimes\operatorname{ad}T .
+\]
+For the $n$th Fourier mode let
+\begin{align*}
+ F_n&=inI+G+\ell L,& M&=hI+\sigma X,\\
+ T_n&=M^*\big[(pI-h\sigma X)\partial_h+(Y/\sigma)F_n+V_0\big].
+\end{align*}
+These coefficients follow by rotating to $\varphi=0$, taking the
+radial and height components of $\partial_y+X\partial_x+Y\partial_w$,
+and differentiating $\exp(\varphi G)e^{in\varphi}$ in azimuth.
+The normalized radial coefficient $M$ is orthogonal. With log radius
+$t=\log r$ write the field as $r^{-1/2}$ times its new profile.
+The Jacobian is $r^2\dd r\dd h\dd\varphi$. The integrated input and
+output radial derivative squares then have the same coefficient.
+The mixed log-radius inner products integrate to zero, since the
+angular action is symmetric and the radial support is compact.
+In particular the angular expressions on a profile $g$ are
+\[
+ \begin{split}
+ A_n(g)&=\int_0^1\left(p|g'|^2+
+       |(inI+G)g|^2/p+(1/h^2+1/4)|g|^2\right)\dd h,\\
+ B_n(g)&=\int_0^1 |(T_n-1/2)g|^2\dd h .
+ \end{split}
+\]
+The core profile vanishes on an equatorial collar. At the pole its
+$im$ weight has the form $\sigma^{|n+m|}b(\sigma^2)$ with $b$ smooth
+there, by the Taylor expansion of a smooth Cartesian Fourier mode
+and its smooth radial remainder. Thus the boundary terms with
+$p\langle g,g'\rangle$ vanish even for a mode which is nonzero at the
+pole. The zero mode of a real field is real in this real frame.
+These facts specify the domains in the channel comparison.
+
+For clarity, the infinite tail also has a short reduction to its base.
+Writing $B_n=\int p|g'|^2+\langle g,P_n g\rangle$ by integration
+by parts gives $P_n=-F_n^2/p+W+I/4$, with $W$ independent of $n$.
+Equivalently the coefficient is obtained by squaring $T_n-1/2$,
+whose derivative part is $-\sigma X\partial_h$. Set
+$\delta=1/16$, $\theta=1/2$, $c=1-\delta$, and put
+\[
+ R_n=P_n+\theta(1/(4h^2)+3/4)I
+      -\delta\big(-(inI+G)^2/p+(1/h^2+1/4)I\big).
+\]
+The tail certificate is positivity of the realification of $R_4$
+after multiplication by a positive scalar. For $n\ge4$,
+\[
+ R_n-R_4=\frac{n-4}{p}
+       \{c(n+4)I-2i(cG+\ell L)\}.
+\]
+Indeed the $n$-independent potential cancels on subtraction.
+The norm of $cG+\ell L$ is at most $c+|c+\ell|\le2$, since
+$-2\le\ell\le0$. Hence the bracket is positive for $n\ge4$.
+Complex conjugation handles $n\le-4$. Finally, expanding
+$\int p|g'-g/(2h)|^2$ gives
+$\int p|g'|^2\ge\int(1/(4h^2)+3/4)|g|^2$ with the just established
+boundary terms. Use this for the fraction $\theta$ of the derivative
+square and use $1-\theta\ge\delta$ for the rest. Positivity of $R_n$
+then gives $B_n\ge\delta A_n$. This is a bound for every integer in
+the tail.

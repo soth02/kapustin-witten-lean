@@ -4,7 +4,9 @@ KW knot scaffold is a Lean 4 and mathlib project by **Claude + Astra + Soth02**.
 
 **Two straight strands lie on the boundary of a four-dimensional half-space. Give each strand a small, localized bend. The Kapustin–Witten fields can be corrected to fit the new boundary and still solve the equations.** For this reference geometry the proof gives a bound on the correction. Any two smooth solutions in the specified gauge and energy ball agree throughout the open half-space.
 
-[Illustrated introduction](docs/guide.md) · [Annotated mathematical account (PDF)](paper/kw-two-strands.pdf) · [LaTeX source](paper/kw-two-strands.tex) · [Reference-geometry theorem](lean/KWTwoStrandReference.lean)
+[Illustrated introduction](docs/guide.md) · [Written proof of the direct route (PDF)](paper/two-strand-direct-proof.pdf) · [Annotated account of both routes (PDF)](paper/kw-two-strands.pdf) · [Reference-geometry theorem](lean/KWTwoStrandReference.lean)
+
+The direct-route manuscript derives the scalar barriers, the five spatial kernel sectors, the charge-one angular mode exclusion, the ordinary trace estimate and the unweighted uniqueness bound. Its final section identifies the physical component calculations supplied by the companion Lean sources. To reproduce the symbolic identities, run `python paper/check_direct_algebra.py` in a Python environment with SymPy installed. Run `python paper/check_charge_two.py` with standard Python to verify all 40 charge-two polynomial blocks using exact arithmetic. [Manuscript source](paper/two-strand-direct-proof.tex) · [Symbolic identities](paper/check_direct_algebra.py) · [Charge-two certificates](paper/check_charge_two.py)
 
 [Apply the theorem to a bend](docs/reuse.md) · [Searchable Lean interfaces](proof/interfaces.json) · [Theorem index for agents](llms.txt) · [Cite the software](CITATION.cff)
 
@@ -26,19 +28,25 @@ The two historical endpoints expose their common conclusion in existential form.
 ∃ d : Data, ValidData d ∧ ScalarData d ∧ MinimumKWTarget d
 ```
 
-Read the [direct endpoint](lean/KWExistentialMinimum.lean) alongside the [definitions of the target, a good correction, and a competitor](lean/MinimumTarget.lean). The same `d` occurs in all three claims. The proof constructs a scalar on the reference geometry and inserts it into the datum used by the bend theorem.
+The direct proof supplies the reference geometry with its constructed scalar as the witness `d`. The named reference theorem uses the curvature proof and exposes the centers and profile values in its statement. The direct theorem also applies to that datum as `KWThreeInputsUnconditional.minimum_target KWReferenceCurvature.datum`. [Direct endpoint](lean/KWExistentialMinimum.lean) · [Direct theorem](lean/KWThreeInputsUnconditional.lean) · [Named datum](lean/KWReferenceCurvatureGoal.lean) · [Target and competitor definitions](lean/MinimumTarget.lean)
 
 | Reading path | What it explains | Review scope |
 | --- | --- | --- |
 | [Direct Lean proof](docs/domain.md) | A lower bound controls corrections, an adjoint-domain argument eliminates the obstruction to solving, and boundary estimates give the required traces. | The corrected endpoint was accepted in review 4321 with inherited supplier qualifications. |
-| [Curvature Lean proof](docs/curvature.md) | A curvature estimate replaces the spatial adjoint-domain step. A companion theorem controls error by the residual. | Theorem review 4325 was partial. Review 4327 accepted the corrected path. |
+| [Curvature Lean proof](docs/curvature.md) | A Green identity gives symmetry on the full adjoint domain and hence the curvature inequality. A companion theorem bounds the error by the residual. | Review 4327 accepted the corrected path. The named reference corollaries inherit its partial adjoint-curvature supplier review and outstanding provenance item. |
 | [Earlier conditional composition](docs/written.md) | A shorter argument shows how four scalar PDE premises and three analytic inputs give the existential statement. | The composition retains those seven premises. |
 
 Each proof map links individual steps to source lines. The [machine-readable routes](proof/routes.json) describe the steps. The [module index](proof/modules.json) records the direct imports of the selected compiled objects. The [agent guide](AGENTS.md) explains how to trace a supplier to a theorem that uses it.
 
+## What do the proofs depend on?
+
+Both released minimum proofs use Lean 4.19.0, mathlib and other pinned libraries. Their import graphs include 2,620 upstream modules. Following the proofs themselves, Lean reports exactly three axioms for each endpoint. These are propositional extensionality (`propext`), classical choice (`Classical.choice`), and soundness of quotients (`Quot.sound`). The audit rules out any dependence on `sorryAx` (an admitted proof) or an extra axiom for a theorem from the literature. Each route supplies checked proofs of the KW-specific results it uses. [Axiom audit](proof/validation.json) · [Direct assembly](lean/KWThreeInputsUnconditional.lean) · [Curvature assembly](lean/KWCurvatureMinimum.lean)
+
+The earlier written argument is conditional on **seven premises**. It draws four scalar PDE inputs from Sattinger’s barrier theorem and three estimates of Gilbarg and Trudinger. It also assumes a core lower bound, vanishing of the annihilator of the linearized range, and a calculus at the ordinary boundary. The accompanying paper follows the two released Lean proofs. It cites Kapustin and Witten for the gauge-theoretic setting and Mazzeo and Witten for the Nahm pole boundary condition with knots. [Earlier written argument](docs/written.md) · [Seven-premise theorem](proof/evidence/kw-proof-written--w-composition.lean) · [Paper](paper/kw-two-strands.pdf)
+
 ## Read the mathematical proof
 
-The [paper](paper/kw-two-strands.pdf) presents both released Lean proofs in mathematical prose. Section 2 constructs the reference scalar using Dirichlet boxes. Section 4 derives the uniform core estimate. Section 5 gives the two arguments that eliminate a possible obstruction to solving the linearized equation. The direct proof identifies the spatial adjoint domain. The curvature proof controls its squared norm along a smoothed solution. Both use convolution in time and convexity.
+The annotated paper traces both released Lean proofs and names the estimates they consume. Section 2 constructs the reference scalar using Dirichlet boxes. Section 4 derives the uniform core estimate. Section 5 shows how both routes use the same charge-one angular estimate at each knot. The direct proof tests deficiency vectors. The curvature proof treats every vector in the adjoint domain and obtains symmetry by polarization. Both finish the linear existence argument by smoothing in time and applying convexity. [Annotated paper](paper/kw-two-strands.pdf) · [Direct proof with the model calculations](paper/two-strand-direct-proof.pdf)
 
 Sections 6–8 construct the weak correction, establish five boundary and end conclusions for one smooth representative, and prove uniqueness for physical competitors. In H1 the ordinary trace O2 restricts to each fixed loop. The limiting connection has holonomy $(-1)^n\operatorname{Id}$ for phase increment $2\pi n$. Section 8 also derives the curvature route’s estimate for a trial solution with a nonzero residual. The account cites individual analytic estimates where it uses them. [Main LaTeX source](paper/kw-two-strands.tex) · [Analytic arguments](paper/analytic-details.tex)
 
@@ -82,10 +90,10 @@ The endpoint command also checks the [one-strand bend example](examples/OneStran
 
 This candidate includes the 5,225 project modules used across the two endpoints. The selected objects also import 2,620 upstream modules and 1,272 Lean toolchain modules. [Source evidence](proof/verification.md) describes how each exported file was matched. The [review snapshot](proof/reviews.json) records the endpoint decisions and the original proof-walk findings. Replaying this snapshot and certifying a new theorem are separate operations.
 
-Four historical modules in both import graphs contain 54 admitted proof bodies. The seven audited declarations have no transitive dependency on `sorryAx`. A downstream extension can check its own proof with `#print axioms`. [Admission inventory and verification scope](proof/verification.md)
+Four historical modules in both import graphs contain 54 admitted proof bodies. The seven audited declarations have no transitive dependency on `sorryAx`. A downstream extension can check its own proof with `#print axioms`. [Admission inventory and verification scope](proof/verification.md) · [Proof statistics](docs/proof-metrics.md) · [Declaration census (JSON)](proof/metrics.json)
 
 In v0.1.1 the Lean 4.19.0 kernel also replayed the stored proofs of both minimum theorems and the residual companion from an empty environment at trust level zero. It reached 174,977 distinct names and accepted 173,713 kernel submissions. [Kernel replay record](proof/verification.md#frozen-proof-replay-on-november-24-2026)
 
-Local release **v0.1.1** packages the reference corollaries and the updated account. The geometry, estimates and solution classes are specific to the displayed target. An extension to another knot configuration needs a new datum and proofs of the corresponding hypotheses. The project-code license is an owner decision for publication. [Third-party notices](notices/README.md)
+The documentation revision **0.1.1+docs.20261129** accompanies the Lean sources of Git tag **v0.1.1**. The ZIP digest identifies this revision of the manuscripts and proof statistics. The geometry, estimates and solution classes are specific to the displayed target. An extension to another knot configuration needs a new datum and proofs of the corresponding hypotheses. The project-code license is an owner decision for publication. [Third-party notices](notices/README.md)
 
 To rebuild the paper, run `pdflatex kw-two-strands.tex` twice from `paper/`. The figures are included. The [ManimGX scenes](docs/figures/scenes.py) contain the commands to regenerate the illustrations and animations.

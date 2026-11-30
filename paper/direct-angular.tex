@@ -1,0 +1,192 @@
+\section{The angular gap and the spatial adjoint}\label{sec:angular}
+We describe the simple-root link calculation in detail because its domain
+determines which boundary terms may be discarded. Write $b=y/R_j$ on
+the open upper hemisphere, $r=(1-b^2)^{1/2}$, and use longitude
+$\theta$. The angular measure is $db\,d\theta$. After the polar
+unitary transformation the model radial expression has an angular
+operator $B$ multiplying $1/R_j$. Its physical core consists of smooth
+angular fields supported away from the equator. They are smooth through
+the north pole. Two angular domain facts used below are the
+self-adjointness of its closure and
+\begin{equation}\label{eq:hardyangular}
+       \|v/b\|_2\le L(\|Bv\|_2+\|v\|_2).
+\end{equation}
+The local annulus argument in Section~\ref{sec:domainproof} proves
+these facts from the ordinary model. The corresponding formal
+statements are identified in Section~\ref{sec:sources}.
+Compactness of the resolvent follows because graph-bounded sequences have arbitrarily
+small $L^2$ tails on $b<\delta$ by \eqref{eq:hardyangular}, while the
+interior elliptic estimate and Rellich give compact restriction on
+$b\ge\delta$. A diagonal argument gives global compactness. One can
+therefore test for a spectral gap by excluding eigenfields.
+
+\paragraph{Reduction to one-dimensional equations.}
+The meridian decomposition uses co-rotating Fourier modes. Its paired
+blocks have signs and indices $(\pm B_{2,\pm k},\pm B_{4,\pm k})$.
+All $k\in\mathbb Z$ and both signs of the spectral parameter will be
+covered. The reduction of the physical fiber into these two blocks is
+given by the meridian identities in Section~\ref{sec:sources}. Let
+$\lambda\in(-1,1)$ denote the eigenvalue in one such block. On the
+two-component block put
+\[
+ L_k=r\,\partial_b+(k+2)b/r+r/b,\qquad
+ B_{2,k}=\begin{pmatrix}-(k+1)&L_k^*\\ L_k&k\end{pmatrix},
+\]
+where the adjoint is the formal adjoint for $db$.
+For a first component $f$, the two equations give
+$L_k^*L_k f=(\lambda-k)(\lambda+k+1)f$ without division by
+$\lambda-k$. Introduce
+\[
+ \mathcal H_m f=-((1-b^2)f')'+
+           \left(\frac{m^2}{1-b^2}+\frac2{b^2}\right)f .
+\]
+Expansion gives $L_k^*L_k=\mathcal H_{|k+2|}-(k+1)(k+2)$.
+Consequently the scalar eigenvalue is $\lambda(\lambda+1)+2(k+1)$.
+
+In orthonormal four-component coordinates write
+$\psi=(c y_0,r y_1,c r y_2,-y_3)$, where $c=\sqrt2$ and $d=r^2=1-b^2$.
+The operator applied to these components is $B_{4,k}\psi=rJ\psi'+V_k\psi$,
+where the prime denotes $d/db$ and
+\[
+ J=\begin{pmatrix}0&0&-1&0\\0&0&0&-1\\1&0&0&0\\0&1&0&0\end{pmatrix},
+ \qquad
+ V_k=\begin{pmatrix}
+ -k-1 & cr & (k-1)b/r-r/b & cd/b\\
+ cr & -k & cd/b & kb/r\\
+ (k-2)b/r-r/b & cd/b & k & -cr\\
+ cd/b & (k-1)b/r & -cr & k-1
+ \end{pmatrix}.
+\]
+Thus the squared norm is $2|y_0|^2+r^2|y_1|^2+2r^2|y_2|^2+|y_3|^2$.
+To reduce $rJ\psi'+V_k\psi=\lambda\psi$, set
+\[
+ z_0=y_0,\quad z_1=d y_1+(k-\lambda)b y_2+b y_3,\qquad
+ q_0=y_2,\quad q_1=y_3-\lambda b^2 y_2 .
+\]
+The determinant of the change in the open interval is $d$. In these
+coordinates the first two equations form the closed system
+\[
+ bd\,z'=\begin{pmatrix}1-(k-1)b^2&-d\\
+ -2d+[\lambda(\lambda+1)-k(k+1)]b^2&kb^2\end{pmatrix}z .
+\]
+Once $z=0$ the other equations become
+\[
+ bd\,q'=\begin{pmatrix}-d&-1\\
+ -2d^2-k^2b^2+\lambda(\lambda-1)b^2d&0\end{pmatrix}q .
+\]
+Eliminate the second coordinate from each system. The resulting
+equations $\mathcal H_m f=\Lambda f$ for the three branches are
+\[
+\begin{array}{c|c|c|l}
+ & f&m&\Lambda\\ \hline
+ B_{2,k}&f& |k+2|&\lambda(\lambda+1)+2(k+1)\\
+ B_{4,k}\text{ first}&z_0&|k-2|&\lambda(\lambda+1)-2k+2\\
+ B_{4,k}\text{ second, }z=0& bq_0&|k|&\lambda(\lambda-1)+2 .
+\end{array}
+\]
+For the last row $q_1=-d f'$ and $y_3=-d f'+\lambda b f$.
+
+\paragraph{The ends of the interval.}
+At $b=0$ the scalar indicial exponents are $2,-1$. A singular branch
+is excluded by $L^2(db)$ of the original component. In the last row
+$r q_0=r f/b$ would even be of order $b^{-2}$. At the pole the
+branches have leading powers $r^m,r^{-m}$ when $m>0$ and $1,\log r$
+when $m=0$. These leading terms follow by substituting a power into
+the regular singular equation. A logarithmic lower-order term at
+resonance leaves the leading negative power unchanged. In the first
+two rows the component is physical, so $r^{-m}$ is excluded by $L^2$.
+Section~\ref{sec:domainproof} gives interior elliptic regularity in a
+smooth frame through the pole. A logarithmic branch in either of these
+components has radial derivative of order $1/r$ and infinite local
+Dirichlet energy, since the surface measure is comparable to
+$r\,dr\,d\theta$ there.
+For the last row, $r q_0=r f/b$ excludes $r^{-m}$ if $m\ge2$.
+If $m=1$ and $f\sim c/r$, then
+$y_3\sim c(\lambda-1)b/r$, which is outside $L^2(db)$ for $c\ne0$.
+If $k=0$ and $f$ has a logarithm, the equation $z_1=0$ gives
+$y_1=bf'+\lambda f$. Thus $ry_1$ has a nonzero $1/r$ term.
+$\int^1 db/(1-b^2)$ diverges. This excludes the logarithm even though
+$r\log r$ itself is square integrable.
+
+\paragraph{The scalar lower bound.}
+For $g=b^2(1-b^2)^{m/2}$, differentiating yields
+$\mathcal H_m g=(m+2)(m+3)g$. Multiply the scalar equation by
+$\bar f$, integrate by parts and substitute $f=g(f/g)$ to obtain
+\[
+ (\Lambda-(m+2)(m+3))\int_0^1 |f|^2 db
+            =\int_0^1 (1-b^2)g^2|(f/g)'|^2 db .
+\]
+Indeed integrate first on $[\delta,1-\delta]$. The regular branches
+just established give zero limits for the boundary term
+$(1-b^2)\operatorname{Re}(\bar f(f'-fg'/g))$ at both ends.
+For the first and second rows the minimum over integers $k$ of
+$(m+2)(m+3)-\Lambda$ is $8-\lambda(\lambda+1)$, attained at
+$k=-2,2$ respectively. For the last row it is
+$4-\lambda(\lambda-1)$ at $k=0$. All are strictly positive.
+Each scalar component thus vanishes. In the four-component block the
+first row forces $z_1=0$. After this $q_0=q_1=0$. In the two-component
+block with $f=0$, the second component $h$ satisfies
+$(k-\lambda)h=0$ and $L_k^*h=0$. The only exceptional pair is
+$k=\lambda=0$, when $h=C b(1-b^2)^{-3/2}$, excluded by $L^2$.
+This rules out eigenvalues in the indicated open interval. In particular
+\begin{equation}\label{eq:angular}
+                         \tfrac34\|v\|\le\|Bv\|.
+\end{equation}
+The formal proof obtains exactly the weaker bound \eqref{eq:angular}
+by integration of a quadratic-form certificate on the core. For
+four-component modes $k\le-1$ and $k\ge2$ it uses the exterior-mode
+inequality. For $k=0,1$ it uses separate positive-semidefinite
+matrix certificates. Graph density passes that inequality to the link.
+Only \eqref{eq:angular} is used below.
+
+\paragraph{From the link to the physical domain.}
+Let $T$ be the complexified spatial core operator on
+$\calH=L^2(X;\C^{24})$, and let $A=T^*$. For $Au=iu$, conjugate the
+weak equation on each root half-ball to the polar system. The relative
+size of the radial perturbation on the angular graph is at most $1/8$
+after shrinking the radius, since a coefficient bound by
+$\eta/b$ costs at most $\eta L(\|Bv\|+\|v\|)$ by
+\eqref{eq:hardyangular}. The weak equation extends from core angular
+tests to the closed graph by that bound. The radial inverse-mass
+estimate at gap $3/4$ gives
+\begin{equation}\label{eq:inversemass}
+                 \int_{\{R_j<\rho/2\}} |u|^2/R_j<\infty
+                \qquad (j=0,1).
+\end{equation}
+Here one takes the smaller of the two positive radii. In particular a
+cutoff derivative of size $C/R_j$ supported on a shrinking knot
+annulus contributes at most $C\int_{\rm annulus}|u|^2/R_j=o(1)$
+to the diagonal Green identity. The ordinary boundary and spatial
+infinity are treated by the domain estimates listed in
+Section~\ref{sec:sources}. The resulting identity is
+$\langle Au,u\rangle=\langle u,Au\rangle$. Its imaginary part forces
+$u=0$. Conjugation in the real spatial coordinates gives the same for
+$Au=-iu$. Vanishing of both deficiency spaces gives
+$\bar T=T^*=A$ self-adjoint. Using the angular bound at the two knots
+does not require a charge-two gap there.
+
+\begin{lemma}[The spacetime graph has full range]\label{lem:inverse}
+The closure of the static core graph in the product of the energy
+completion and output $L^2$ gives a unique energy input for every output,
+with inverse norm at most $C_0$.
+\end{lemma}
+\begin{proof}
+If $g\in L^2(\R;\calH)$ annihilates the core range, testing separately
+in $t$ and $X$ gives $-\partial_tg+Ag=0$ weakly. To use the spectral
+theorem without assuming $g(t)\in D(A)$, fix $N$ and project to
+$P_N=\mathbf1_{[-N,N]}(A)$. Testing extends from the spatial core to
+$D(A)$ by graph density. Thus testing against $P_Nz$ for every
+$z\in\calH$ gives $-\partial_t(P_Ng)+A P_Ng=0$ distributionally.
+Here $AP_N$ is bounded. Plancherel in $t$ now gives
+$(A-i\tau)\widehat{P_N g}(\tau)=0$ almost everywhere. For
+$\tau\ne0$ the two terms in its squared norm give
+$\|Af\|^2+\tau^2\|f\|^2$, by self-adjointness. Hence $P_Ng=0$.
+Sending $N\to\infty$ gives $g=0$. This proves dense range.
+It is an alternative to time mollification and convexity in the formal
+proof. Coercivity \eqref{eq:core} on differences makes the corresponding
+inputs Cauchy whenever their outputs converge. Closure of the graph
+now yields full range and the inverse bound. The differential action
+is single valued there because on compact interior sets energy convergence
+gives distributional convergence, so any limiting output is the
+distributional derivative and potential applied to that same input.
+\end{proof}

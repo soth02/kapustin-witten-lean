@@ -54,7 +54,7 @@ flowchart LR
 
 `∃ C₀ > 0, CoreLowerBound d hs.1 0 C₀`
 
-At each valid scalar datum, the compact-error estimate and vanishing of the transverse kernel yield a positive lower bound on the four-dimensional core. The written estimates use the transported charge-two Mazzeo–Witten model estimate. The kernel argument uses the project’s corrected Taubes interval [1/2, 3/2].
+At each valid scalar datum, the compact-error estimate and vanishing of the transverse kernel yield a positive lower bound on the four-dimensional core. The written estimates use the transported charge-two Mazzeo–Witten model estimate. This earlier kernel argument uses the corrected charge-two Taubes interval [1/2, 3/2] to obtain square integrability at infinity. The direct manuscript instead proves spatial kernel vanishing by sector identities and weighted half-space estimates.
 
 ```mermaid
 flowchart LR

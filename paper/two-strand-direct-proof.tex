@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A small-bend theorem for two Kapustin--Witten boundary strands},
+ pdfauthor={Claude, Astra and Soth02}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\amp}{|s|_1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\src}{\nolinkurl}
+\def\UrlBreaks{\do\.\do\_}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\title{A small-bend theorem for two\\Kapustin--Witten boundary strands}
+\author{Claude \and Astra \and Soth02}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a scalar background for two parallel strands at distance eight
+and follow the direct spatial-domain proof of persistence under two independent
+small bends. The scalar barriers give a contraction on bounded domains, a
+global smooth limit, and quantitative control at both types of boundary point.
+The linear argument passes from model estimates to a closed, surjective
+spacetime graph. A quadratic contraction gives a correction with norm
+linear in the bend, and a separate unweighted estimate compares it with
+every smooth competitor in a fixed ball. We give the mathematical
+arguments and identify the precise local operator and regularity results
+taken from the companion formal proof. The last section records the extent
+of the written derivations.
+\end{abstract}
+{\small\tableofcontents}
+\section{The boundary-value problem}\label{sec:target}
+Take the Euclidean half-space $M=\R_t\times X$ with
+$X=\{(x,w,y)\in\R^3:y>0\}$. Put $z=x+iw$, $a_0=4$, $a_1=-4$,
+$P(z)=(z-a_0)(z-a_1)$, and prescribe the two curves
+\[
+ (t,a_j,s_j b_j(t))\quad(j=0,1),\qquad \amp=|s_0|+|s_1|.
+\]
+Both $b_j$ are the same fixed smooth bump centered at zero, equal to
+one on $[-1/2,1/2]$ and zero for $|t|\ge1$. The planar cutoffs have
+inner and outer radii $1/4$ and $1/2$. The field interpolation drops
+from one to zero over heights $[1,2]$ and the alignment cutoff over
+$[3,4]$. A connection $A$ and a Lie algebra valued one-form $\Phi$ obey
+\begin{equation}\label{eq:kw}
+ F_A-\Phi\wedge\Phi+*d_A\Phi=0,\qquad d_A^*\Phi=0 .
+\end{equation}
+The bracket convention is $(\Phi\wedge\Phi)_{ij}=[\Phi_i,\Phi_j]$.
+Write $F_s^{\mathrm{app}}$ for the prescribed approximate pair built by
+transporting the static data in the collar, $v$ for an additive physical
+correction, and $\tilde v$ for its aligned coefficients. In particular all
+comparisons at a fixed bend use the same alignment and the same background
+gauge. Explicitly, for background $(A,\Phi)=F_s^{\rm app}$ and
+$v=(a,\varphi)$ the added scalar row is
+$\sum_{\mu=0}^3(\partial_\mu a_\mu+[A_\mu,a_\mu]+[\Phi_\mu,\varphi_\mu])=0$.
+For a coefficient array $h$ put
+\begin{equation}\label{eq:energy}
+ E(h)^2=\int_M (|\nabla h|^2+y^{-2}|h|^2),\qquad
+ w_\nu=(y/(1+y))^{-\nu},\qquad E_\nu(h)=E(w_\nu h).
+\end{equation}
+All integrals without a displayed measure are Euclidean volume integrals.
+The core consists of smooth compactly supported arrays in $M$.
+\begin{theorem}[Two-strand minimum, direct endpoint]\label{th:endpoint}
+There is a valid reference datum carrying a smooth scalar with the
+normalizations of Section~\ref{sec:scalar}. For this datum there exist
+$0<\nu<1/4$, $C\ge0$, $\rho_0>0$ and $r_0>0$, with $C\rho_0\le r_0$,
+such that the following assertions hold for every $\amp<\rho_0$.
+The collar and alignment are smooth diffeomorphisms, the boundary chart
+preserves orientation, and its frame is nondegenerate. There is a smooth
+$v$ such that $F_s^{\mathrm{app}}+v$ solves \eqref{eq:kw} with $v$ in
+the prescribed gauge. Both $\tilde v$ and $w_\nu\tilde v$ belong to the
+energy closure of the core and
+\[
+                 E(\tilde v)+E_\nu(\tilde v)\le C\amp .
+\]
+The solution has the ordinary and knot limits, loop trace and prescribed
+monodromy, and far-field limit specified in Section~\ref{sec:trace}.
+Any two smooth corrections in this gauge solving \eqref{eq:kw} and
+satisfying $E(\tilde v)\le r_0$ agree pointwise on $M$.
+\end{theorem}
+The constants are chosen before either amplitude. The uniqueness statement
+imposes no weighted norm or boundary trace on a competitor. The theorem
+concerns one datum and these two profiles.
+\src{KWExistentialSource.exists_valid_scalar_minimum_kw_target} packages
+the datum existentially. Its proof supplies \src{KWDataExist212.withScalar}
+applied to the constructed reference scalar. The centers and profile
+normalizations are explicit in \src{KWTwoStrandReference.reference_minimum}.
+On that named datum \src{KWTwoStrandReference.genuinely_bent} exhibits a
+nonzero displacement and a good correction. These named corollaries use
+the curvature proof of the minimum.
+\input{direct-scalar}
+\input{direct-models}
+\input{direct-linear}
+\input{direct-sectors}
+\input{direct-angular}
+\input{direct-domains}
+\input{direct-bends}
+\input{direct-boundary}
+\input{direct-green}
+\input{direct-conclusion}
+\end{document}

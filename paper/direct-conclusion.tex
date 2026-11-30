@@ -1,0 +1,224 @@
+\section{Uniqueness in the stated ball and the final constants}
+Fix two smooth physical competitors. Pull back by the same alignment
+and denote the resulting fields by $h_1,h_2$. Finite unweighted energy
+suffices for core approximation of either field. Use cutoffs at $y<\delta$
+and at $|(t,x,w,y)|>R$. On the transition sets the derivatives of the
+cutoffs have size at most $C/y$. The energy of the discarded part tends
+to zero by dominated convergence for $|\nabla h_i|^2+|h_i/y|^2$.
+The resulting compact interior fields are smooth. On the static graph
+the same approximations converge since its coefficients have size
+$O(1/y)$ and its principal symbol is bounded. In particular we can use
+\eqref{eq:core} for $Z=h_1-h_2$ without imposing core approximability
+on the competitors as a hypothesis.
+
+With unweighted norms, subtract the two augmented equations. The residual
+of the approximation cancels. Bilinearity gives
+\[
+ DZ=-P_s Z-Q_s(Z,h_1)-Q_s(h_2,Z).
+\]
+All three terms are in $L^2$ by the coefficient and Sobolev estimates of
+Section~\ref{sec:bends}. With constants $B_0,K_0\ge0$ for those
+\emph{unweighted} estimates,
+\[
+ E(Z)\le C_0\{B_0\amp+K_0(E(h_1)+E(h_2))\}E(Z).
+\]
+Choose $\rho_u,r_0>0$ within the geometry cutoff so that
+$C_0B_0\rho_u\le1/4$ and $2C_0 K_0 r_0\le1/4$. Positive choices
+are possible also when a coefficient vanishes. If $\amp<\rho_u$ and
+$E(h_i)\le r_0$, this forces $E(Z)=0$. The inverse-height slot gives
+$Z=0$ almost everywhere, and continuity upgrades equality to every
+interior point. Pullback by the inverse alignment gives physical
+equality there.
+
+Let $\rho_w,\rho_b>0$ be common amplitude cutoffs for weak existence
+and for the regularity, trace and geometry conclusions, respectively.
+Take
+\[
+ C=(2+\nu)M,\qquad
+ \rho_0=\min\{\rho_w,\rho_b,\rho_u,r_0/(1+C)\}.
+\]
+Then $C\rho_0\le r_0$. For every $\amp<\rho_0$ the field of
+\eqref{eq:branch} obeys all five conditions for that same smooth
+representative. It is itself a competitor since
+$E(\tilde v)\le C\amp\le r_0$. This proves Theorem~\ref{th:endpoint}
+using the specialized inputs recorded below.
+
+\section{Specialized estimates and their sources}\label{sec:sources}
+The direct endpoint is a theorem of the accompanying Lean release.
+The following records the mathematical content taken from the release
+in this written proof. It also specifies where one still needs its
+operator calculations to audit the entire argument. All filenames
+refer to the repository's \texttt{lean/} directory.
+
+\paragraph{The charge-two inequality.}
+The end expression $H_2$ uses $P=z^2$ and the scalar of
+Proposition~\ref{prop:endmodel}. Here is the exact certificate behind
+the model inequality in Section~\ref{sec:linear}. In co-rotating Fourier
+coordinates each input-energy channel and output-norm channel has a
+shared nonnegative radial term $R$ and an angular term $A_n$ and $B_n$,
+respectively. For core fields Parseval gives
+\[
+ E_3(v)^2=\sum_n\int(R+A_n),\qquad
+ \|H_2v\|_2^2=\sum_n\int(R+B_n).
+\]
+In this display $E_3(v)=\|v\|_3$, and both integrals in a single
+summand have the same radial variable and the same Fourier profile.
+At $n=0$ a real input has a real zero mode. The four verified angular
+inequalities for $A_n\le K_n B_n$ have constants
+\[
+\begin{array}{c|cccc}
+n&0&|n|=1&|n|=2,3&|n|\ge4\\ \hline
+K_n&100&557&74&16 .
+\end{array}
+\]
+Thus $R+A_n\le557(R+B_n)$ in every channel. Summation gives
+$\|v\|_3\le\sqrt{557}\|H_2v\|_2$. The numbers bound squared norms.
+Using $10$ for the zero-mode squared constant would misread its
+unsquared estimate. The transfer to the actual exterior now follows
+from Proposition~\ref{prop:endmodel} by absorption.
+
+For the unit modes it suffices by conjugation to take $n=1$.
+Write $t$ for angular height, $p=1-t^2$, $\delta=1/557$ and
+$\alpha=1-\delta$. Let $P_1$ be the output potential obtained by
+integrating the cross term of $B_1$ by parts, as in the channel
+formulas below. The input potential and the potential in the difference
+$B_1-\delta A_1$ are respectively
+\[
+ U_1=\frac{(iI+G)^*(iI+G)}{p}+(t^{-2}+1/4)I,\qquad
+ P_{\mathrm{diff}}=P_1-\delta U_1.
+\]
+In 48 real coordinates let $\mathcal M=\operatorname{Re}_{48}(I-iG)$
+and $\Lambda=|\mathcal M|$, the absolute value of this symmetric matrix.
+The certificate supplies symmetric coefficient matrices $C_j$. Put
+\[
+ C(t)=\sum_{j=0}^7(2t-1)^j C_j,\qquad
+ S(t)=\alpha\bigl(t\Lambda-pI/(2t)\bigr)+t p C(t).
+\]
+For the realified profile $x$, completing
+$\alpha p\,|x'+Sx/(\alpha p)|^2$ and integrating the cross term
+leaves the matrix
+\[
+ H=\operatorname{Re}_{48}(P_{\mathrm{diff}})-S^2/(\alpha p)+S'.
+\]
+Integrate first below the pole. Both boundary currents vanish on the
+equatorial collar. At the pole the output current tends to zero by
+\src{CPhysOutputCurrentIdentification144.lean}. For the square correction,
+$S(1)=\alpha\Lambda$ and $\Lambda x(1)=0$ on the physical unit-mode
+domain, as shown in \src{CPhysUnitCorrectionPoleLimit159.lean}.
+Thus $H\ge0$ implies $B_1\ge\delta A_1$. The realification
+maps a complex matrix to the real block matrix with rows
+$(\Re,-\Im)$ and $(\Im,\Re)$. The half-angle variable
+$z=t/(1+\sqrt{1-t^2})$ has $0<z<1$ and
+$t=2z/(1+z^2)$. Clearing a positive denominator gives polynomial
+matrix quadratic forms on this interval. The rational coefficients
+$C_j$, the correspondence for the individual physical entries and the
+positivity certificates are supplied with the release. For the other
+mode ranges the bounds above use the zero, low-mode, and tail
+certificates, respectively. The exact computations are in
+\src{CPhysOriginalMW43Existence273.lean},
+\src{CPhysUnit557PhysicalResidualPSD275.lean} and the four-channel
+assembly \src{MW43ReconciledConditional671.lean}. This argument uses
+the project's physical model estimate. It needs no identification of
+a differently normalized estimate in the literature.
+
+\input{direct-channels}
+
+\paragraph{Reproducing the polynomial positivity checks.}
+One can verify the sign of every cleared polynomial block independently
+of the formal prover. The companion \src{check_charge_two.py} reads
+only the integer power coefficients for each block (and the partition
+of the full tail matrix). It reconstructs the following counts on the
+indicated equal subdivisions of $[0,1]$.
+\[
+\begin{array}{lrrrr}
+ &\text{degree}&\text{cells}&\text{blocks}&\text{matrices checked}\\ \hline
+ 0&22&12&8&2208\\
+ |n|=1&48&8&8&3136\\
+ |n|=2&16&4&8&544\\
+ |n|=3&16&1&8&136\\
+ \text{tail base}&16&1&8&136
+\end{array}
+\]
+For a matrix polynomial $\sum_i A_i z^i$ of degree at most $N$,
+set $z=(c+t)/d$, $0\le t\le1$. The coefficient of the normalized
+Bernstein basis element $\binom Nk t^k(1-t)^{N-k}$ is
+\[
+ \sum_{i=0}^N A_i d^{-i}\!
+    \sum_{j=0}^{\min(i,k)}
+       \binom ij c^{i-j}\binom kj\big/\binom Nj .
+\]
+This follows by expanding $(c+t)^i$, then expressing $t^j$ in that
+basis. Multiplication by $d^N N!$ makes every arithmetic operation
+integral. For each resulting symmetric coefficient
+$\left(\begin{smallmatrix} a&b^T\\ b&D\end{smallmatrix}\right)$ the
+test with $a>0$ recurses on $aD-bb^T$, by completion of a square.
+With $a=0$ it requires $b=0$ and recurses on $D$. A negative pivot
+fails. Since the Bernstein basis is nonnegative on the closed cell,
+the 6160 coefficient tests certify the 40 supplied polynomial blocks
+on the entire interval. This checks the polynomial signs. The
+identification of the physical differential forms with these particular
+cleared blocks uses the entry and scaling identities in the cited modules.
+
+\paragraph{Physical angular coordinates and their domain.}
+The link core, angular self-adjointness and inverse-height bound appear
+in \src{Input2AngularSAActual539.lean} and the inputs to
+\src{Input2KnotPhysicalCriterion.lean}.
+Section~\ref{sec:domainproof} derives the angular inverse-height bound
+on a local annulus. Lean proves the same bound by applying the spatial
+energy estimate from Input~1 to a radial cutoff times an angular field
+near a knot and absorbing the model error in \src{Input2ActualAngularHardy.lean}.
+The meridian changes of frame, physical-to-mode identifications and
+density are in \src{Input2AllModeTwoBlock.lean},
+\src{Input2PhysicalFourGap.lean}, \src{Input2FullMeridianGap.lean}
+and \src{Input2OriginalAngularGap.lean}.
+The common projection basis is in \src{KerRealJoinObjects796.lean}.
+The even six-component case uses \src{KerRealEvenSixOriginal209.lean}.
+The odd cases use \src{KerRealOddFourOriginal175.lean} for four
+components and \src{KerRealOddSixFieldZero1631.lean} for six.
+The accompanying \src{check_direct_algebra.py} reconstructs the ordinary
+Clifford and indicial matrices and the four pairwise orthogonal sector
+outputs from the physical KW rows. It also reproduces the barrier
+residual, the signed four-component change of coordinates, all three
+Sturm reductions, the scalar ground state and the radial Newton lift
+with Python and SymPy.
+
+\paragraph{Transport, residuals and the uniform estimates.}
+\src{TwoStrandApproximation.lean} and \src{BoundaryConclusions.lean}
+fix the moving frames, ordinary limiting connection, physical knot
+readout and end norm. The component estimates for the actual Fermi
+source in the thin and north regions are represented in
+\src{FermiThinSourceBound.lean} and \src{FermiNorthCoreBounds.lean}.
+The local coefficient estimates which allow flattening on an ordinary
+patch are used by \src{A3TransportedOrdinaryIteration.lean}.
+\src{ActualLocalC0.lean}, \src{A3EndTailActual.lean} and
+\src{A3BranchGood.lean} supply the uniform small-field estimates,
+including the initial weight and its compatibility with the same
+representative. The boundary gauge law on all ordinary loops is
+\src{KWA4ActualGauge.small_actual_boundary_gauge}. The periodic derivative
+calculus in the formal proof uses \src{Input3SeparatedLocalRows.lean}
+and \src{Input3OrdinaryCalculusComplete.lean}.
+Section~\ref{sec:green} independently derives the flat value estimate
+sufficient for the ordinary trace after the stated local reduction.
+
+\paragraph{Scope of the manuscript.}
+For the charge-two bound the integer matrices live in the release.
+The printed Bernstein and pivot formulas verify their positivity.
+The full correspondence from physical operator entries to those matrices,
+the meridian changes of frame and the complete componentwise transport
+identities for the bent fields remain proved companion results.
+Thus the paper and those sources together justify the full direct
+endpoint. A reader auditing it solely from the printed pages must
+still supply these identified calculations.
+The curvature-graph route and its additional residual stability theorem
+are treated in the separate annotated account.
+
+\begin{thebibliography}{9}
+\bibitem{GT} D. Gilbarg and N. S. Trudinger, \emph{Elliptic Partial
+Differential Equations of Second Order}, 2nd ed., Classics in Mathematics,
+Springer. \href{https://doi.org/10.1007/978-3-642-61798-0}{Publisher edition}.
+\bibitem{Kato} T. Kato, \emph{Perturbation Theory for Linear Operators},
+Springer. \href{https://doi.org/10.1007/978-3-642-66282-9}{Publisher edition}.
+\bibitem{Stein} E. M. Stein, \emph{Singular Integrals and Differentiability
+Properties of Functions}, Princeton Mathematical Series 30, Princeton
+University Press, 1970. \href{https://doi.org/10.1515/9781400883882}{Publisher edition}.
+\end{thebibliography}

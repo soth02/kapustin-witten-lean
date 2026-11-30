@@ -1,0 +1,168 @@
+\section{Following the bends and solving the nonlinear equation}\label{sec:bends}
+For the $j$th curve write $\alpha_j=(1+s_j^2(b'_j)^2)^{1/2}$ and
+$n_j=(-s_jb'_j,0,1)/\alpha_j$. Its normal coordinate map on the
+boundary is
+\[
+ f_j(t,x,w)=\gamma_j(t)+(x-a_j)e_x+w n_j(t).
+\]
+With the fixed disjoint smooth planar cutoffs $\chi_j$, put
+$\psi_s(q)=q+\sum_j\chi_j(q)(f_j(q)-q)$. Here the cutoffs are centered
+at $(a_j,0)$ and equal one near that point. The collar extends $\psi_s$
+at constant height. The alignment uses $\psi_{\xi(y)s}$, where $\xi$ is
+one near height zero and zero above a bounded height. The bends,
+their derivatives and the cutoff derivatives are bounded on the
+deformation support. Differentiating these formulas gives
+$\|D(\psi_s-\mathrm{id})\|_\infty\le C\amp$ for small $\amp$.
+The same holds uniformly for the height-dependent map including the
+height derivative. Make this constant less than one. For a prescribed
+image $p$ the map $q\mapsto p-(\psi_s(q)-q)$ is then a contraction,
+giving a global inverse. The inverse function theorem gives its
+smoothness, and the path $\psi_{\tau s}$ gives a positive Jacobian.
+The independent columns used for the frame remain independent since
+the derivative is invertible. The height component is unchanged, so
+the same reasoning applies on the half-space.
+
+Use the orthonormal moving coframe of the collar to write the three static
+Higgs coefficients in the rotated directions. The connection receives the
+associated frame derivative terms. More explicitly, with $\theta^i$
+the coframe, $\omega_{ij}$ the frame coefficients of
+\src{TwoStrandApproximation}, $T=e_0$, and $M_1,M_2$ the polynomial
+vectors of Section~\ref{sec:scalar}, its added terms in collar coordinates are
+$\omega_{10}M_2/\mathcal D+\omega_{21}T+\omega_{02}M_1/\mathcal D$,
+where $\mathcal D=R_0R_1$ is the spatial distance product.
+Pull the pair to physical coordinates by the inverse collar and
+interpolate in height to the static pair. This gives $F_s^{\rm app}$,
+which reduces exactly to the static solution at zero bend.
+Both distances are positive in the open half-space, so all these
+coefficients are smooth there.
+
+\paragraph{Weighted linear inverse.}
+Lemma~\ref{lem:jets} gives ordinary decay of order two for the chosen
+scalar trapped between the explicit barriers. The formal estimate for a
+general valid scalar datum uses a tapered barrier with exponent below
+two. The common choice $\beta=7/4$ suffices for the weighted inverse.
+Set
+\[
+ \nu=\min\{1/8,(\beta-3/2)/2,1/[4(C_0+1)]\}.
+\]
+Then $0<\nu<1/4$, $\beta>3/2+\nu$, and $C_0\nu<1/2$.
+Conjugating $D$ with the weight in \eqref{eq:energy} adds a multiplication
+operator of norm at most $\nu$ from energy to output since
+$|\partial_y\log w_\nu|=\nu/[y(1+y)]$, and the height symbol is an
+isometry. If $G$ is the inverse from Lemma~\ref{lem:inverse}, then
+$(I+P G)^{-1}$ is given by a convergent Neumann series for this
+perturbation $P$. The inverse on the weighted graph therefore has norm
+$\le C_0/(1-\nu C_0)\le C_i=2C_0$. The weight and its inverse preserve
+the compact interior core. Taking graph limits identifies this inverse
+with the weighted differential equation.
+
+\paragraph{The cost of the bend.}
+In aligned coordinates write its augmented equation as
+\begin{equation}\label{eq:pert}
+                 (D+P_s)h+Q_s(h,h)+e_s=0 ,
+\end{equation}
+using conjugated input and output for the weighted problem. Here $e_s$
+is the transported residual of $F_s^{\rm app}$, $P_s$ is the linear
+change from the weighted static operator (so $D$ in \eqref{eq:pert}
+denotes that operator in these coordinates), and $Q_s$ is bilinear.
+The coordinate coefficients of the differentiated part of $P_s$ are
+$O(\amp)$. Its multiplication part is $O(\amp/y)$. These bounds follow
+from the smooth alignment and the coefficient estimates for the
+approximate fields. They give $\|P_s h\|_2\le C_P\amp E(h)$. Commuting
+a derivative with $w_\nu$ contributes the same inverse-height slot.
+A further Neumann series for $C_i C_P\amp\le1/2$ gives a bent inverse
+$G_s$ of norm at most $2C_i$.
+
+We give the integrability calculation for the residual, where the choice
+of weight matters. The local residual estimates for the transported
+approximation give $C\amp y^{\beta-2}$ on bounded ordinary transitions.
+Indeed, on a compact ordinary disk choose an argument of $P$ and a
+smooth lift of the moving orthonormal frame. The Higgs triple at order
+$y^{-1}$ and the ordinary connection are the gauge transforms of the
+constant triple and its flat connection. Their contributions to the
+KW rows cancel exactly. The remaining field coefficients have size
+$O(y^{\beta-1})$, their first derivatives $O(y^{\beta-2})$, by the
+two jets of Lemma~\ref{lem:jets} and $R_j/r_j=1+O_K(y^2)$.
+In collar coordinates the scalar and polynomial are fixed as the bend
+varies. Differentiating the smooth coframe, frame and chart factors
+in amplitude preserves these orders on the compact ordinary transition.
+Since the residual at $s=0$ vanishes identically, integration along
+$\tau s$, $0\le\tau\le1$, supplies the factor $\amp$.
+In a Fermi core let $r=|z-a_j|$, $R=(r^2+y^2)^{1/2}$. In its thin collar
+$0<y<\eta r$ the bound is
+$C\amp(y/r^2+y^{\beta-1}/r^\beta)$, and on the rest of the small
+half-ball it is $C\amp/R$. The positive-height transitions are smooth
+with compact deformation support. To see the knot cancellations, put
+$J=M_1/(R_0R_1)$, $T=e_0$, let $g=(u_x,u_w,u_y)$ and write
+$\Phi_w$ for the straight transverse Higgs component in direction $w$.
+In the orthonormal Fermi rows the residual is the scalar factor
+$\kappa_j/(1-\kappa_j w)$ times
+\[
+\begin{split}
+ \big(&J_x-g_w[J,T],\ J_w+g_x[J,T],\ J_y,\ 0,\\
+      &-g_y T+[J,\Phi_w],\ 0,\ \Phi_w+[J,g_yT]\big).
+\end{split}
+\]
+Subscripts on $g$ here name coordinates, so $g_y=u_y$. The identity
+follows by differentiating the Fermi coframe
+$\alpha_j(1-\kappa_j w)\dd t,\dd x,\dd w$ in the seven KW rows.
+The straight rows cancel by \eqref{eq:scalar}. Here
+$\kappa_j=s_j b_j''/\alpha_j^3$, so the common factor is $O(\amp)$.
+Write $m=|P|/(R_0R_1)$. On the thin collar $J=mM_1/|P|$. Differentiating
+its phase and using the Cauchy--Riemann equations cancels the
+$\nabla\log|P|$ terms in the horizontal rows. The remaining terms are
+bounded by a constant times
+\[
+ |\nabla m|+(1-m)/y+|e^{-e}-1|/y+|\nabla e|,\qquad
+ e=u-\log(y|P|).
+\]
+For example, $(1-m)/y=y(r_0^2+r_1^2+y^2)/
+[R_0R_1(R_0R_1+|P|)]$ (here $r_i=|z-a_i|$).
+This and $|\nabla m|$ are $O(y/r^2)$ in the thin collar. The two scalar
+errors are $O(y^{\beta-1}/r^\beta)$ by Lemma~\ref{lem:jets}.
+In the complementary cone $y$ is comparable to $R$,
+$|J|\le1$, $|\nabla J|\le C/y$, and the same lemma at the knot gives
+$|\nabla u|+|\Phi_w|\le C/y$. This verifies the two integrable profiles.
+On an ordinary transition the
+squared weighted bound integrates at zero because
+$2(\beta-2-\nu)>-1$. In the thin knot collar, cylindrical spatial
+measure is $r\dd r\dd\theta\dd y$. Squaring either term separately and
+integrating in $y$ from zero to $\eta r$ leaves a constant times
+$r^{-2\nu}\dd r$ after including $r\dd r$. Both inner integrals
+converge. On the other region $y$ is comparable to $R$, and
+$R^2\dd R$ gives the same integrable power. The $t$ interval is
+bounded on the deformation support. Consequently $\|e_s\|_2\le C_f\amp$
+in the normalized weighted output. The estimates of the individual
+residual rows, where cancellation of singular leading terms is
+essential, are identified in Section~\ref{sec:sources}.
+
+Only algebraic brackets of corrections occur in $Q_s$. Its coefficients
+are bounded for the small bends, and the conjugated product contains one
+factor $w_\nu^{-1}\le1$. The four-dimensional Sobolev inequality
+$\|h\|_4\le S\|\nabla h\|_2$ holds for the core by zero extension across
+the floor and hence on its energy completion. H\"older's inequality
+therefore gives $\|Q_s(h,k)\|_2\le K E(h)E(k)$.
+
+\begin{proposition}[Construction of the weak correction]
+For all sufficiently small $\amp$ there is a weighted graph solution $X$
+with $\|X\|\le M\amp$, where $M=4C_iC_f$.
+\end{proposition}
+\begin{proof}
+In the normalized weighted energy completion take
+$R_*=[4(2C_i K+1)]^{-1}$. For inputs of norm at most $R_*$ define
+$\mathcal F(X)=-G_s(e_s+Q_s(X,X))$. Shrink the amplitude cutoff so
+$2C_i C_f\amp\le R_*/2$. The constant part of $\mathcal F$ has norm
+at most $R_*/2$ and the quadratic part has norm at most
+$2C_i K R_*^2\le R_*/4$. On this ball bilinearity gives Lipschitz
+constant $4C_i K R_*\le1/2$. The contraction theorem gives $X$ and
+$\|X\|\le2\|\mathcal F(0)\|\le4C_i C_f\amp$. The inverse takes
+values on the closed graph. Testing on compact interior sets identifies
+the equation of this fixed point with the weak physical KW and gauge
+rows after the inverse alignment and weight change.
+\end{proof}
+For the realized aligned field $h=w_\nu^{-1}X$, the commutator
+calculation also gives $E(h)\le(1+\nu)\|X\|$ and $E_\nu(h)=\|X\|$,
+by core approximation. Consequently
+\begin{equation}\label{eq:branch}
+                 E(h)+E_\nu(h)\le(2+\nu)M\amp .
+\end{equation}

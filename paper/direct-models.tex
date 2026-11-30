@@ -1,0 +1,68 @@
+\section{The charge-two model at spatial infinity}\label{sec:endmodel}
+In the isotropic rescaling $q\mapsto Rq$ of $X$, the two roots move to
+$\pm4/R$. The following consequence of the scalar barriers explains
+why the exterior model carries their combined charge.
+\begin{proposition}\label{prop:endmodel}
+Set $u_R(q)=u(Rq)-3\log R$. On compact subsets of $X$, $u_R$ converges
+with its first derivatives to
+\[
+        u_\infty(x,w,y)=\log\!\left(y\bigl(x^2+w^2+4y^2/3\bigr)\right).
+\]
+On the upper unit hemisphere the convergence of the value difference
+and its height-scaled gradient is uniform all the way toward the equator.
+\end{proposition}
+\begin{proof}
+In the equation for $u_R$ the polynomial is $P_R(z)=z^2-16/R^2$.
+The rescaled barriers have precisely the form of Lemma~\ref{lem:barriers}
+with roots $\pm4/R$. They bound $u_R$ uniformly on interior compacta.
+As in Proposition~\ref{prop:scalar}, every sequence $R\to\infty$ has
+a subsequence with a smooth interior limit $v$ solving the equation for
+$P_\infty(z)=z^2$. Its barriers are
+$\log(y(|z|^2+y^2))$ and $u_\infty$. Direct differentiation gives zero
+residual for the latter since the barrier identity with coincident roots has
+$R_0=R_1$ and the squared root separation $64$ replaced by zero.
+The bracket at $a=1/3$ is $1-3/9-2/3=0$.
+
+The nonnegative bounded difference $h=u_\infty-v$ satisfies
+$\Delta h=a(q)h$ with $a(q)\ge0$ by the mean value formula for the
+exponential. On the boundary away from the origin the two limiting
+barriers have difference tending uniformly to zero on compact sets.
+Write $M=\log(4/3)$. On $0<y<Y$ outside the half-ball of radius
+$\epsilon$ about the boundary origin, compare $h$ with
+\[
+                     M y/Y+M\epsilon/|q|.
+\]
+The comparison function is harmonic there, dominates on the inner
+hemisphere and ceiling, and is nonnegative on the floor. Truncate in
+horizontal squares and add the positive harmonic function used in
+Lemma~\ref{lem:liouville} to justify comparison at horizontal infinity.
+At a fixed interior point first let $\epsilon$ decrease to zero and then
+let $Y$ increase to infinity. This gives $h=0$. Uniqueness of every
+subsequential limit proves the claimed convergence in the interior.
+
+For $|q|=1$ and $y<\eta$ with $\eta$ small, the distance from $z$ to
+either rescaled root is uniformly bounded below for $R$ large.
+Lemma~\ref{lem:jets}, applied before scaling, bounds the difference
+between $u_R$ and $\log(y|P_R|)$, and its height-scaled gradient, by
+$C\eta^2$. The corresponding estimate for $u_\infty$ follows directly
+from its formula. On this portion of the annulus $\log|P_R/z^2|$ and
+its first derivatives tend uniformly to zero by polynomial convergence.
+First choose $\eta$ and then use interior convergence on $y\ge\eta$.
+\end{proof}
+The same argument identifies the coefficients of the physical end
+operator. Under reconstruction, $R A(Rq)$ is read from derivatives of
+$u_R$, and the transverse Higgs entries of $R\Phi(Rq)$ are
+$e^{-u_R}P_R$. On the small-height part of the unit hemisphere,
+$y e^{-u_R}P_R=(P_R/|P_R|)\exp[-(u_R-\log(y|P_R|))]$.
+The unit phases converge uniformly there and the scalar errors are
+bounded by $C\eta^2$. Together with the gradient estimates this gives
+\[
+ \sup_{|q|>R,\ y>0}y\,|V_{\rm actual}(q)-V_{\rm charge\,2}(q)|\longrightarrow0 .
+\]
+Here $V$ denotes the spatial zeroth-order matrix in the same coordinate
+basis for both operators. It is a fixed linear combination of brackets
+with $A,\Phi$. Homogeneity of the limiting fields converts the unit
+hemisphere statement to the displayed exterior estimate. This supplies
+the small coefficient used to transfer the model coercivity bound in
+Section~\ref{sec:linear}. Coercivity of the charge-two model itself is
+a separate angular assertion.

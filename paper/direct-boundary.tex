@@ -1,0 +1,169 @@
+\section{A common smooth field and its five limits}\label{sec:trace}
+The energy completion identifies fields almost everywhere. To see why the
+nonlinear solution has a smooth interior representative, work in physical
+coordinates on nested balls with closure in $M$. The principal symbol
+of the gauge-augmented equation is constant and elliptic there.
+The lower-order linear coefficients and the forcing are smooth. A weak
+solution $v\in W^{1,2}_{\rm loc}\cap L^4_{\rm loc}$ obeys a first-order
+system $D_{\rm free}v=f+Bv+Q(v,v)$, for smooth $f,B$ and a constant
+bilinear bracket $Q$ (signs may be included in $f,B,Q$).
+For a compact cutoff $\chi$, place one copy of $v$ in a multiplier
+$V$ whose $L^4$ norm is small on the ball. This is possible by
+absolute continuity. The order-minus-one Euclidean Dirac inverse $I$
+has kernel bounded by $C|p|^{-3}$, obtained by applying the adjoint
+symbol to the four-dimensional Laplace fundamental solution.
+The fractional integration estimate
+$\|I g\|_{4p/(4-p)}\le C_p\|g\|_p$, $1<p<4$, shows that
+$I V$ is a contraction on both $L^4$ and $L^8$ after shrinking the ball, with respective source exponents $2$ and $8/3$. Extend $V$ by zero and use a
+second cutoff equal to one on the first support. The other terms of the
+localized equation, including $[D_{\rm free},\chi]v$, lie in
+$L^2\cap L^{8/3}$ by bounded support. The two Neumann series agree as
+distributions, giving $\chi v\in L^8$. The inverse identity used here
+holds on compactly supported distributions with the indicated Sobolev
+norms by convolution or Fourier transformation. On a smaller ball the
+quadratic right side is now in $L^4$. The interior first-order
+$W^{1,4}$ estimate and critical Sobolev embedding give every finite
+$L^p$. Applying the same estimate for a $p>4$ gives H\"older continuity.
+Interior elliptic bootstrapping gives smoothness. On overlaps smooth
+representatives equal almost everywhere agree pointwise. Thus the weak
+equations become pointwise equations for one physical field $v$.
+The integral estimates for the Euclidean potential used in this argument
+are classical \cite[Ch.~V]{Stein}.
+
+\paragraph{Entry bounds and limits.}
+To control limits one needs estimates uniform as the balls shrink.
+At $p$ of height $h$, rescale the field by $h$, the connection coefficient
+by $h$, the forcing by $h^2$, and the independent variables by $h^{-1}$.
+The four-dimensional $L^4$ norm of the field is invariant. On the fixed
+rescaled ball write $A_*=\|v_{\rm sc}\|_4+\|f_{\rm sc}\|_3+
+\|f_{\rm sc}\|_6$. The center estimate is $C(A_*+A_*^2)$ when the
+first summand is sufficiently small and the normalized linear coefficient
+is bounded by a fixed number. Indeed repeat the cutoff inverse argument
+above with target $L^{12}$ and source $L^3$, where multiplication by the
+small $L^4$ field followed by $I$ has norm less than one there and on
+$L^4$. All inhomogeneous terms on the fixed cutoff support cost at most
+$C A_*$ in $L^3$ and $L^2$. This gives $C A_*$ in $L^{12}$ on a smaller
+ball. Localize once more. The source is now bounded in $L^6$ by
+$C(A_*+A_*^2)$, since the bracket is quadratic. At the center the
+kernel $|p|^{-3}$ is locally in $L^{6/5}(\R^4)$, giving the asserted
+pointwise bound. This is the form used in \src{ActualLocalC0}.
+In the low-height region
+the $L^4$ norm on a ball of radius $h/4$ gains a factor $h^\nu$ from
+\eqref{eq:branch}, the bounded Jacobians and the weighted Sobolev
+inequality. The near-floor source bounds of Section~\ref{sec:bends}
+are all at most $C\amp/y$, so its rescaling on this fixed ball has
+$L^3$ and $L^6$ norms $O(\amp h)$. Also $h$ times each physical
+background coefficient is uniformly bounded there. This gives
+$h|v(p)|\le C\amp h^\nu$ at small heights. At large spacetime radius its $L^4$ mass
+on such balls tends to zero, since points of the ball have radius at
+least $3|p|/4$ and the global mass is finite. The source of the bend
+has bounded support. Together with the local H\"older entry estimate
+these bounds give the following three limits.
+\begin{itemize}
+\item On every compact ordinary boundary set, in the prescribed frame,
+$y\Phi\to\tau$ and $yA\to0$. Here $\tau$ is the ordinary triple of the
+reference datum (O1).
+\item At each root, in its independent Fermi frame, the difference of
+the physical fields from the charge-one model, multiplied by
+$y=R_j b$, tends to zero uniformly on each bounded closed $t$ interval
+times the open upper hemisphere as $R_j\downarrow0$ (K1).
+\item $y\,|F_s^{\rm app}+v-F_0|$ tends uniformly to zero as the
+four-dimensional radius tends to infinity in $M$, where $F_0$ is the
+static background and the norm is the fixed component field norm (E1).
+\end{itemize}
+For K1 the static model error follows from Lemma~\ref{lem:jets} and the
+smooth other-root phase. For E1 the approximation and static fields
+agree off the deformation support. The componentwise normalized
+ordinary correction on each compact ordinary patch starts at weight
+$b_0=-1+\nu$ with H\"older exponent $1/3$. A height weight $b$ means
+a bound of order $y^b$ with the corresponding H\"older bound on
+height-scaled balls. This initial weight does not yet imply an
+unscaled trace.
+
+\paragraph{The ordinary Green estimate.}
+Flatten the ordinary triple in a local gauge away from the two roots.
+The model is the flat Nahm pole operator. We explain the separated-source
+step of the Green calculation. It is needed because a cutoff creates
+a distant forcing even where the equation is homogeneous. Use a slab
+of height four, horizontal period six in all three horizontal
+coordinates and lattice $n\in\mathbb Z^3$. Write $K_n^\pm(y,s)$ for the
+two branches of its mode Green matrix and $a_n$ for one of its five
+row symbols, corresponding to the value, three height-scaled horizontal
+derivatives or the height-scaled normal derivative away from the jump. The matrix
+kernel in an off-diagonal coordinate $j$ has the representation
+\[
+ 6^{-3}d_j(\xi)^{-6}\sum_n e^{2\pi i n\cdot\xi/6}\Delta_j^6 a_n(y,s),
+ \qquad |d_j(\xi)|=|1-e^{2\pi i\xi_j/6}|.
+\]
+It follows by six applications of the shift identity for Fourier series
+(with mutually consistent choices of difference and $d_j$).
+For $y\ne s$ the original series converges absolutely off the height
+diagonal by exponential mode decay. A source separated from the target
+patch by a fixed distance is either separated in height or has
+$|d_j(\xi)|$ bounded below in at least one periodic direction.
+The slab symbol bounds give uniform control by $C y$ for the windowed
+off-diagonal kernels on each positive floor, for all sufficiently large
+window sizes. The constant $C$ is independent of the floor. Their
+sixth-difference and height-separated estimates are the specialized
+Green results in Section~\ref{sec:sources}.
+
+For each row integrate the matrix bound against the $L^1$ norm of the
+separated forcing. Summing over 24 components only changes the constant.
+The jump in the normal derivative has $s=y$ and so is horizontally
+separated. The window of this source tends to zero on each positive
+floor. Thus on a smaller patch the five windowed rows have norm
+$\le B y$, and eventually the extra jump term before multiplication by
+$y$ has norm $\le1$. If $V_T$ is a windowed field, its value is row
+zero. Its height-scaled derivatives are the remaining four rows with
+this extra $y$-multiple in the normal slot. Consequently each component
+has $|V_T|\le By$ and $\|D V_T\|\le4(B+1)$, using the coordinate
+maximum norm on the domain and the usual complex modulus on each
+scalar output. Apply the mean-value estimate on interior balls and
+pass to the periodic window limit, fixing the positive floor first.
+This gives the same value bound and a local Lipschitz estimate at
+distances at most half the height. The constants are uniform down to
+height zero. This order of limits avoids assuming pointwise convergence
+of derivatives of the Fourier series at the boundary.
+
+\paragraph{Iteration to the unscaled connection trace (O2).}
+For a field of current weight $b$, the approximate source, bracket,
+background error and cutoff give weights $\beta-2,2b,b+\beta-1,b$,
+respectively. The ordinary Green map gains one power on the admissible
+source weights and its separated remainder obeys the preceding estimate.
+Use nested patches and keep one common reference weight
+$-1+\nu/2$ for the Green maps throughout each finite iteration.
+For $-1<b\le1/2$ the source contributions therefore allow the next
+weight
+\[
+                          b'=\min(1/2,2b+1).
+\]
+Indeed $\beta-1=3/4$, $b+\beta\ge\min(1/2,2b+1)$ and
+$b+1\ge\min(1/2,2b+1)$. Starting at $b_0=-1+\nu$ gives
+$b_n=\min(1/2,-1+2^n\nu)$, so $2^n\nu\ge3/2$ suffices.
+Reversing the local normalization and collar change gives an
+$O_K(\sqrt y)$ physical tangential correction. The approximation has
+tangential trace $B_s$ on $K$. Hence the \emph{unscaled} tangential
+connection tends to $B_s$ there, on every compact ordinary $K$.
+
+\paragraph{Trace and holonomy on loops (H1).}
+A piecewise $C^1$ ordinary loop $\gamma$ has finitely many compact
+segment images. O2 restricts to each segment. For the prescribed
+connection, the static phase of $P/|P|$ admits a continuous argument
+along the parameter interval with cumulative increment $2\pi n$.
+The static parallel lift has endpoint
+$\operatorname{diag}(e^{-i\pi n},e^{i\pi n})=(-1)^n I$. The
+small-bend frame gives a single-valued boundary gauge $k$ relative to
+the static data. For its rotation $Q$ near the identity take the spin
+coordinates $q_0=\sqrt{1+\operatorname{tr}Q}/2$ and the vector
+$(Q_{32}-Q_{23},Q_{13}-Q_{31},Q_{21}-Q_{12})/(4q_0)$ in
+one-based indices. The chosen bend gauge uses $q_0$ and the negative
+of that vector rotated by the normalized polynomial phase. This is
+single-valued since only $P/|P|$ enters and $q_0>0$. Differentiating
+the moving frame gives $B_s=kB_0k^*-dk\,k^*$ in
+the compared boundary coordinates. On each segment the matrix
+$g_s=k(\gamma)g_0 k(\gamma(0))^*$ satisfies
+$\dot g_s=-B_s(\dot\gamma)g_s$, starts at the identity on the
+first segment, and agrees at successive joins. At the loop endpoint
+the conjugated central element is unchanged. This proves the
+prescribed holonomy clause for $B_s$ and pairs it with the
+solution-dependent trace on that same loop.

@@ -1,0 +1,140 @@
+\subsection{A local proof of the domain step}\label{sec:domainproof}
+Here is a way to justify the boundary integration in the preceding
+argument using the model operators themselves. It also explains the
+threshold $1/2$ in the knot analysis.
+
+\begin{lemma}[Radial estimate on the maximal domain]\label{lem:radial}
+Suppose that $B$ is self-adjoint with compact resolvent and its
+eigenvalues have $|\lambda|\ge3/4$. For the cone expression
+$\partial_R+B/R$ acting with measure $dR$ and values in its link
+Hilbert space, let $U$ and its distributional image $F$ belong to
+$L^2(dR)$. If $U$ is zero for large $R$, then
+\[
+       \|U/R\|_2\le4\|F\|_2,\qquad \|BU/R\|_2\le3\|F\|_2 .
+\]
+\end{lemma}
+\begin{proof}
+Test in each normalized eigenvector of $B$ by graph approximation.
+For $t=\log R$ set $g(t)=e^{-t/2}U_\lambda(e^t)$ and
+$f(t)=e^{t/2}F_\lambda(e^t)$. Then
+$g'+(\lambda+1/2)g=f$ distributionally. For
+$\lambda+1/2>0$ the $L^2(dt)$ inverse is convolution from $-\infty$
+with $e^{-(\lambda+1/2)t}\mathbf1_{t>0}$. For $\lambda+1/2<0$
+use the negative of the corresponding exponential on $t<0$.
+Its $L^1$ norm is $1/|\lambda+1/2|$. To identify the inverse with the
+original $g$, their difference is $c e^{-(\lambda+1/2)t}$. In the
+positive case the particular solution gives an $L^2(dR)$ field near
+zero (it even has $U/R\in L^2$). The homogeneous field $cR^{-\lambda}$
+cannot be in $L^2(dR)$ there. In the negative case the backwards
+integral and $U$ both vanish above the support of $U,F$.
+Thus $\|U_\lambda/R\|_2\le\|F_\lambda\|_2/|\lambda+1/2|$.
+Use $1/|\lambda+1/2|\le4$ and
+$|\lambda|/|\lambda+1/2|\le3$, then sum squares over the eigenbasis.
+\end{proof}
+
+For the charge-one model $H_1=\Gamma(\partial_R+B/R)$ in the
+unitary polar coordinates, $\Gamma$ is unitary. An element of the
+adjoint domain can first be cut off at large $R$, with commutator
+error tending to zero in $L^2$. Lemma~\ref{lem:radial} then permits
+cutoff at zero by bounding the new error by a constant times the
+$L^2$ norm of $U/R$ on a shrinking annulus. Away from the ends,
+angular spectral truncation approximates $U$, its radial derivative
+$F-BU/R$ (where $F=\Gamma^{-1}H_1U$), and $BU/R$ in $L^2$.
+Smooth approximation in the radial variable and graph-core
+approximation of finitely many angular vectors put these truncations
+in the original minimal domain. Thus the model is essentially
+self-adjoint. The physical inverse-height norm corresponds to
+$\|U/(Rb)\|_2$. Applying \eqref{eq:hardyangular} at each radius
+bounds it by $7L\|H_1U\|_2$. Since the physical potential is bounded
+by $C/y$, the Clifford free symbol then controls $\|\nabla U_{\rm phys}\|_2$
+by a constant times $\|H_1U\|_2$ on the physical core. This proves
+the local model coercivity used in Section~\ref{sec:linear}.
+
+On a small knot half-ball the difference from the actual operator is a
+symmetric multiplier $W$ with $y|W|\le\eta$. Indeed
+Lemma~\ref{lem:jets} controls the derivative terms. The smooth other-root
+polynomial differs from its constant value by $O(R_j)$ and the
+height-scaled model Higgs coefficient stays bounded. The second root
+may require a constant internal rotation to match its polynomial phase.
+Extend $\chi W$ by zero, with $\chi$ supported in that half-ball
+and equal to one on a smaller patch. Its graph relative bound on the
+model domain is at most $7L\eta$. Choose $\eta$ to make this less than
+one. The symmetric perturbation theorem gives a self-adjoint patched
+operator on the same domain, with equivalent graph norm \cite[Ch.~V,
+\S4]{Kato}. For a compactly supported cutoff $\zeta$ in the smaller
+patch and a physical adjoint-domain field $u$,
+$\zeta u$ lies in the patched maximal domain by the weak product rule.
+It thus lies in its minimal domain. In particular the knot boundary
+contributes no defect. Formula \eqref{eq:inversemass} also follows
+locally, since $\zeta u/y\in L^2$ and $y\le R_j$.
+
+For clarity we give the ordinary model calculation as well. Write it in
+a fixed phase frame as $H_N=\sum_i K_i\partial_i+M/y$, with
+$K_i^*=-K_i$, the Clifford relations, and
+$M^*=M$, $K_i M=-M K_i$. The real symmetric matrix
+$\alpha=K_yM$ has eigenvalues $-2,-1,1,2$ of multiplicities $4,8,8,4$.
+These finite component identities follow from the seven linearized
+rows and the gauge row of Section~\ref{sec:target}. For a compact
+interior test the mixed terms in the square are integrals of
+$\partial_i\langle z,K_i^*Mz\rangle/y$. Only the normal derivative
+contributes. Hence
+\[
+ \|H_N z\|_2^2=\|\nabla z\|_2^2+
+       \int_X \langle z,(\alpha^2-\alpha)z\rangle/y^2 .
+\]
+The matrix is nonnegative. One integration by parts on the half-line
+gives $\|z/y\|_2\le2\|\partial_y z\|_2$ and therefore
+$\|z\|_3\le\sqrt5\,\|H_Nz\|_2$.
+
+To see essential self-adjointness here, truncate horizontal Fourier
+frequencies of a field in the maximal domain to $|\xi|\le N$.
+This commutes with the differential expression and converges in the
+maximal graph norm. The tangential derivative of the truncated field is
+in $L^2$. Multiplying the normal equation by $-K_y$ leaves
+$\partial_y-\alpha/y$ with an $L^2$ right side. After a cutoff at large
+height, Lemma~\ref{lem:radial} applies to $B=-\alpha$ in each horizontal
+fiber. It permits a cutoff at the floor in the graph norm. Horizontal
+cutoffs, interior mollification and passage in the truncation parameters
+give the minimal domain. On an ordinary disk the phase can be flattened
+smoothly, and Lemma~\ref{lem:jets} controls the difference from $H_N$ by
+$\eta/y$ near the floor plus a bounded matrix from the smooth gauge.
+The same symmetric perturbation and localization argument applies.
+Finally multiply the physical maximal-domain field by spatial cutoffs
+equal to one on expanding balls with gradient $O(R^{-1})$. Their graph
+commutators tend to zero by $L^2$. Each compact portion is covered by
+finitely many of the preceding patches and interior patches, where ordinary
+mollification applies. In passing from a patched core approximation back
+to the physical core multiply once more by a cutoff supported where the
+operators agree and equal to one on the localized support. Its bounded
+commutator preserves graph convergence. This proves equality of the
+physical maximal and minimal domains.
+
+The ordinary model argument also supplies a local proof of the two
+link-domain facts used at the start of Section~\ref{sec:angular}.
+For this purpose use only the ordinary calculation above, before any
+knot-domain conclusion. Let $g$ be in the maximal angular domain and
+lift it on the annulus $1<R<2$ as $R^{-1}\varphi(R)g(n)$ with
+$0\ne\varphi\in C^\infty_c(1,2)$. Both the lift and its distributional
+charge-one image belong to physical $L^2$ by polar integration, since the two
+terms depend on $\varphi' g$ and $\varphi Bg/R$. The weak polar
+identity holds first for product tests and then for arbitrary smooth
+interior tests by smooth approximation on compact coordinate boxes.
+On the equatorial edge of this annulus the planar distance to the
+charge-one center stays bounded below. A local phase gauge gives the
+ordinary pole plus a bounded error there, directly from the exact
+model $\log(y R)$ and its linear polynomial. Interior patches and
+finitely many of these ordinary patches, with cutoffs, thus give a
+physical energy bound by the graph norm of the lift plus its $L^2$
+norm. On the annulus $y=Rb$ and $R$ is bounded above and below.
+Integrating the inverse-height slot proves
+$\|g/b\|\le L(\|Bg\|+\|g\|)$ for the original angular maximal
+domain. Cut off now at $b=\epsilon$ with derivative $O(1/b)$ on the
+transition. The error tends to zero by this very bound. On the
+remaining compact part of the open hemisphere the angular system is
+elliptic with smooth coefficients through the pole, so local
+$H^1$ regularity and mollification give smooth core approximation
+in graph norm. Smooth compact interior angular fields extend smoothly
+to ambient Euclidean fields in a radial collar. This proves equality
+of the minimal and maximal link domains and justifies
+\eqref{eq:hardyangular} without imposing an artificial condition at
+the north pole.

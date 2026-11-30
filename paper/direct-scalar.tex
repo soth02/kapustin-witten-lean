@@ -1,0 +1,138 @@
+\section{Construction of the straight solution}\label{sec:scalar}
+Write $r_j=|z-a_j|$, $R_j=(r_j^2+y^2)^{1/2}$, $D=R_0R_1$,
+$c=|P|^2$. We seek $u\in C^\infty(X)$ satisfying
+\begin{equation}\label{eq:scalar}
+                  \Delta u+c e^{-2u}=0.
+\end{equation}
+The normalization consists of a global bound on $u-\log(yD)$ and the
+locally uniform limit $u-\log(y|P|)\to0$ at ordinary boundary points.
+\begin{lemma}[Barriers]\label{lem:barriers}
+Put $u_a=\log(y(D+ay^2))$, $L=u_0$, $U=u_{1/3}$. In $X$ the residual
+in \eqref{eq:scalar} is positive for $L$ and negative for $U$. Moreover
+$0\le U-L\le\log(4/3)$.
+\end{lemma}
+\begin{proof}
+Set $h=D+ay^2$. Multiplication of the residual by $h^2$ gives
+$-h^2/y^2+h\Delta h-|\nabla h|^2+c/y^2$.
+The identities $\nabla R_j=(x-a_j,w,y)/R_j$,
+$\Delta R_j=2/R_j$ and
+$2R_0R_1\nabla R_0\cdot\nabla R_1=R_0^2+R_1^2-64$ give
+\[
+ \Delta h=\frac{3(R_0^2+R_1^2)-64}{D}+2a,\qquad
+ |\nabla h|^2=2(R_0^2+R_1^2)-64+
+             4ay^2(R_0^2+R_1^2)/D+4a^2y^2 .
+\]
+Inserting $c=(R_0^2-y^2)(R_1^2-y^2)$ leaves
+\[
+ y^2\left(1-3a^2-a(R_0^2+R_1^2+64)/D\right).
+\]
+The quotient in parentheses after the last minus sign, before multiplication
+by $a$, is strictly greater than two, since
+$R_0^2+R_1^2+64-2D=(R_0-R_1)^2+64$. Finally $y^2\le D$.
+\end{proof}
+
+\begin{proposition}\label{prop:scalar}
+There is a smooth solution of \eqref{eq:scalar} with $L\le u\le U$.
+\end{proposition}
+\begin{proof}
+Let $\Omega\Subset X$ be a ball. Write $V=2ce^{-2L}$, $S(p,\sigma)
+=V(p)\sigma+c(p)e^{-2\sigma}$. Work on the closed subset of
+$L^\infty(\Omega)$ defined by $L\le v\le U$ almost everywhere.
+For such $v$, define $Tv$ by $(-\Delta+V)Tv=S(p,v)$ with
+$Tv-L\in H^1_0(\Omega)$. The right side is bounded, and subtracting
+the smooth function $L$ gives a coercive Dirichlet problem with a
+unique weak solution. On the entire interval $[L(p),U(p)]$ one has
+\[
+ 0\le\partial_\sigma S=V-2ce^{-2\sigma}
+ \le \bigl(1-e^{-2(U-L)}\bigr)V\le(7/16)V .
+\]
+The weak maximum principle follows by testing the difference inequality
+with its positive part, whose trace vanishes for the comparisons here.
+The barrier signs and monotonicity of $S$ give $L\le Tv\le U$ almost
+everywhere, so $T$ maps the closed subset to itself.
+For $d=\norm{v_1-v_2}_\infty$,
+$Tv_2+7d/16$ is a supersolution for $Tv_1$ with larger boundary data.
+Interchange the inputs to obtain $\norm{Tv_1-Tv_2}_\infty\le7d/16$.
+This also works on the vertical lines where $c=0$. Thus the iterates
+from $L$ converge uniformly in the essential supremum norm. The
+nonlinearity converges uniformly there too. Testing against a smooth
+compactly supported function gives \eqref{eq:scalar} weakly.
+
+Take balls centered at $(0,0,n)$ of radius $n-1/n$ for integers $n\ge2$.
+Their radii increase more than the distance between successive centers, and they exhaust $X$ since membership is equivalent to
+$2ny>x^2+w^2+y^2+2-1/n^2$. On every fixed interior compact set the
+barriers bound the solutions and their Laplacians uniformly. On nested
+interior balls the Laplacian $W^{2,p}$ estimate with $p>3$ and Sobolev
+embedding give uniform $C^{1,\alpha}$ bounds for some $\alpha>0$.
+The smooth function $c$ then gives uniform H\"older bounds on the right
+side of \eqref{eq:scalar}. Interior Schauder estimates and differentiation
+iterate on smaller balls. A diagonal subsequence converges in
+$C^2_{\mathrm{loc}}$ to a smooth solution, still between the barriers.
+This compactness proof constructs a witness to the existential statement.
+The formal construction obtains its witness by convergence on nested
+Dirichlet boxes. The later estimates below apply to the chosen trapped
+solution. The interior estimates used here are the Laplacian estimates
+of Gilbarg and Trudinger \cite[Chs.~4, 6, 7, 9]{GT}.
+\end{proof}
+
+\begin{lemma}[Ordinary and knot jets]\label{lem:jets}
+If $\delta=\min_j r_j$ and $0<y<\delta/4$, then, for
+$e=u-\log(y|P|)$ and $m=0,1,2$,
+\[
+           y^m|\nabla^m e|\le C (y/\delta)^2 .
+\]
+Near $a_j$, let $u_j=\log(8yR_j)$. On the punctured open half-ball
+$R_j<r_*$ with fixed sufficiently small $r_*>0$,
+\[
+ |u-u_j|+y|\nabla(u-u_j)|\le C R_j .
+\]
+\end{lemma}
+\begin{proof}
+Away from the roots,
+\[
+ 0\le e\le \tfrac12\sum_j\log(1+y^2/r_j^2)
+                   +\log(1+y^2/(3D)).
+\]
+This gives the value bound and hence the ordinary trace. Center a ball
+of radius $y/4$ at the evaluation point and scale by $y$. Height and
+planar distance to the roots remain comparable with their central
+values there. In the scaled coordinates the equation for $e$ is
+$\Delta' e=(1-e^{-2e})/(y'/y)^2$, where $y'$ is physical height on
+the ball. If the supremum bound is $m_0$, the right side has
+supremum at most $C m_0$. Interior $W^{2,p}$ and embedding give a
+$C^{1,\alpha}$ bound $C m_0$ on a smaller ball, and the equation now
+gives a $C^\alpha$ bound $C m_0$ on its right side. The interior Schauder
+estimate gives the asserted Hessian bound. All constants are independent
+of the center.
+
+For the knot estimate subtract $v_j=\log(r_{1-j}yR_j)$ first. The
+barriers yield
+\[
+ 0\le u-v_j\le \tfrac12\log(1+y^2/r_{1-j}^2)+\log(1+y^2/(3D))
+ \le Cy
+\]
+near the knot, since $r_{1-j}$ stays bounded away from zero and $R_j\ge y$.
+The model $v_j$ solves the scalar equation there because $\log r_{1-j}$ is
+harmonic and $\Delta\log(yR_j)=-r_j^2/(y^2R_j^2)$.
+The difference equation has right side
+$r_j^2(1-e^{-2(u-v_j)})/(y^2R_j^2)$.
+On a height-scaled ball its coefficient is bounded. The interior
+$W^{2,p}$ estimate gives $y|\nabla(u-v_j)|\le Cy$. The remaining
+difference $\log(r_{1-j}/8)$ is $O(R_j)$ with bounded gradient.
+Shrinking $r_*$ once keeps all the balls in the comparison region.
+\end{proof}
+
+\paragraph{Reconstruction.}
+For $P=p+iq$ use the release's oriented Lie algebra basis
+$e_0,e_1,e_2$ and the coordinate order $(t,x,w,y)$. The fields are
+\[
+ A=(0,u_w e_0,-u_xe_0,0),\qquad
+ \Phi=(u_y e_0,e^{-u}(p e_1+q e_2),e^{-u}(-q e_1+p e_2),0).
+\]
+In the KW rows, differentiation of $e^{-u}$ cancels the brackets with the
+connection, the horizontal polynomial derivatives cancel by
+$p_x=q_w$, $p_w=-q_x$, and the mixed Hessian terms cancel in pairs.
+The diagonal scalar equation left by the commutator of the two transverse
+Higgs components is \eqref{eq:scalar}. These substitutions, with their
+signs in the component convention of \eqref{eq:kw}, are the finite-root
+reconstruction in \src{KWSpatialReconstructionJets}.

@@ -10,6 +10,8 @@ The profiles are fixed, smooth and compactly supported. The quantifiers and the 
 - [Named reference theorems](lean/KWTwoStrandReference.lean) gives the centers and profile values in `KWTwoStrandReference.reference_minimum`, the one-strand family in `one_strand_reference`, and an actual nonzero displacement in `genuinely_bent`.
 - [Direct Lean endpoint](lean/KWExistentialMinimum.lean) proves `KWExistentialSource.exists_valid_scalar_minimum_kw_target` via the spatial adjoint domain.
 - [Curvature Lean endpoint](lean/KWReferenceCurvatureGoal.lean) proves `KWReferenceCurvature.exists_valid_scalar_minimum_kw_target` via an adjoint curvature estimate. The companion declaration `KWReferenceCurvature.reference_with_error` bounds the error of a trial correction by its augmented residual.
+- [Direct written proof](paper/two-strand-direct-proof.pdf) derives the direct route and identifies the operator calculations supplied by the Lean sources.
+- [Proof statistics](docs/proof-metrics.md) and the [machine-readable census](proof/metrics.json) record source counts and theorem-level admissions for the tagged Lean code.
 - [Mathematical paper](paper/kw-two-strands.tex) states the theorem and includes the [proof sections](paper/analytic-details.tex) following both Lean arguments.
 
 ## Evidence and reuse

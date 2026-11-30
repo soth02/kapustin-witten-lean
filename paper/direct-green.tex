@@ -1,0 +1,123 @@
+\subsection{A half-space Green kernel for the trace used here}\label{sec:green}
+For the endpoint one can prove the value gain of the preceding iteration
+directly on the flat ordinary patch. We include the derivation so that
+the regularity of the \emph{unscaled} connection can be checked without
+reconstructing the periodic slab calculus. Only a pointwise value bound
+is required at this step.
+
+\begin{lemma}[Ordinary value gain]\label{lem:ordinarygain}
+Let $D_N=\partial_t+H_N$ be the normalized constant-frame ordinary
+operator of Section~\ref{sec:domainproof}. Let $U$ be in the energy
+closure of the compact interior core, $D_N U=f\in L^2$, and
+$|f(h,s)|\le M s^{\mu-1}$ on the half-space, $-1<\mu<1$.
+Then $|U(h,y)|\le C_\mu M y^\mu$ almost everywhere. Here
+$h=(t,x,w)$ and $s$ denotes source height.
+\end{lemma}
+\begin{proof}
+Since $H_N$ is independent of $t$, $D_ND_N^*=-\partial_t^2+H_N^2$.
+On an eigenspace $\alpha=a$ of the normal matrix this becomes
+\[
+ S_\ell=-\Delta+\ell(\ell+1)/y^2,\qquad
+             \ell=a-1\ (a>0),\qquad \ell=-a\ (a<0).
+\]
+Indeed $\ell(\ell+1)=a(a-1)$. If $W=y^{\ell+1}w$, direct
+differentiation gives
+$S_\ell W=y^{\ell+1}(-\Delta_h w-w_{yy}-(2\ell+2)w_y/y)$.
+The right side inside parentheses is the Euclidean negative Laplacian
+on $\R^3\times\R^{2\ell+3}$ for a function radial in its last variables.
+The Newton potential, integrated over their directions, gives
+\begin{align}
+ G_\ell(h;y,s)&=c_\ell (ys)^{\ell+1}
+    \int_{S^{2\ell+2}}\!
+      (|h|^2+|y e-s\omega|^2)^{-\ell-2}\dd\omega,\label{eq:green}\\
+ c_\ell&=((2\ell+4)|S^{2\ell+5}|)^{-1}.
+\end{align}
+Here $e$ is a fixed unit vector. The Jacobian $s^{2\ell+2}$ in the
+radial volume and the source division by $s^{\ell+1}$ give the power
+of $s$ displayed. Use this kernel on the $a$ eigenspace and apply
+$D_N^*$ on the target side. Its normal part is precisely
+$K_y(\partial_y-a/y)$ on that eigenspace. Its other terms are constant
+matrices times horizontal derivatives. Denote the resulting first-order
+kernel (summed over eigenspaces) by $K$. We claim
+\[
+ \|K(\cdot;y,s)\|_{L^1(\R^3)}\le C
+ \begin{cases}
+ s/y & s<y/2,\\
+ 1+\log_+(y/|y-s|)& y/2\le s\le2y,\ s\ne y,\\
+ y/s & s>2y .
+ \end{cases}                                                   \tag{*}
+\]
+If $s<y/2$, the squared distance in \eqref{eq:green} is comparable
+to $|h|^2+y^2$. Taking one derivative costs at most $C/y$ including
+the prefactor and the normal multiplication. The horizontal integral
+is bounded by $C(s/y)^{\ell+1}$ by the change $h=y h'$. If $s>2y$,
+the analogous squared distance is comparable to $|h|^2+s^2$.
+A derivative on the Newton kernel costs at most $C/s$, giving
+$C(y/s)^{\ell+1}$ after horizontal integration. The derivative on the
+prefactor combines with $-a/y$ to give coefficient $\ell+1-a$.
+For $a>0$ it vanishes. For $a<0$ one has $\ell\ge1$ and its integrated
+contribution is at most $C(y/s)^\ell$. This cancellation matters for
+$a=1$, where retaining a $1/y$ term would lose the asserted decay.
+
+When $s$ and $y$ are comparable and $|h|\le3y$, put
+$d^2=|h|^2+(y-s)^2$. In the angular integral use the angle $\vartheta$
+with $e$. Its measure is bounded by $C\vartheta^{2\ell+1}\dd\vartheta$
+and the squared distance is at least $d^2+c y^2\vartheta^2$.
+A derivative on the potential costs at most its integrand with the
+denominator exponent raised by $1/2$, up to a constant.
+The substitution $\vartheta=(d/y)v$ bounds the angularly integrated
+kernel by $C d^{-2}$ and its first-order terms by
+$C(d^{-3}+y^{-1}d^{-2})$. Radial integration in the three horizontal
+variables yields the logarithm in $(*)$. For $|h|>3y$, the original
+denominator is comparable to $|h|^2$ and direct integration gives a
+uniform constant. This proves $(*)$.
+
+For smooth compact interior forcing the expression $D_N^*G f$ solves
+$D_N U=f$ by the lifted Newton identity. It belongs to the energy core
+closure. In fact it is smooth in the interior. Near the floor the
+positive-power formula and the normal cancellation give $U=O(y)$
+with bounded first derivatives on bounded horizontal sets. For clarity
+at infinity, with $R=(|h|^2+y^2)^{1/2}$ outside twice the compact
+source radius, differentiating the Newton formula gives for each
+component $|U|/y+|\nabla U|\le C_f R^{-4}$ for $R\ge1$.
+For $a>0$ a surviving term contains $y^{\ell+1}$ multiplying a first
+derivative of the Newton potential. For $a<0$ the extra term contains
+$y^\ell$ with $\ell\ge1$. Using $y\le R$ gives the stated, non-sharp
+bound and the same bound after one derivative. Thus spatial and floor
+cutoffs converge in energy. The ordinary coercivity identity and the
+time split of \eqref{eq:core} give uniqueness and convergence in energy
+when the sources converge in $L^2$.
+
+For the application the forcing is smooth on the open half-space and
+bounded as in the lemma. Multiplying it by expanding compact interior
+cutoffs gives smooth compact sources with the same bound. For measurable
+forcing one can additionally mollify on balls smaller than one quarter
+of the minimum support height. The uniform power bound changes by at
+most a fixed factor and a diagonal sequence converges in $L^2$.
+Finally integrate $(*)$ against $M s^{\mu-1}\dd s$. In the two tails
+the integrals are multiples of $y^\mu/(1+\mu)$ and $y^\mu/(1-\mu)$.
+In the middle use $s=yu$ and the integrability of
+$1+|\log|1-u||$ on $[1/2,2]$. The bound passes to the energy limit
+along a locally almost-everywhere convergent subsequence.
+\end{proof}
+
+In physical coordinates on a compact ordinary patch, use the fixed
+Euclidean symbol and the smooth local phase/frame gauge that makes the
+leading triple constant. The transformed approximate pair differs from
+the flat model by $O_K(y^{\beta-1})$, and its augmented source is
+$O_K(\amp y^{\beta-2})$. These local coefficient assertions use the
+compatible limiting connection. Flattening just the Higgs triple
+without transforming the connection would leave a zeroth-order term.
+Multiply the transformed correction by a cutoff supported in this patch
+and equal to one on the next smaller one, with a cutoff also at large
+height. The resulting field lies in the unweighted core closure and its
+model source is in $L^2$ by three estimates. The quadratic term uses $v\in L^4$, the
+smooth cutoff derivative costs local $L^2$, and $\beta>3/2$ treats the
+approximation. If $|v|\le C_K y^b$ on the outer patch, the four source
+powers listed above give a global bound $C y^{\mu-1}$ after extension
+by zero, with $\mu=\min(1/2,2b+1)>-1$. Lemma~\ref{lem:ordinarygain}
+then gives $O(y^\mu)$ on the smaller patch. A finite nested family
+exists inside every ordinary neighborhood. Iterating proves O2 with the
+same exponent $1/2$. This half-space argument proves the trace needed by
+Theorem~\ref{th:endpoint}. The formal slab result also provides derivative
+and H\"older control.

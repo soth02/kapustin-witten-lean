@@ -5,7 +5,7 @@
       "kind": "lean",
       "endpoint": "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target",
       "summary": "A scalar on the reference two-knot geometry supplies the datum. A curvature inequality for the physical adjoint supplies the zero-annihilator step of the minimum.",
-      "scope": "The corrected proof walk reaches 174,822 declarations, uses the three standard axioms and excludes the spatial hDOM providers. Physical residual stability enters through fixed-radius uniqueness. The separate error-bound theorem is a further result.",
+      "scope": "The corrected proof walk reaches 174,822 declarations, uses the three standard axioms and bypasses the named spatial hDOM providers. It uses the same charge-one estimates at the knots and obtains symmetry on the full adjoint domain by polarization. Physical residual stability enters through fixed-radius uniqueness. The separate error-bound theorem is a further result.",
       "root": "curv-goal",
       "review": {
         "label": "Partial theorem admission",
@@ -665,7 +665,7 @@
           "id": "curv-core",
           "title": "Input 1 · bound the static core",
           "declaration": "Input1Unconditional.core_lower_bound",
-          "detail": "Interior regularity feeds the first-order coercivity theorem. On each valid scalar datum it gives C₀ > 0 and the original unweighted lower bound on the static core.",
+          "detail": "Interior regularity gives a smooth representative for a spatial kernel field. Its five projections vanish. The compact-error estimate, zero kernel and symmetry give the unweighted core bound. Lean also supplies the proved charge-two exclusion on [1/2, 3/2] to the kernel theorem. The even-six proof ignores this argument and the odd-six wrapper drops it.",
           "sources": [
             "kw-proof-lean/lean-core",
             "kw-proof-lean/lean-curv-min",
@@ -676,62 +676,71 @@
           ],
           "steps": [
             {
-              "id": "test",
-              "title": "Test the integral eigen-equation",
-              "needs": [],
-              "source": "kw-proof-lean/lean-hreg-use",
-              "lines": [
-                9,
-                12
-              ]
-            },
-            {
-              "id": "weak",
-              "title": "Lift the local weak equation",
-              "needs": [
-                "test"
-              ],
-              "source": "kw-proof-lean/lean-hreg-use",
-              "lines": [
-                12,
-                14
-              ]
-            },
-            {
               "id": "regular",
               "title": "Supply interior regularity",
               "needs": [],
-              "source": "kw-proof-lean/lean-core",
+              "source": "kw-proof-lean/lean-hreg",
               "lines": [
-                12,
-                15
+                13,
+                18
+              ]
+            },
+            {
+              "id": "sectors",
+              "title": "Show all five spatial kernel projections vanish",
+              "needs": [
+                "regular"
+              ],
+              "source": "kw-proof-lean/lean-spatial-sectors",
+              "lines": [
+                45,
+                54
+              ],
+              "interface_arguments": [
+                {
+                  "step": "exclude",
+                  "source": "kw-proof-lean/lean-hreg-use",
+                  "lines": [
+                    18,
+                    22
+                  ],
+                  "role": "Passed to the kernel theorem. Both six-component vanishing proofs are independent of this argument."
+                }
+              ]
+            },
+            {
+              "id": "compact",
+              "title": "Obtain the compact-error estimate",
+              "needs": [],
+              "source": "kw-proof-lean/lean-compact-error",
+              "lines": [
+                42,
+                49
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Combine zero kernel, compactness and symmetry",
+              "needs": [
+                "sectors",
+                "compact"
+              ],
+              "source": "kw-proof-lean/lean-core-assembly",
+              "lines": [
+                17,
+                22
               ]
             },
             {
               "id": "exclude",
-              "title": "Force each candidate eigenvector to vanish",
+              "title": "Prove the charge-two Taubes interval exclusion",
               "needs": [
-                "test",
-                "weak",
                 "regular"
               ],
               "source": "kw-proof-lean/lean-hreg-use",
               "lines": [
                 9,
                 14
-              ]
-            },
-            {
-              "id": "result",
-              "title": "Obtain the positive core bound",
-              "needs": [
-                "regular",
-                "exclude"
-              ],
-              "source": "kw-proof-lean/lean-hreg-use",
-              "lines": [
-                18,
-                22
               ]
             }
           ]
@@ -1559,7 +1568,7 @@
           "id": "dom-core",
           "title": "Input 1 · bound the static core",
           "declaration": "Input1Unconditional.core_lower_bound",
-          "detail": "Interior regularity feeds the first-order coercivity theorem. On each valid scalar datum it gives C₀ > 0 and the original unweighted lower bound on the static core.",
+          "detail": "Interior regularity gives a smooth representative for a spatial kernel field. Its five projections vanish. The compact-error estimate, zero kernel and symmetry give the unweighted core bound. Lean also supplies the proved charge-two exclusion on [1/2, 3/2] to the kernel theorem. The even-six proof ignores this argument and the odd-six wrapper drops it.",
           "sources": [
             "kw-proof-lean/lean-core",
             "kw-proof-lean/lean-three",
@@ -1570,62 +1579,71 @@
           ],
           "steps": [
             {
-              "id": "test",
-              "title": "Test the integral eigen-equation",
-              "needs": [],
-              "source": "kw-proof-lean/lean-hreg-use",
-              "lines": [
-                9,
-                12
-              ]
-            },
-            {
-              "id": "weak",
-              "title": "Lift the local weak equation",
-              "needs": [
-                "test"
-              ],
-              "source": "kw-proof-lean/lean-hreg-use",
-              "lines": [
-                12,
-                14
-              ]
-            },
-            {
               "id": "regular",
               "title": "Supply interior regularity",
               "needs": [],
-              "source": "kw-proof-lean/lean-core",
+              "source": "kw-proof-lean/lean-hreg",
               "lines": [
-                12,
-                15
+                13,
+                18
+              ]
+            },
+            {
+              "id": "sectors",
+              "title": "Show all five spatial kernel projections vanish",
+              "needs": [
+                "regular"
+              ],
+              "source": "kw-proof-lean/lean-spatial-sectors",
+              "lines": [
+                45,
+                54
+              ],
+              "interface_arguments": [
+                {
+                  "step": "exclude",
+                  "source": "kw-proof-lean/lean-hreg-use",
+                  "lines": [
+                    18,
+                    22
+                  ],
+                  "role": "Passed to the kernel theorem. Both six-component vanishing proofs are independent of this argument."
+                }
+              ]
+            },
+            {
+              "id": "compact",
+              "title": "Obtain the compact-error estimate",
+              "needs": [],
+              "source": "kw-proof-lean/lean-compact-error",
+              "lines": [
+                42,
+                49
+              ]
+            },
+            {
+              "id": "result",
+              "title": "Combine zero kernel, compactness and symmetry",
+              "needs": [
+                "sectors",
+                "compact"
+              ],
+              "source": "kw-proof-lean/lean-core-assembly",
+              "lines": [
+                17,
+                22
               ]
             },
             {
               "id": "exclude",
-              "title": "Force each candidate eigenvector to vanish",
+              "title": "Prove the charge-two Taubes interval exclusion",
               "needs": [
-                "test",
-                "weak",
                 "regular"
               ],
               "source": "kw-proof-lean/lean-hreg-use",
               "lines": [
                 9,
                 14
-              ]
-            },
-            {
-              "id": "result",
-              "title": "Obtain the positive core bound",
-              "needs": [
-                "regular",
-                "exclude"
-              ],
-              "source": "kw-proof-lean/lean-hreg-use",
-              "lines": [
-                18,
-                22
               ]
             }
           ]
@@ -2255,7 +2273,7 @@
           "id": "w-coercive",
           "title": "Bound energy by the linearized output",
           "declaration": "∃ C₀ > 0, CoreLowerBound d hs.1 0 C₀",
-          "detail": "At each valid scalar datum, the compact-error estimate and vanishing of the transverse kernel yield a positive lower bound on the four-dimensional core. The written estimates use the transported charge-two Mazzeo–Witten model estimate. The kernel argument uses the project’s corrected Taubes interval [1/2, 3/2].",
+          "detail": "At each valid scalar datum, the compact-error estimate and vanishing of the transverse kernel yield a positive lower bound on the four-dimensional core. The written estimates use the transported charge-two Mazzeo–Witten model estimate. This earlier kernel argument uses the corrected charge-two Taubes interval [1/2, 3/2] to obtain square integrability at infinity. The direct manuscript instead proves spatial kernel vanishing by sector identities and weighted half-space estimates.",
           "sources": [
             "kw-proof-written/w-coercive-proof",
             "kw-proof-written/w-kernel",
@@ -2921,6 +2939,21 @@
     "kw-proof-written/w-curv-disposition": {
       "label": "Coordinator’s joint reading of 4325, 4326 and 4327",
       "sha256": "6257c4d084b1e9db0669e8538c3e8dee331e2fd9742b6fa42a8f234873ade6a8"
+    },
+    "kw-proof-lean/lean-spatial-sectors": {
+      "label": "Five spatial kernel projections",
+      "sha256": "1018662044608340b02a72d0fd0f5f7f1320e3330354bcf914811adc51e5e25d",
+      "file": "lean/KerRealSectorAssemblyStations174.lean"
+    },
+    "kw-proof-lean/lean-compact-error": {
+      "label": "Compact-error estimate on a valid datum",
+      "sha256": "f4fc3e559e920835e14c050784f5db5d39fc2748468d1ca723f54a8e41ad344a",
+      "file": "lean/CoreTFromStepC3OnS705.lean"
+    },
+    "kw-proof-lean/lean-core-assembly": {
+      "label": "Combine symmetry, zero kernel and compactness",
+      "sha256": "9e24ab4ab2b0aca0ce40d4dca0e410e233e82cefd0ca88afdbe4bd10af350ef1",
+      "file": "lean/Input1LowerBound.lean"
     }
   }
 }

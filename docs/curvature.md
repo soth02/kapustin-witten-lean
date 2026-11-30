@@ -2,7 +2,7 @@
 
 A scalar on the reference two-knot geometry supplies the datum. A curvature inequality for the physical adjoint supplies the zero-annihilator step of the minimum.
 
-The corrected proof walk reaches 174,822 declarations, uses the three standard axioms and excludes the spatial hDOM providers. Physical residual stability enters through fixed-radius uniqueness. The separate error-bound theorem is a further result.
+The corrected proof walk reaches 174,822 declarations, uses the three standard axioms and bypasses the named spatial hDOM providers. It uses the same charge-one estimates at the knots and obtains symmetry on the full adjoint domain by polarization. Physical residual stability enters through fixed-radius uniqueness. The separate error-bound theorem is a further result.
 
 **Partial theorem admission.** Review 4325 verified the existential and its error estimate. Review 4327 accepted the corrected path for both. The coordinator found the new provenance report still needs to be bound to the theorem review. The adjoint-curvature supplier remains partial (4324). The stability and uniqueness suppliers have corrected-path approval (4326).
 
@@ -262,30 +262,31 @@ flowchart LR
 
 `Input1Unconditional.core_lower_bound`
 
-Interior regularity feeds the first-order coercivity theorem. On each valid scalar datum it gives C₀ > 0 and the original unweighted lower bound on the static core.
+Interior regularity gives a smooth representative for a spatial kernel field. Its five projections vanish. The compact-error estimate, zero kernel and symmetry give the unweighted core bound. Lean also supplies the proved charge-two exclusion on [1/2, 3/2] to the kernel theorem. The even-six proof ignores this argument and the odd-six wrapper drops it.
 
 [Input 1 core lower bound](../lean/Input1UnconditionalCoercivity.lean) · [Minimum theorem and its assembly](../lean/KWCurvatureMinimum.lean) · [First-order lower bound consuming hReg](../lean/Input1FirstOrderComplete.lean)
 
 ```mermaid
 flowchart LR
-  n0["Test the integral eigen-equation"]
-  n1["Lift the local weak equation"]
-  n2["Supply interior regularity"]
-  n3["Force each candidate eigenvector to vanish"]
-  n4["Obtain the positive core bound"]
-  n0 --> n1
-  n0 --> n3
-  n1 --> n3
-  n2 --> n3
-  n2 --> n4
-  n3 --> n4
+  regular["Supply interior regularity"]
+  sectors["Show all five spatial kernel projections vanish"]
+  compact["Obtain the compact-error estimate"]
+  result["Combine zero kernel, compactness and symmetry"]
+  exclude["Prove the charge-two Taubes interval exclusion"]
+  regular --> sectors
+  sectors --> result
+  compact --> result
+  regular --> exclude
+  exclude -. passed as an argument .-> sectors
 ```
 
-- [Test the integral eigen-equation](../lean/Input1FirstOrderComplete.lean#L9-L12) · lines 9–12
-- [Lift the local weak equation](../lean/Input1FirstOrderComplete.lean#L12-L14) · lines 12–14
-- [Supply interior regularity](../lean/Input1UnconditionalCoercivity.lean#L12-L15) · lines 12–15
-- [Force each candidate eigenvector to vanish](../lean/Input1FirstOrderComplete.lean#L9-L14) · lines 9–14
-- [Obtain the positive core bound](../lean/Input1FirstOrderComplete.lean#L18-L22) · lines 18–22
+- [Supply interior regularity](../lean/Input1UnconditionalRegularity.lean#L13-L18) · lines 13–18
+- [Show all five spatial kernel projections vanish](../lean/KerRealSectorAssemblyStations174.lean#L45-L54) · lines 45–54
+- [Obtain the compact-error estimate](../lean/CoreTFromStepC3OnS705.lean#L42-L49) · lines 42–49
+- [Combine zero kernel, compactness and symmetry](../lean/Input1LowerBound.lean#L17-L22) · lines 17–22
+- [Prove the charge-two Taubes interval exclusion](../lean/Input1FirstOrderComplete.lean#L9-L14) · lines 9–14
+
+The dotted arrow records a Lean argument. The solid arrows trace the mathematical steps. [Even-six proof](../lean/KerRealEvenSixOriginal209.lean#L24) · [Odd-six wrapper](../lean/KerRealStationsWithoutOddSix1646.lean#L34)
 
 ## hReg · interior regularity
 

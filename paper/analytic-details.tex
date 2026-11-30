@@ -24,7 +24,12 @@ in $X$. For some $\rho\ge0$ and $K$ depending on the datum, one has
 To obtain the estimate, first choose the exterior threshold $R_{\rm ext}$
 and take $\rho=\max(R_{\rm ext},2a)$, where the roots are at $\pm a$. Localize the
 core field to the exterior, the two knot balls, ordinary boundary
-strips, and an interior region. The exterior and knot estimates bound
+strips, and an interior region. At infinity the two rescaled roots
+coalesce. On the reference family the limiting charge-two model has
+$P(z)=z^2$ and $u_\infty=\log(y(|z|^2+4y^2/3))$. Its spatial energy
+is bounded by $\sqrt{557}$ times the output norm. The direct manuscript
+derives this bound from 40 polynomial blocks and transfers it to the
+exterior by absorption. The exterior and knot estimates bound
 the localized energy by the localized operator norm. On an ordinary
 strip the estimate also retains a multiple of $\|J_\rho z\|_2$.
 On the interior piece $y>h/2$, split $H=P+V$ into its constant
@@ -62,12 +67,16 @@ representative equal almost everywhere to the localized field. Compatible
 representatives give interior regularity on $X$. This is the theorem
 called \emph{hReg}.
 
-The formal kernel interface also receives an angular bound and a spectral
-exclusion theorem. The even-six and odd-six projection suppliers accept
-both arguments. They are unused in the projection proofs, which proceed
-from interior regularity and the sector identities below. To see how the
-spectral exclusion itself is proved, consider a candidate eigenvector on the completed
-angular graph at any $\lambda\in[1/2,3/2]$. It gives an integral
+The formal kernel theorem also takes an angular bound and the corrected
+Taubes exclusion on $[1/2,3/2]$ for the charge-two angular operator.
+The earlier written argument uses this interval to obtain square
+integrability at infinity. In the released Lean proof the even-six
+sector theorem accepts both arguments and proves vanishing from the
+sector equations. The odd-six wrapper drops both arguments before
+invoking its vanishing theorem. The five projections below therefore
+give kernel vanishing independently of the interval exclusion.
+Lean separately proves the exclusion. A candidate eigenvector on the
+completed charge-two angular graph in this interval gives an integral
 eigen-equation and a local weak equation after lifting to the cone.
 The first-order recovery theorem uses hReg to obtain a smooth disk
 representative of this same angular class. On its homogeneous cone lift,
@@ -150,9 +159,12 @@ with $Au=iu$. Near the $j$th knot the release uses the precise condition
   \int_{\{0<R_j<\rho/2\}} |u|^2 R_j^{-1}\,\dd x\,\dd w\,\dd y<\infty .
   \label{eq:knot-mass}
 \end{equation}
-To obtain it, the angular graph on the physical hemisphere supplies the
-gap $\frac34\|z\|\le\|Bz\|$ on its represented core and a Hardy bound
-for the inverse-height norm. The gap is transported from the angular
+Here $B$ is the charge-one link operator multiplying $1/R_j$ in the
+polar radial expression at a single simple root. Its core consists of
+smooth angular fields on the upper hemisphere supported away from the
+equator and smooth through the pole. On this core the gap
+$\frac34\|z\|\le\|Bz\|$ and a Hardy bound control the angular field and
+its inverse-height norm. The gap is transported from the angular
 modes by graph density. Extend the Hardy bound to the closed angular
 graph, then shrink the physical knot radius until the radial multiplier
 has relative graph bound $1/8$. In polar coordinates the right side of
@@ -190,7 +202,8 @@ The curvature endpoint uses exactly this inequality, called
 \id{Acceleration}. Its proof is \id{KWAdjointCurvature.physical_acceleration}.
 The two source arguments use different right sides in the radial
 equation. On the direct route it is $iu$ for a deficiency vector.
-The curvature argument handles general $Au$.
+The curvature argument handles general $Au$. Both proofs use the
+charge-one gap and a radial mass bound at each knot.
 
 \subsection{The shared time argument}\label{sec:time}
 
@@ -287,7 +300,11 @@ Write $C_i=2C_0$ for the resulting weighted constant.
 
 For a sufficiently small bend $s$, let $e_s$ be its forcing, $Q_s$ the
 quadratic term and $G_s$ the inverse including the bent linear
-perturbation. The realized estimates give
+perturbation. The forcing bound uses cancellation of the leading poles
+in Fermi coordinates. The companion direct manuscript derives the
+thin-collar and cap estimates in its treatment of the bent fields.
+The quadratic estimate uses the four-dimensional $L^4$ energy
+embedding on each bracket factor. These estimates give
 \[
  \|e_s\|\le C_f\amp,\qquad
  \|Q_s(X,Y)\|\le K\|X\|\|Y\|,\qquad \|G_s\|\le 2C_i .
@@ -337,13 +354,16 @@ ordinary weight $-1+\nu$.
 \paragraph{Input 3 and the unscaled trace.}
 A quantity of order $y^{-1+\nu}$ disappears after multiplication by $y$
 but may diverge by itself. The tangential connection in O2 needs an
-unscaled limit. In the period-six slab let $V$ be a differentiable,
+unscaled limit. On a slab of height four and horizontal periods six,
+let $V$ be a differentiable,
 horizontally periodic field with continuous forcing $G$, integrable on
 the fundamental box. Use the localized equation and its Green mode
 formula. Suppose that around every $p$ of the height patch $\Gamma$
 there is a slab neighborhood of fixed radius contained in the box
-on which $G=0$. Let $V_T$ denote one component of the finite Fourier
-sum with the specified frequency window at truncation $T$. Its five
+on which $G=0$. For $T>0$ weight each mode $n\in\mathbb Z^3$ by
+$\prod_{j=1}^3\chi(n_j/T)$, where the smooth cutoff $\chi$ equals one
+on $[-1,1]$ and vanishes for $|n_j/T|\ge2$. Let $V_T$ denote one
+component of this finite Fourier sum. Its five
 rows $R_{T,0},\ldots,R_{T,4}$ consist of the value and four
 first-order multiplier rows. Write $S_T$ for the masked forcing in
 the normal equation. Separation puts every nonzero source contribution

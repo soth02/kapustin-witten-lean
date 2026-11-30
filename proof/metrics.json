@@ -1,0 +1,950 @@
+{
+  "schema_version": 1,
+  "tag": "v0.1.1",
+  "commit": "aabd3d2cf3aecb955798c1300217fb9755325789",
+  "lean_version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "scope": "Tagged Lean source. Compiled census covers lean/ plus the downstream example. Historical evidence scripts and release checks count only in the source census.",
+  "source": {
+    "lean": {
+      "files_and_lines": {
+        "blank_lines": 80784,
+        "code_lines": 759122,
+        "comment_only_lines": 30934,
+        "files": 5227,
+        "lines": 870840
+      },
+      "source_commands": {
+        "abbrev": 460,
+        "def": 10836,
+        "example": 22,
+        "inductive": 1,
+        "instance": 220,
+        "lemma": 224,
+        "structure": 49,
+        "theorem": 92173
+      },
+      "files_without_explicit_import": 1
+    },
+    "examples": {
+      "files_and_lines": {
+        "blank_lines": 5,
+        "code_lines": 21,
+        "comment_only_lines": 6,
+        "files": 1,
+        "lines": 32
+      },
+      "source_commands": {
+        "example": 1,
+        "theorem": 1
+      },
+      "files_without_explicit_import": 0
+    },
+    "checks": {
+      "files_and_lines": {
+        "blank_lines": 24,
+        "code_lines": 176,
+        "comment_only_lines": 5,
+        "files": 3,
+        "lines": 205
+      },
+      "source_commands": {
+        "abbrev": 1,
+        "def": 13,
+        "example": 2,
+        "structure": 2
+      },
+      "files_without_explicit_import": 0
+    },
+    "proof": {
+      "files_and_lines": {
+        "blank_lines": 15,
+        "code_lines": 184,
+        "comment_only_lines": 3,
+        "files": 6,
+        "lines": 202
+      },
+      "source_commands": {
+        "example": 1,
+        "theorem": 3
+      },
+      "files_without_explicit_import": 0
+    },
+    "all_tracked": {
+      "files_and_lines": {
+        "blank_lines": 80828,
+        "code_lines": 759503,
+        "comment_only_lines": 30948,
+        "files": 5237,
+        "lines": 871279
+      },
+      "source_commands": {
+        "abbrev": 461,
+        "def": 10849,
+        "example": 26,
+        "inductive": 1,
+        "instance": 220,
+        "lemma": 224,
+        "structure": 51,
+        "theorem": 92177
+      },
+      "files_without_explicit_import": 1
+    }
+  },
+  "proofs": {
+    "library_and_example_source_occurrences": 92398,
+    "named_source_occurrences_by_keyword": {
+      "theorem": 92174,
+      "lemma": 224
+    },
+    "theorem_names_occurring_in_multiple_modules": {
+      "KWHN678.newtonPotentialProp": [
+        [
+          "lean/HistoricalNewtonMain678.lean",
+          12,
+          "theorem"
+        ],
+        [
+          "lean/MainHN678.lean",
+          12,
+          "theorem"
+        ]
+      ],
+      "KWP7Ball685.p7Ball_r1": [
+        [
+          "lean/Main685.lean",
+          9,
+          "theorem"
+        ],
+        [
+          "lean/Main685J.lean",
+          9,
+          "theorem"
+        ]
+      ]
+    },
+    "unique_authored_names": {
+      "distinct": 92396,
+      "standard_axioms_only_or_axiom_free": 92324,
+      "axiom_free": 1584,
+      "transitive_sorryAx": 72,
+      "transitive_other_axioms_or_unresolved": 0
+    },
+    "authored_theorems_with_sorryAx_directly_referenced": 54,
+    "authored_theorems_with_sorryAx_only_indirectly": 18,
+    "project_modules_with_direct_source_admission": {
+      "CPhysZeroEncodedBlock0Matching180": 16,
+      "CPhysZeroEncodedBlock7Matching180": 1,
+      "KerRealSeamBPortContract1183": 11,
+      "MWLitSpModeContract784": 26
+    },
+    "distinct_compiled_theorem_names_including_generated": {
+      "distinct": 140487,
+      "standard_axioms_only_or_axiom_free": 140415,
+      "axiom_free": 8395,
+      "transitive_sorryAx": 72,
+      "transitive_other_axioms_or_unresolved": 0
+    },
+    "compiled_project_declaration_entries_by_kind": {
+      "definition": 117520,
+      "theorem": 142005,
+      "inductive": 50,
+      "axiom": 140,
+      "constructor": 53,
+      "recursor": 50
+    },
+    "distinct_compiled_project_declaration_names": 258300,
+    "axioms_reachable_from_any_compiled_project_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "unresolved_dependencies_of_compiled_project_theorems": [],
+    "admission_dependent_authored_declarations": [
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_0_0",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 477
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_0_1",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 498
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_0_2",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 519
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_0_3",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 540
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_1_0",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 561
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_1_1",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 582
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_1_2",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 603
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_1_3",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 624
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_2_0",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 645
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_2_1",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 666
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_2_2",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 687
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_2_3",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 708
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_3_0",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 729
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_3_1",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 750
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_3_2",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 771
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eC_3_3",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 792
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_0_0",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 474
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_0_1",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 495
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_0_2",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 516
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_0_3",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 537
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_1_0",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 558
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_1_1",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 579
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_1_2",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 600
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_1_3",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 621
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_2_0",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 642
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_2_1",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 663
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_2_2",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 684
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_2_3",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 705
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_3_0",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 726
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_3_1",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 747
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_3_2",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 768
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.eCres_3_3",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 789
+      },
+      {
+        "name": "CPhysZeroEncodedBlock0Matching180.literal_encoded_zero_block_0",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock0Matching180.lean",
+        "line": 860
+      },
+      {
+        "name": "CPhysZeroEncodedBlock7Matching180.literal_encoded_zero_block_7",
+        "dependency": "indirect",
+        "path": "lean/CPhysZeroEncodedBlock7Matching180.lean",
+        "line": 641
+      },
+      {
+        "name": "CPhysZeroEncodedBlock7Matching180.regionC",
+        "dependency": "direct",
+        "path": "lean/CPhysZeroEncodedBlock7Matching180.lean",
+        "line": 618
+      },
+      {
+        "name": "KerRealSeamBPort1183.U0",
+        "dependency": "direct",
+        "path": "lean/KerRealSeamBPortContract1183.lean",
+        "line": 184
+      },
+      {
+        "name": "KerRealSeamBPort1183.U1a",
+        "dependency": "direct",
+        "path": "lean/KerRealSeamBPortContract1183.lean",
+        "line": 185
+      },
+      {
+        "name": "KerRealSeamBPort1183.U1b",
+        "dependency": "direct",
+        "path": "lean/KerRealSeamBPortContract1183.lean",
+        "line": 186
+      },
+      {
+        "name": "KerRealSeamBPort1183.U1c",
+        "dependency": "direct",
+        "path": "lean/KerRealSeamBPortContract1183.lean",
+        "line": 187
+      },
+      {
+        "name": "KerRealSeamBPort1183.U1d",
+        "dependency": "direct",
+        "path": "lean/KerRealSeamBPortContract1183.lean",
+        "line": 188
+      },
+      {
+        "name": "KerRealSeamBPort1183.U1e",
+        "dependency": "direct",
+        "path": "lean/KerRealSeamBPortContract1183.lean",
+        "line": 189
+      },
+      {
+        "name": "KerRealSeamBPort1183.U2",
+        "dependency": "direct",
+        "path": "lean/KerRealSeamBPortContract1183.lean",
+        "line": 190
+      },
+      {
+        "name": "KerRealSeamBPort1183.U3",
+        "dependency": "direct",
+        "path": "lean/KerRealSeamBPortContract1183.lean",
+        "line": 191
+      },
+      {
+        "name": "KerRealSeamBPort1183.U4a",
+        "dependency": "direct",
+        "path": "lean/KerRealSeamBPortContract1183.lean",
+        "line": 192
+      },
+      {
+        "name": "KerRealSeamBPort1183.U4b",
+        "dependency": "direct",
+        "path": "lean/KerRealSeamBPortContract1183.lean",
+        "line": 193
+      },
+      {
+        "name": "KerRealSeamBPort1183.U5",
+        "dependency": "direct",
+        "path": "lean/KerRealSeamBPortContract1183.lean",
+        "line": 194
+      },
+      {
+        "name": "MWLitSpModeContract784.boundaryEval_bijective",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 222
+      },
+      {
+        "name": "MWLitSpModeContract784.boundaryEval_injective",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 221
+      },
+      {
+        "name": "MWLitSpModeContract784.extend_to_slab_and_holder",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 180
+      },
+      {
+        "name": "MWLitSpModeContract784.finrank_ePlusSpace_nonzero",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 151
+      },
+      {
+        "name": "MWLitSpModeContract784.finrank_ePlusSpace_zero",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 150
+      },
+      {
+        "name": "MWLitSpModeContract784.finrank_germSpace",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 153
+      },
+      {
+        "name": "MWLitSpModeContract784.finrank_germSpace_nonzero",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 156
+      },
+      {
+        "name": "MWLitSpModeContract784.finrank_germSpace_zero",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 155
+      },
+      {
+        "name": "MWLitSpModeContract784.germSpace_finiteDimensional",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 149
+      },
+      {
+        "name": "MWLitSpModeContract784.germ_tendsto_zero_at_zero",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 158
+      },
+      {
+        "name": "MWLitSpModeContract784.hMODE",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 276
+      },
+      {
+        "name": "MWLitSpModeContract784.halfLine_existsUnique",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 128
+      },
+      {
+        "name": "MWLitSpModeContract784.hasDerivAt_modeEnergy_homogeneous",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 201
+      },
+      {
+        "name": "MWLitSpModeContract784.homogeneous_mode_unique_of_trace",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 207
+      },
+      {
+        "name": "MWLitSpModeContract784.mem_germSpace_iff",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 147
+      },
+      {
+        "name": "MWLitSpModeContract784.modeEnergy_deriv_ge_norm_sq",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 205
+      },
+      {
+        "name": "MWLitSpModeContract784.mode_injective_lphysPer",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 232
+      },
+      {
+        "name": "MWLitSpModeContract784.mode_lift_rhoBound",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 92
+      },
+      {
+        "name": "MWLitSpModeContract784.mode_ode_iff_lphys_slab",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 98
+      },
+      {
+        "name": "MWLitSpModeContract784.mode_solvable",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 224
+      },
+      {
+        "name": "MWLitSpModeContract784.pi_comm_fprime",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 258
+      },
+      {
+        "name": "MWLitSpModeContract784.vplusGerm_mem",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 173
+      },
+      {
+        "name": "MWLitSpModeContract784.vplusGerm_trace_ne_zero",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 210
+      },
+      {
+        "name": "MWLitSpModeContract784.vplusLinear_not_mem",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 174
+      },
+      {
+        "name": "MWLitSpModeContract784.vplusSineGerm_not_mem",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 175
+      },
+      {
+        "name": "MWLitSpModeContract784.xprime_of_mode_profile",
+        "dependency": "direct",
+        "path": "lean/MWLitSpModeContract784.lean",
+        "line": 188
+      }
+    ],
+    "authored_axiom_or_constant_commands": 0
+  },
+  "imports": {
+    "pinned_historical_modules": {
+      "project": 5225,
+      "upstream": 2620,
+      "toolchain": 1272
+    },
+    "library_and_example_modules": 5228,
+    "no_explicit_import": [
+      "lean/B557Fun.lean"
+    ],
+    "modules_without_transitive_upstream_import": [
+      "B016Fun",
+      "B074Fun",
+      "B557Fun",
+      "C016g0",
+      "C016g1",
+      "C016g2",
+      "C016g3",
+      "C016g4",
+      "C016g5",
+      "C016g6",
+      "C016g7",
+      "C074n2g0",
+      "C074n2g1",
+      "C074n2g2",
+      "C074n2g3",
+      "C074n2g4",
+      "C074n2g5",
+      "C074n2g6",
+      "C074n2g7",
+      "C074n3g0",
+      "C074n3g1",
+      "C074n3g2",
+      "C074n3g3",
+      "C074n3g4",
+      "C074n3g5",
+      "C074n3g6",
+      "C074n3g7",
+      "C557g0i0",
+      "C557g0i1",
+      "C557g0i2",
+      "C557g0i3",
+      "C557g1i0",
+      "C557g1i1",
+      "C557g1i2",
+      "C557g1i3",
+      "C557g2i0",
+      "C557g2i1",
+      "C557g2i2",
+      "C557g2i3",
+      "C557g3i0",
+      "C557g3i1",
+      "C557g3i2",
+      "C557g3i3",
+      "C557g4i0",
+      "C557g5i0",
+      "C557g6i0",
+      "C557g7i0",
+      "CPhysZeroCertificateBlock7Part0600",
+      "CPhysZeroCertificateBlock7Part1600",
+      "CPhysZeroCertificateBlock7Part2600",
+      "CPhysZeroConversionBlock0600Group0",
+      "CPhysZeroConversionBlock0600Group1",
+      "CPhysZeroConversionBlock0600Group2",
+      "CPhysZeroConversionBlock2600",
+      "CPhysZeroPSDBlock0600Group0",
+      "CPhysZeroPSDBlock0600Group1",
+      "CPhysZeroPSDBlock0600Group2",
+      "CPhysZeroPSDBlock2600",
+      "D016Q",
+      "D016g0",
+      "D016g1",
+      "D016g2",
+      "D016g3",
+      "D016g4",
+      "D016g5",
+      "D016g6",
+      "D016g7",
+      "D074n2g0",
+      "D074n2g1",
+      "D074n2g2",
+      "D074n2g3",
+      "D074n2g4",
+      "D074n2g5",
+      "D074n2g6",
+      "D074n2g7",
+      "D074n3g0",
+      "D074n3g1",
+      "D074n3g2",
+      "D074n3g3",
+      "D074n3g4",
+      "D074n3g5",
+      "D074n3g6",
+      "D074n3g7",
+      "D557g0P",
+      "D557g0i0",
+      "D557g0i1",
+      "D557g0i2",
+      "D557g0i3",
+      "D557g1P",
+      "D557g1i0",
+      "D557g1i1",
+      "D557g1i2",
+      "D557g1i3",
+      "D557g2P",
+      "D557g2i0",
+      "D557g2i1",
+      "D557g2i2",
+      "D557g2i3",
+      "D557g3P",
+      "D557g3i0",
+      "D557g3i1",
+      "D557g3i2",
+      "D557g3i3",
+      "D557g4P",
+      "D557g4i0",
+      "D557g5P",
+      "D557g5i0",
+      "D557g6P",
+      "D557g6i0",
+      "D557g7P",
+      "D557g7i0",
+      "DZBg0P",
+      "DZBg0h0",
+      "DZBg0h1",
+      "DZBg0h2",
+      "DZBg1P",
+      "DZBg1h0",
+      "DZBg2P",
+      "DZBg2h0",
+      "DZBg3P",
+      "DZBg3h0",
+      "DZBg3h1",
+      "DZBg3h2",
+      "DZBg4P",
+      "DZBg4h0",
+      "DZBg5P",
+      "DZBg5h0",
+      "DZBg5h1",
+      "DZBg5h2",
+      "DZBg6P",
+      "DZBg6h0",
+      "DZBg7P",
+      "DZBg7h0",
+      "DZBg7h1",
+      "DZBg7h2",
+      "S016g0",
+      "S016g1",
+      "S016g2",
+      "S016g3",
+      "S016g4",
+      "S016g5",
+      "S016g6",
+      "S016g7",
+      "S074n2g0",
+      "S074n2g1",
+      "S074n2g2",
+      "S074n2g3",
+      "S074n2g4",
+      "S074n2g5",
+      "S074n2g6",
+      "S074n2g7",
+      "S074n3g0",
+      "S074n3g1",
+      "S074n3g2",
+      "S074n3g3",
+      "S074n3g4",
+      "S074n3g5",
+      "S074n3g6",
+      "S074n3g7",
+      "S557g0i0",
+      "S557g0i1",
+      "S557g0i2",
+      "S557g0i3",
+      "S557g1i0",
+      "S557g1i1",
+      "S557g1i2",
+      "S557g1i3",
+      "S557g2i0",
+      "S557g2i1",
+      "S557g2i2",
+      "S557g2i3",
+      "S557g3i0",
+      "S557g3i1",
+      "S557g3i2",
+      "S557g3i3",
+      "S557g4i0",
+      "S557g5i0",
+      "S557g6i0",
+      "S557g7i0",
+      "SPhysZeroCertificateBlock7Part0600",
+      "SPhysZeroCertificateBlock7Part1600",
+      "SPhysZeroCertificateBlock7Part2600"
+    ],
+    "modules_without_direct_upstream_import": 4128,
+    "modules_without_direct_project_import": 194,
+    "mathlib_pin": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "entry_points": {
+      "KWSeed": {
+        "reachable_modules_including_root": {
+          "toolchain": 1272,
+          "upstream": 2367,
+          "project": 18
+        },
+        "direct_explicit_imports": [
+          "AdmissibleDataFixture"
+        ]
+      },
+      "KWExistentialMinimum": {
+        "reachable_modules_including_root": {
+          "upstream": 2620,
+          "project": 5214,
+          "toolchain": 1272
+        },
+        "direct_explicit_imports": [
+          "KWExistentialReference",
+          "KWThreeInputsUnconditional"
+        ]
+      },
+      "KWReferenceCurvatureGoal": {
+        "reachable_modules_including_root": {
+          "upstream": 2620,
+          "project": 5224,
+          "toolchain": 1272
+        },
+        "direct_explicit_imports": [
+          "KWExistentialReference",
+          "KWCurvatureMinimum"
+        ]
+      },
+      "KWTwoStrandReference": {
+        "reachable_modules_including_root": {
+          "upstream": 2620,
+          "project": 5225,
+          "toolchain": 1272
+        },
+        "direct_explicit_imports": [
+          "KWReferenceCurvatureGoal"
+        ]
+      },
+      "OneStrandBend": {
+        "reachable_modules_including_root": {
+          "upstream": 2620,
+          "project": 5226,
+          "toolchain": 1272
+        },
+        "direct_explicit_imports": [
+          "KWTwoStrandReference"
+        ]
+      }
+    },
+    "distinct_authored_theorem_names_in_modules_without_upstream_import": 193,
+    "distinct_authored_theorem_names_in_files_without_explicit_import": 1
+  },
+  "public_endpoints": {
+    "KWExistentialSource.exists_valid_scalar_minimum_kw_target": {
+      "authored_project_theorem_or_lemma_names": 76448,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target": {
+      "authored_project_theorem_or_lemma_names": 76373,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KWReferenceCurvature.reference_with_error": {
+      "authored_project_theorem_or_lemma_names": 76375,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KWTwoStrandReference.reference_minimum": {
+      "authored_project_theorem_or_lemma_names": 76377,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KWTwoStrandReference.one_strand_reference": {
+      "authored_project_theorem_or_lemma_names": 76378,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KWTwoStrandReference.genuinely_bent": {
+      "authored_project_theorem_or_lemma_names": 76379,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KWScaffold.one_strand_bend": {
+      "authored_project_theorem_or_lemma_names": 76379,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "minimum_route_overlap_authored_names": {
+    "common": 76348,
+    "direct_only": 100,
+    "curvature_only": 25,
+    "union": 76473
+  },
+  "validation_record": {
+    "source": "proof/validation.json",
+    "historical_modules_built_from_source": 5225,
+    "historical_modules_failed": 0,
+    "historical_projects_imported_as_prebuilt_objects_in_source_build": 0,
+    "upstream_objects_used_in_source_build": 2620,
+    "historical_kernel_replay_roots": [
+      "KWExistentialSource.exists_valid_scalar_minimum_kw_target",
+      "KWReferenceCurvature.exists_valid_scalar_minimum_kw_target",
+      "KWReferenceCurvature.reference_with_error"
+    ],
+    "kernel_replay_distinct_names": 174977,
+    "kernel_replay_kernel_submissions": 173713,
+    "trust_level": 0
+  },
+  "method": {
+    "lines": "Physical lines of tagged UTF-8 .lean files. Blank lines have only whitespace. Code-bearing lines include mixed code/comment lines. Comment-only lines contain non-whitespace but no Lean code. Nested block comments and strings are recognized.",
+    "source_declarations": "Counts theorem and lemma command occurrences outside comments and strings. Counts named declarations in lean/ and examples/ by matching the source line, identifier, module and compiled theorem entry. Anonymous examples are separate.",
+    "proof_dependencies": "Starts at each stored project theorem, including generated theorem declarations, and follows the same kernel constant, type, body and inductive-constructor links as Lean 4.19 collectAxioms. Groups use unique fully qualified names. Direct means the stored declaration references sorryAx itself. Indirect means only a transitive dependency references it.",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "native_crosscheck": {
+      "axiom_free_group_size": 1584,
+      "all_standard_or_free_group_size": 92324,
+      "individually_confirmed_sorryAx_dependents": 72,
+      "result": "passed using native Lean CollectAxioms"
+    },
+    "routes": "Endpoint counts include the root itself and count each source-declared project theorem/lemma name once, irrespective of repeated references. Generated declarations and upstream theorems are traversed but do not contribute to that count.",
+    "imports": "Physical import headers are counted separately from transitive module dependencies in the pinned import inventory. A Lean file without an explicit import normally imports Init implicitly."
+  }
+}

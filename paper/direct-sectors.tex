@@ -1,0 +1,142 @@
+\subsection{Equations of the five null sectors}\label{sec:sectors}
+Here are the primitive and integrability calculations used in the
+nullspace argument. Denote the spatial field components by $a_{ik}$
+and $b_{ik}$, for the correction to the connection and Higgs field,
+respectively. Index $i$ runs through $t,x,w,y$ (numbered from zero)
+and $k$ is the internal index. In listing orthogonal coordinates a
+paired sum or difference denotes the sum or difference divided by
+$\sqrt2$. The five bases, in order, are
+\[
+\begin{array}{c|l}
+0 & a_{0k},\,b_{3k}\quad (0\le k\le2)\\
+1 & (b_{11}-b_{22}),\ (b_{12}+b_{21})\\
+2 & a_{10},a_{20},a_{30},b_{00},(b_{11}+b_{22}),(b_{12}-b_{21})\\
+3 & (a_{11}-a_{22}),(a_{12}+a_{21}),(a_{31}+b_{02}),(a_{32}-b_{01})\\
+4 & b_{10},b_{20},(a_{11}+a_{22}),(a_{12}-a_{21}),(b_{01}+a_{32}),(b_{02}-a_{31}).
+\end{array}
+\]
+These are orthonormal combinations of the standard coordinate vectors.
+The projected equations below are obtained by substituting each row of
+this table into the linearization of \eqref{eq:kw} with the gauge row.
+In sector zero the corresponding rows of $H^2$ have covariant square
+$-\sum D_i^2+\sum_{i<3}\operatorname{ad}(\Phi_i)^*
+\operatorname{ad}(\Phi_i)$. For $Hz=0$, multiply that equation by
+$\chi^2 z_0$ and integrate. Completing the gradient square gives
+$\|\nabla_A(\chi z_0)\|_2^2+\sum\|[\Phi_i,\chi z_0]\|_2^2
+=\||d\chi|z_0\|_2^2$. Take cutoffs outside $y<\epsilon$ and
+$|q|>2L$ equal to one for $y\ge2\epsilon$ and $|q|\le L$.
+On both transition sets $|d\chi|\le C/y$. Absolute continuity of the
+inverse-height integral sends the right side to zero. Thus $z_0$ is
+covariantly constant. Its norm is constant and the inverse-height bound
+forces that constant to vanish. Orthogonality of the other four
+\emph{outputs}, verified by the component rotations, now isolates their
+equations. Sector one has height equation
+$\partial_y(e^{-u}z_1)=0$. Since $e^u/y\ge R_0R_1\ge y^2$,
+any nonzero constant along a vertical fiber would violate its
+inverse-height integral at infinity. Fubini and continuity give $z_1=0$.
+
+\paragraph{The even six components.}
+Write them in the order of the table as $(A,B,C,D,f,k)$. Define
+$\phi=R+iI=\int_0^y(D+iC)(z,s)\dd s$. The derivatives $D,C$
+have finite inverse-height norm. For almost every horizontal point
+Cauchy--Schwarz bounds the integral by $y^{3/2}/\sqrt3$ times
+$(\int_0^y |D+iC|^2/s^2\dd s)^{1/2}$. The integrated height rows give
+\[
+ D=R_y,\quad C=I_y,\quad A=R_w+I_x,\quad B=-R_x+I_w,\qquad
+ f+ik=-\sqrt2\,e^{-u}P\phi .
+\]
+Indeed the differences of the horizontal identities have zero height
+derivative. The remaining height rows state that
+$e^u(f+ik)/\sqrt2+P\phi$ has zero height derivative. Their constants
+vanish by the bottom trace in horizontal distributions. To see the
+trace, each original component on a compact horizontal set is Cauchy
+in $L^2$ as $y\downarrow0$ by its $L^2$ vertical derivative, and a
+nonzero limit would violate its inverse-height bound. Also $e^u=O_K(y)$
+there. The two remaining rows read
+$(-\Delta+2|P|^2e^{-2u})\phi=0$. Local regularity gives smoothness.
+In particular $\Delta|\phi|^2\ge0$. Moreover
+\[
+ \|\phi/y^2\|_2\le
+ \int_0^1 t\|(D+iC)(\,\cdot,ty)/(ty)\|_2\dd t
+ \le\tfrac23\|(D+iC)/y\|_2 .
+\]
+Lemma~\ref{lem:liouville} gives $\phi=0$, hence all six components vanish.
+
+\paragraph{One identity for the two odd sectors.}
+Put $\partial_\pm=\partial_x\pm i\partial_w$. Suppose a complex primitive
+$m$ satisfies
+\[
+ \partial_+(e^{2a}\partial_-m)+\partial_y(e^{2a}m_y)=e^{2a}V m .
+\]
+For $\zeta=e^a m$, introduce the unitary derivatives
+$\mathcal D=(\partial_x+i a_w,\partial_w-i a_x,\partial_y)$.
+Expansion, using $a_{xw}=a_{wx}$, yields
+\[
+ \sum\mathcal D_j^2\zeta=(\Delta a+a_y^2+V)\zeta,\qquad
+ \tfrac12\Delta|\zeta|^2
+ =\sum|\mathcal D_j\zeta|^2+(\Delta a+a_y^2+V)|\zeta|^2 .
+\]
+For sector three take its coordinates $(d_1,d_2,e_1,e_2)$ and set
+$m=\int_0^y e^u(e_1-i e_2)\dd s$. Two height rows give
+$d_1-i d_2=e^{-u}\partial_-m$. The integration constants vanish by
+the same bottom test as above. The divergence and curl rows give the
+displayed equation with $a=-u$, $V=0$. As
+$e^{u(z,s)-u(z,y)}\le(4/3)s/y$ for $s\le y$ by the barriers,
+\[
+ |e^{-u}m|/y^2 \le (4/3)\int_0^1 t^2
+             |(e_1-i e_2)(z,ty)|/(ty)\dd t .
+\]
+This is in $L^2$ since the dilation costs $t^{-1/2}$.
+Also $\Delta(-u)=|P|^2e^{-2u}\ge0$. The vanishing lemma gives
+$m=0$, and its reconstructed components all vanish.
+
+In sector four denote the three pairs by $B=B_1+iB_2$,
+$(c_1,c_2)$, and $(k_1,k_2)$. Set $c=c_2-i c_1$, $k=k_1+i k_2$.
+Off the roots put $m=B/(\sqrt2\,\overline P)$. The vertical and horizontal
+rows give $m_y=e^{-u}k$, $\partial_-m=e^{-u}c$, and the two remaining
+divergence rows give the same scalar identity with $a=u$,
+$V=2|P|^2e^{-2u}$. In particular
+$\Delta a+V=|P|^2e^{-2u}\ge0$. We justify both the extension and
+the integrability needed to use this calculation through the two
+root lines.
+
+The equations $B_y=\sqrt2\,\overline P e^{-u}k$ and
+$\partial_- B=\sqrt2\,\overline P e^{-u}c$ extend by smoothness.
+Thus $B(a_j,y)$ is constant in $y$. Apply the planar Cauchy--Pompeiu
+formula (in the conjugate variable) to $B$ times a cutoff of the disk
+$|z-a_j|<y$ equal to one on its half-disk and with derivative bounded
+by $C/y$. In the integral the linear factor of $\overline P$ cancels
+the Cauchy denominator. The remaining coefficient is bounded by
+$C/y^2$ since $e^u\ge y R_0R_1$, $R_j\ge y$ and
+$r_{1-j}\le R_{1-j}$. The cutoff derivative term has the same bound
+on its annulus. Cauchy--Schwarz gives
+\[
+ |B(a_j,y)|^2\le C y^{-2}\int_{|z-a_j|<y}(|B|^2+|c|^2)\dd x\dd w .
+\]
+Integration in $y$ makes the constant on the left square integrable on
+the entire half-line, hence zero. Since $B$ is smooth and vanishes on
+the line, $m$ is locally bounded through it. Integrating the first-order
+relations outside a tube of radius $\epsilon$ and letting $\epsilon$
+decrease to zero leaves no boundary distribution because the surface area is
+$O(\epsilon)$ on compact height intervals and $m$ is bounded.
+Thus $\partial_-m$ and $m_y$ are smooth distributions across the line.
+Applying $\partial_+$ and $\partial_y$ gives a smooth Laplacian, hence
+a smooth extension of $m$ there.
+
+On $\min r_j\ge y$ the algebraic formula for $m$ gives
+$|e^u m|/y^2\le C|B|/y$. On $\min r_j<y$ and $s\ge y$ the barriers
+give $e^{u(z,y)-u(z,s)}\le C(y/s)^2$, because the nearer distance
+$R_j(z,y)$ is at most $\sqrt2 y$ and $R_j(z,s)\ge s$. At almost every
+horizontal point away from the roots there are heights tending to infinity
+at which $B\to0$ because the three-dimensional core Sobolev inequality gives
+$B\in L^6(X)$. Integrating the $m_y$ equation to these heights yields
+\[
+          |e^{u(z,y)}m(z,y)|/y^2
+          \le C\int_y^\infty |k(z,s)|/s^2\dd s .
+\]
+The operator $g\mapsto\int_y^\infty g(s)\dd s/s$ has $L^2(dy)$
+norm at most two, by substituting $s=ty$ and integrating $t^{-3/2}$
+on $[1,\infty)$. Apply this to $g=|k|/s$. Together the two regions
+give $e^u m/y^2\in L^2$. The magnetic identity and
+Lemma~\ref{lem:liouville} give $m=0$. The quotient and derivative
+identities give $B=c=k=0$, completing the nullspace argument.

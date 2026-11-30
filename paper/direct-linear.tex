@@ -1,0 +1,120 @@
+\section{Coercivity on the physical energy space}\label{sec:linear}
+Let $D$ be the linearization of the seven KW rows together with the
+background gauge row at the straight solution. The time coefficient is
+an isometry between the input and output fibers. In its inverse output
+coordinates,
+\[
+                         D=\partial_t+H,
+\]
+where $H$ is the spatial first-order operator on 24 real components,
+symmetric on smooth compact interior fields for the spatial $L^2$ inner
+product. Its leading coefficients are constant Clifford matrices. Denote
+by $\calE_3$ the completion of the spatial core in
+$\norm{z}_3^2=\norm{\nabla z}_2^2+\norm{z/y}_2^2$.
+
+\paragraph{Local estimates used for $H$.}
+The regional comparison in \src{StepC3SeamAppCoherent690} uses the
+exterior model of total charge two, a charge-one model at each root,
+and the ordinary Nahm pole model on the remainder of the boundary.
+Here are the forms of the estimates used in the gluing. Outside a
+fixed large ball the energy of a supported test is bounded by
+$K\|Hz\|_2$. The same estimate holds for tests supported in either of
+two sufficiently small knot half-balls. Ordinary strips in the bounded
+region permit $K(\|Hz\|_2+\|z\|_2)$. These are operator estimates on
+the actual static background. Their model comparisons proceed by writing
+$H=H_{\mathrm m}+V_{\mathrm{err}}$. Wherever
+$|yV_{\mathrm{err}}|\le\eta$, a model bound
+$\|z\|_3\le K_{\mathrm m}\|H_{\mathrm m}z\|_2$ absorbs the error for
+$\eta K_{\mathrm m}<1$. A bounded part of $V_{\mathrm{err}}$ contributes
+only an $L^2$ remainder. Lemma~\ref{lem:jets} controls the coefficient
+error close to either simple root and in a thin ordinary collar. The
+exterior estimate uses its own comparison at infinity. The regional
+operators and the written-source boundary are specified in
+Section~\ref{sec:sources}.
+
+\begin{lemma}[Compact remainder]\label{lem:compact}
+There are $K,R>0$ such that on $\calE_3$
+\[
+                 \|z\|_3\le K(\|Hz\|_2+\|z\|_{L^2(X\cap B_R)}).
+\]
+Restriction to $X\cap B_R$ is compact in this estimate.
+\end{lemma}
+\begin{proof}
+Use a smooth partition on the exterior, the two balls, finitely many
+ordinary strips, and the remaining compact cap. Arrange that the cutoff
+derivatives are bounded and supported in $B_R$. In the cap $y\ge h>0$
+and the zeroth-order coefficient is bounded. The constant symbol identity
+$\|\sigma(\xi)v\|=|\xi|\,\|v\|$ gives $\|\nabla z\|_2=\|H_{\rm prin}z\|_2$
+by Plancherel. $h^{-1}\|z\|_2$ controls the remaining energy term.
+In each local estimate $[H,\chi]z=\sigma(d\chi)z$. Sum and use
+$\sum\chi=1$ to give the asserted core estimate. The realized gradient
+and inverse-height slots provide its continuous extension, using the
+bound of $H$ by the spatial energy. On $X\cap B_{2R}$ one has
+$\|z\|_2\le2R\|z/y\|_2$. An interior core field extends by zero across
+the plane. Multiplication by a cutoff equal to one on $B_R$ now gives
+a bounded map of the completion to $H^1(B_{2R})$. Rellich compactness
+proves the last assertion.
+\end{proof}
+
+\begin{lemma}[A half-space vanishing argument]\label{lem:liouville}
+If $h\ge0$ is $C^2$ and subharmonic on $X$ and
+$\int_X h/y^4<\infty$, then $h=0$.
+\end{lemma}
+\begin{proof}
+Write $T(a)=\int_{\{y\ge a\}}h/y^4$ and $c_*=243/(8\pi)$. The
+subharmonic ball mean inequality, with ball radius $y/2$, gives
+$h(x,w,y)\le c_* y T(y/2)$. Indeed the height in the ball lies
+between $y/2$ and $3y/2$. Thus $h$ extends continuously by zero on the
+floor and is bounded on every strip $0\le y\le Y$. On the ceiling,
+$h\le c_*Y T(Y/2)$. Comparison with the harmonic function
+$u_Y=c_* y T(Y/2)$ gives $h\le u_Y$ on the strip. To justify comparison
+on an unbounded strip, add to $u_Y$ the positive harmonic function
+\[
+ \epsilon\{\cosh(x/Y)+\cosh(w/Y)\}\cos((y-Y/2)/Y).
+\]
+For fixed $\epsilon,Y>0$ it dominates the bounded excess on the sides
+of sufficiently large squares. Apply the maximum principle there and
+then send $\epsilon$ to zero. Finally fix the evaluation point and
+send $Y$ to infinity. Integrability gives $T(Y/2)\to0$.
+\end{proof}
+
+\paragraph{The nullspace.}
+If $Hz=0$ in the energy completion, the realized field has a smooth
+representative in the interior. Indeed a cutoff of a distributional
+solution has a constant-principal-part equation with locally smooth
+coefficients. The Fourier symbol estimate above gives an $H^1$ gain for
+a localized $L^2$ right side, using $(1+|\xi|^2)^{1/2}$ to include low
+frequencies. Commuting derivatives and nesting cutoffs gives $H^m$ for
+each $m$ and hence smoothness. The finite-energy projection calculation
+for this representative has five sectors. The first vanishes by its
+cutoff energy identity. For the four remaining projections $z_j$ the
+output norm splits as $|Hz|^2=\sum_{j=1}^4|Hz_j|^2$, so each
+projected equation holds. The two-component even sector is excluded by
+its vertical equation and the finite inverse-height norm. The even
+six-component sector reconstructs from a two-component primitive
+$\phi$. The projected equation makes $|\phi|^2$ subharmonic and gives
+$\int |\phi|^2/y^4<\infty$. The odd four-component sector has the same
+two inequalities for the squared norm of its conjugated primitive.
+Lemma~\ref{lem:liouville} forces both primitives to vanish.
+In the odd six-component sector one first extends a quotient across
+the two vertical root lines. The extension $m$ satisfies the magnetic
+subharmonic inequality for $|e^{u}m|^2$ with finite integral against
+$y^{-4}$. A further use of
+Lemma~\ref{lem:liouville} gives $m=0$, and the reconstruction relations
+kill the three remaining coefficient families. The projective identities,
+extensions and weighted integrability used in this paragraph are the
+specialized sector results listed in Section~\ref{sec:sources}.
+A zero realized field has zero distributional gradients and zero
+inverse-height slot. The completion therefore has trivial kernel.
+
+If the compact remainder could not be dropped, we could take
+$\|z_n\|_3=1$, $\|Hz_n\|_2\to0$. Compactness gives a subsequence Cauchy
+in $L^2(X\cap B_R)$. Lemma~\ref{lem:compact} on differences makes it
+Cauchy in $\calE_3$. The limit has unit norm and zero image, a
+contradiction. Thus $\|z\|_3\le c_0\|Hz\|_2$. Spatial symmetry gives
+$2\operatorname{Re}(\partial_t v,Hv)=\partial_t(v,Hv)$ in the spatial
+inner product. Integrate in time for a spacetime core test to obtain
+\begin{equation}\label{eq:core}
+ \|Dv\|_2^2=\|\partial_t v\|_2^2+\|Hv\|_2^2,\qquad
+ E(v)\le C_0\|Dv\|_2,\quad C_0=\max(1,c_0).
+\end{equation}
