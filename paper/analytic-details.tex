@@ -504,16 +504,15 @@ and $\rho_b$. Set
 Then $C\rho_0\le r_0$, including when $C=0$. For each $\amp<\rho_0$
 the weak construction gives valid geometry and $X$. The regularity
 proof gives a good correction $v$ for that $X$, and the corresponding
-uniqueness theorem compares all physical competitors. These are exactly
-the conclusions of Theorem~\ref{th:main}. In particular $v$ lies in the
-competitor ball by Proposition~\ref{prop:ball}.
+uniqueness theorem compares all physical competitors. The energy budget
+puts $v$ in the competitor ball by Proposition~\ref{prop:ball}.
 
-The direct endpoint eliminates the scalar existential of
-Section~\ref{sec:scalar}, takes $d=\mathsf{withScalar}(u)$, and uses
-$\mathsf{withScalar\_valid}(u)$, the scalar certificate for that datum,
-and \id{KWThreeInputsUnconditional.minimum_target} at $d$. The curvature
-endpoint chooses a witness from the same reference existence theorem
-and applies \id{KWAdjointCurvature.minimum_target} to the datum carrying
-that choice. In each case one witness satisfies
-$\mathsf{ValidData}\ d\land\mathsf{ScalarData}\ d\land\mathsf{MinimumKWTarget}\ d$.
+Now specialize to the datum of Theorem~\ref{th:main}.
+\id{KWReferenceCurvature.scalar_data} certifies its chosen scalar,
+and \id{KWDataExist212.withScalar_valid} supplies validity.
+At this same $d$, either \id{KWThreeInputsUnconditional.minimum_target}
+or \id{KWAdjointCurvature.minimum_target} supplies the minimum.
+The public theorem \id{KWTwoStrandReference.reference_minimum} uses the
+curvature route and records the centers and the normalization of both
+profiles. This proves all the assertions for the specified curves.
 \hfill$\square$

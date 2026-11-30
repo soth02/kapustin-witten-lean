@@ -217,8 +217,13 @@ derivative in $E_\varepsilon$ acts on the weighted field itself.
 Set $\amp=|s_0|+|s_1|$.
 
 \begin{theorem}[Reference two-strand minimum]\label{th:main}
-There exists a datum $d$ with valid geometry and scalar data and there exist
-constants $0<\varepsilon<1/4$, $C\ge0$, $\rho_0>0$ and $r_0>0$ with
+Fix $d=\mathsf{withScalar}(u)$, the reference datum
+\id{KWReferenceCurvature.datum}, with $u$ chosen from the scalar
+construction of Section~\ref{sec:scalar}. Its centers are $a_0=4$ and $a_1=-4$,
+and both profiles in \eqref{eq:curves} are the fixed reference bump,
+with $b_0(0)=b_1(0)=1$. This datum satisfies the geometry and scalar
+hypotheses. There exist constants $0<\varepsilon<1/4$, $C\ge0$,
+$\rho_0>0$ and $r_0>0$ with
 $C\rho_0\le r_0$ such that for every $s$ with $\amp<\rho_0$ the following hold.
 \begin{enumerate}
 \item The collar and alignment maps are smooth bijections with smooth
@@ -236,6 +241,13 @@ $M$ and satisfies the boundary and end conditions below.
 with $E(\widetilde v)\le r_0$ agree pointwise on $M$.
 \end{enumerate}
 \end{theorem}
+
+In particular, take $s=(\rho_0/2,0)$. At $t=0$ the first curve passes
+through $(0,4,\rho_0/2)$, while the second stays on its straight line
+for every $t$. Since $\rho_0>0$, this gives a genuine bend with a solution
+in the stated uniqueness class. The Lean declarations
+\id{KWTwoStrandReference.one_strand_reference} and
+\id{KWTwoStrandReference.genuinely_bent} record these consequences.
 
 The five conditions on the constructed solution control the rescaled
 ordinary-boundary fields (O1), the tangential connection trace (O2), the
@@ -262,7 +274,9 @@ part 2. This is the argument of \file{good_is_competitor}.
 \input{analytic-details}
 
 \section{Checking the proof in the release}\label{sec:verify}
-The two endpoint declarations both have the type
+The named statement of Theorem~\ref{th:main} is recorded in
+\id{KWTwoStrandReference.reference_minimum}. Forgetting the identity
+of its witness gives the type shared by the two historical endpoints,
 \[
   \exists\,d:\mathsf{Data},\quad\mathsf{ValidData}\ d\ \land\
   \mathsf{ScalarData}\ d\ \land\ \mathsf{MinimumKWTarget}\ d.
