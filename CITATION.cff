@@ -1,21 +1,26 @@
 cff-version: 1.2.0
 type: software
-version: "0.1.1+docs.20261130"
+version: "0.1.1+docs.20261130.2"
 license: MIT
 repository-code: "https://github.com/Soth02/kapustin-witten-lean"
 url: "https://soth02.github.io/kapustin-witten-lean/"
-message: "Cite this software when using the Lean proofs or the two-strand scaffold. Include the release identifier or Git commit you used."
+message: >-
+  Cite this software when using the Lean proofs or the two-strand scaffold.
+  Include the release identifier or Git commit you used. The original project
+  code uses MIT. The two adapted mathlib files retain Apache-2.0. See the
+  third-party notices at https://github.com/Soth02/kapustin-witten-lean/blob/main/notices/README.md
 title: "KW knot scaffold: Small bends of two boundary strands in the Kapustin–Witten equations"
 authors:
   - name: "Claude"
   - name: "Astra"
   - name: "Soth02"
 abstract: >-
-  Two Lean 4 proofs establish existence of a smooth correction for sufficiently
-  small, compactly supported bends of a fixed pair of boundary strands in the
-  Kapustin-Witten equations on Euclidean four-dimensional half-space. The
-  correction obeys a linear energy bound and is unique among smooth solutions
-  in the specified gauge and unweighted energy ball. The package contains the
+  We fix two boundary strands and a smooth, compactly supported bend profile
+  for each strand. Two Lean 4 proofs show that for every sufficiently small
+  pair of amplitudes the Kapustin-Witten equations on Euclidean
+  four-dimensional half-space admit a smooth correction. The correction obeys
+  a linear energy bound and is unique among smooth exact corrections in the
+  specified gauge and unweighted energy ball. The package contains the
   theorem statements, a mathematical account of both proofs, and the commands
   for checking the endpoints against the frozen compiled dependencies.
 keywords:

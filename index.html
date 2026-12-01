@@ -49,7 +49,8 @@
 
 #check KWTwoStrandReference.one_strand_reference
 #print axioms KWTwoStrandReference.genuinely_bent</code></pre>
-        <p>In a configured clone, run <code>lake build KWExamples</code> to build the worked example.</p>
+        <p>For a quick calculation, <a href="#check-title">run the exact Python check</a>. To try the geometry in Lean, run <code>lake exe cache get</code> from a configured clone, then <code>lake build KWSeed</code>. The seed has 17 project dependencies.</p>
+        <p>The full example, <code>lake build KWExamples</code>, imports 5,224 historical project modules. A clean source build compiles them. With the optional Windows object cache, you can <a href="https://github.com/Soth02/kapustin-witten-lean/blob/main/README.md#check-the-two-minimum-theorems">check the public theorems and worked example against compiled dependencies</a>.</p>
         <a href="https://github.com/Soth02/kapustin-witten-lean/blob/main/examples/OneStrandBend.lean">Open the worked Lean example</a>
       </div>
     </section>

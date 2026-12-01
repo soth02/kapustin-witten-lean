@@ -81,7 +81,7 @@ lake exe cache get
 lake build KWSeed
 ```
 
-The full research target is `lake build KWResearch`. The worked example is available as `lake build KWExamples`. In a clean Windows build, all 5,225 historical project modules compiled from their distributed sources using pinned upstream dependencies. Both minimum theorems also passed using those fresh objects. [Source build and comparison](proof/verification.md#full-project-source-rebuild-on-windows)
+The full research target is `lake build KWResearch`. The worked example, `lake build KWExamples`, imports 5,224 historical project modules through the curvature proof. To check it using compiled dependencies, see [the endpoint check](#check-the-two-minimum-theorems). In a clean Windows build, all 5,225 historical project modules compiled from their distributed sources using pinned upstream dependencies. Both minimum theorems also passed using those fresh objects. [Source build and comparison](proof/verification.md#full-project-source-rebuild-on-windows)
 
 ## Check the two minimum theorems
 
@@ -106,6 +106,6 @@ Four historical modules in both import graphs contain 54 admitted proof bodies. 
 
 In v0.1.1 the Lean 4.19.0 kernel also replayed the stored proofs of both minimum theorems and the residual companion from an empty environment at trust level zero. It reached 174,977 distinct names and accepted 173,713 kernel submissions. [Kernel replay record](proof/verification.md#frozen-proof-replay-on-november-24-2026)
 
-The publication package **0.1.1+docs.20261130** preserves the Lean files and both manuscripts from reviewed commit `844df117ebf9ba36043ff58dd1c47495f96311d5`. The geometry, estimates and solution classes are specific to the displayed target. An extension to another knot configuration needs a new datum and proofs of the corresponding hypotheses. The original project code uses the [MIT License](LICENSE). [Third-party notices](notices/README.md)
+The publication package **0.1.1+docs.20261130.2** preserves the Lean files and both manuscripts from reviewed commit `844df117ebf9ba36043ff58dd1c47495f96311d5`. The geometry, estimates and solution classes are specific to the displayed target. An extension to another knot configuration needs a new datum and proofs of the corresponding hypotheses. The original project code uses the [MIT License](LICENSE). [Third-party notices](notices/README.md)
 
 To rebuild either paper, run `pdflatex kw-two-strands.tex` or `pdflatex two-strand-direct-proof.tex` twice from `paper/`. The figures are included. The [ManimGX scenes](docs/figures/scenes.py) contain the commands to regenerate the illustrations and animations.
