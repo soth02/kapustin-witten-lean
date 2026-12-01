@@ -400,6 +400,19 @@
       ],
       "title": "Worked one strand bend example",
       "summary": "Projects existence and uniqueness along the amplitude slice (a, 0) from the stronger named reference theorem."
+    },
+    {
+      "symbol": "KWFixedProfiles.minimum",
+      "kind": "theorem",
+      "module": "KWFixedProfiles",
+      "source": "lean/KWFixedProfiles.lean",
+      "line": 17,
+      "paper_sections": [
+        1,
+        3
+      ],
+      "title": "Independent smooth compactly supported bend profiles",
+      "summary": "For any fixed pair of profiles, the same reference scalar gives a smooth solution with all five limits and fixed-gauge uniqueness for sufficiently small amplitudes. The threshold depends on the profiles."
     }
   ]
 }

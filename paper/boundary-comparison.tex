@@ -1,0 +1,124 @@
+\subsection{Comparison with the generalized Nahm pole}\label{sec:mwcompare}
+Write $F=(A,\Phi)$ for the constructed solution. Here we compare its
+local boundary behavior with the charge-one problem of Mazzeo
+and Witten \cite{MW20}. We use the adjoint group $\mathrm{SO}(3)$
+for this comparison and $\mathrm{SU}(2)$ matrices for its local Lie
+algebra and smooth local changes of frame. The comparison uses a published regularity
+theorem in addition to the estimates for the branch. It is a written
+consequence of the construction.
+
+\begin{proposition}[Local boundary comparison]
+Fix the two profiles and a sufficiently small bend. Near either strand
+use Fermi coordinates, let $R$ be the normal distance to the strand,
+and write $b=y/R$. On each compact strand interval there is an
+approximate pair with the ordinary principal Nahm pole and the
+charge-one knot model, polyhomogeneous on the space obtained by
+replacing the strand with its inward unit normal hemispheres. In the
+background gauge for this pair the actual solution has remainder
+\[
+             |F-F^{\rm app}|\ \leq\ C R^{-1+\nu}b^{-1+\nu},
+             \qquad 0<b\leq1,\quad 0<R<R_* ,
+\]
+for the positive branch exponent $\nu$. The local regularity theorem
+of Mazzeo and Witten gives a polyhomogeneous solution at these finite
+boundary faces. On compact ordinary patches its leading Higgs triple
+and tangential connection are the prescribed $\tau_s/y$ and $B_s$.
+Here polyhomogeneity means expansions in powers and logarithms of
+boundary defining functions with compatible coefficient expansions at
+their intersection.
+\end{proposition}
+
+\begin{proof}
+First identify an exact comparison field for the straight background.
+Set $\zeta=z-a_j$, $h=z-a_{1-j}$, $R=(|\zeta|^2+y^2)^{1/2}$ and
+$R'=(|h|^2+y^2)^{1/2}$. On a fixed small disk about $a_j$, $h$ is
+nonvanishing. The charge-one scalar is $\log(yR)$ for polynomial
+$\zeta$. Indeed the denominator in \cite[(2.8)]{MW20} at charge one is
+$(R+y)^2-(R-y)^2=4Ry$. To check the convention, conjugate the
+release's matrices by $\left(\begin{smallmatrix}0&i\\i&0\end{smallmatrix}\right)$.
+Then $e_0$ becomes $\operatorname{diag}(i,-i)/2$ and
+$\Phi_x-i\Phi_w=e^{-u}P E_{12}$, where $E_{12}$ is the upper
+matrix unit. For $g=\operatorname{diag}(e^{-u/2},e^{u/2})$ the
+connection coefficients $A_x+iA_w$ and $-i\Phi_t$ are respectively
+$-((\partial_x+i\partial_w)g)g^{-1}$ and $-(\partial_y g)g^{-1}$.
+These are the three operators of \cite[(2.1)--(2.8)]{MW20}.
+
+For the actual polynomial $P=\zeta h$ take $u_m=\log(yR|h|)$.
+Choose a smooth argument $\theta$ of $h$ on the disk. The corresponding
+model $F_m$ is the preceding one in the smooth gauge
+$\operatorname{diag}(e^{i\theta/2},e^{-i\theta/2})$ in the conjugated
+basis. The transverse Higgs coefficient picks up $h/|h|$, and the
+extra connection is $-e_0\,d\theta$ by the Cauchy--Riemann equations.
+This uses only the nonvanishing \emph{other} factor, even at the negative
+root. A meridional circuit around the chosen root still has the
+odd-charge lift described in \cite[\S2]{MW20}.
+
+For the chosen reference scalar the two barriers give, for $e=u-u_m$,
+\[
+  0\leq e\leq \tfrac12\log(1+y^2/|h|^2)+
+          \log(1+y^2/(3RR'))\leq C y^2/R .
+\]
+The scalar equation gives
+$\Delta e=|\zeta|^2(1-e^{-2e})/(y^2R^2)$.
+On the ball of radius $y/4$ around an evaluation point, both height
+and radial distance are comparable to their values at the center.
+Rescale that ball by $y$ and apply the interior gradient estimate for
+the Laplacian to get $|\nabla e|\leq Cy/R$. In the transverse Higgs
+slots $|P|e^{-u_m}\leq1/y$ and $|1-e^{-e}|\leq e$, hence
+$|F_0-F_m|\leq Cy/R$. This bound is uniform as $b$ tends to zero.
+The static difference is in the background gauge (3.2) of \cite{MW20}
+relative to $F_m$. Its connection is
+$(0,e_w e_0,-e_x e_0,0)$ with zero divergence, both connections are
+diagonal, and each Higgs difference commutes with its model component.
+The exact KW equation, this gauge, the explicit model and the displayed
+bound verify the hypotheses of \cite[Thm.~9.6]{MW20} locally for
+$F_0$: a bounded error is $O(y^{-1+\nu})$ for $0<\nu<1$.
+Thus the \emph{static} coefficients have compatible expansions before
+we use them to form the bent approximation.
+
+In the core of a bent collar the physical orthonormal Fermi read of
+$F^{\rm app}$ is $F_0$ plus the connection term from the rotating
+frame. Its norm is bounded by the curvature coefficient; its entries
+are smooth frame factors times components of $P/(RR')$. On the blown-up
+space $\zeta/R$ is a smooth hemisphere coordinate and $h/R'$ is smooth
+near the strand. These terms therefore extend smoothly there.
+The Fermi map preserves height and identifies the normal hemispheres
+by the orthonormal normal frame. Its smooth lift, change of coframe,
+and multiplication by these coefficients preserve polyhomogeneity.
+Consequently $F^{\rm app}$ has the transplanted charge-one leading
+field in the phase frame just identified. At the ordinary face its
+leading triple is the phase-rotated triple in the moving coframe.
+The connection there includes the derivatives of that frame and
+phase, precisely the prescribed $B_s$. Equivalently the normalized
+phase and the moving tangent frame transport the flat boundary
+connection along with the triple. Away from the core the smooth
+cutoffs and changes of frame are taken off the roots. Locally there,
+$u_m=\log(y|P|)$ gives a smooth phase rotation of the ordinary pole,
+and the ordinary scalar estimate gives $e=O(y^2)$ and
+$|\nabla e|=O(y)$. The same commuting-component gauge calculation
+and the ordinary regularity result \cite[Prop.~5.9]{MW14} give the
+static expansion on these patches.
+
+Finally the physical correction on the constructed branch satisfies
+$y|v|\leq C y^\nu$ on compact boundary windows, including those
+meeting either strand. This is the height-scaled interior estimate
+for the smooth representative; the Fermi read preserves the
+Euclidean norm. Since $y=Rb$, division gives the asserted bound on
+the whole open hemisphere, including joint limits $R,b\downarrow0$.
+The angular variable measuring distance from the equator is
+$\arcsin b$ on the unit hemisphere. Its ratio to $b$ is smooth and
+positive at the equator, so either defining function gives the same
+weight there.
+The equation uses the fixed Euclidean metric, and its additional row
+is exactly (3.2) of \cite{MW20} relative to the polyhomogeneous
+$F^{\rm app}$ just constructed. A second application of
+\cite[Thm.~9.6]{MW20} gives the expansion at the strand and its corner.
+On ordinary patches the same height estimate gives a strictly
+lower-order remainder for the principal pole, whose Lie algebra
+centralizer is zero; \cite[Prop.~5.9]{MW14} applies there.
+These are local regularity applications: shrink the interval along the
+strand while retaining the entire normal hemisphere over each point,
+as in the construction in \cite[\S9]{MW20}.
+The far-field assertion for the two noncompact strands remains the
+height-weighted limit E1 in the theorem.
+\end{proof}

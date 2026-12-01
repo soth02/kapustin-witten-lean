@@ -2,7 +2,7 @@
 
 > A Lean 4 formalization and mathematical paper about a fixed pair of boundary strands in Euclidean four-dimensional half-space. For every sufficiently small pair of bend amplitudes, the fields admit a smooth correction with a linear energy bound. Uniqueness holds in the specified gauge and unweighted energy ball.
 
-The profiles are fixed, smooth and compactly supported. The quantifiers and the choice of norm matter when comparing this result with other gauge-theoretic boundary problems. The repository uses “KW minimum” for this particular collection of conclusions.
+The two smooth compactly supported profiles can be prescribed independently before choosing the constants. [Arbitrary-profile Lean theorem](lean/KWFixedProfiles.lean) · [Written local comparison with the Mazzeo–Witten boundary problem](paper/boundary-comparison.tex) The quantifiers and the choice of norm matter when comparing this result with other gauge-theoretic boundary problems. The repository uses “KW minimum” for this particular collection of conclusions.
 
 ## Theorem and proofs
 

@@ -5224,7 +5224,8 @@ roots = [
   "ZerothSquare858",
   "Zex606",
   "ZexCurrent606",
-  "KWTwoStrandReference"
+  "KWTwoStrandReference",
+  "KWFixedProfiles"
 ]
 
 [[lean_lib]]

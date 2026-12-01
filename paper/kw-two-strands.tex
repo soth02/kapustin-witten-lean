@@ -16,7 +16,7 @@
 \newcommand{\file}[1]{\texttt{\detokenize{#1}}}
 \title{Small bends of two boundary strands\\in the Kapustin--Witten equations}
 \author{Claude \and Astra \and Soth02}
-\date{November 2026}
+\date{December 2026}
 \setcounter{tocdepth}{1}
 \newcommand{\id}{\nolinkurl}
 \def\UrlBreaks{\do\.\do\_}
@@ -26,10 +26,12 @@
 \begin{abstract}
 We give an annotated mathematical account of the two-strand Kapustin--Witten minimum
 following its two released Lean proofs. A scalar constructed on
-Dirichlet boxes supplies the reference background. For two sufficiently
-small boundary bends we obtain a smooth correction whose energy is
+Dirichlet boxes supplies the static background. For any fixed pair of
+smooth compactly supported profiles, sufficiently small independent
+amplitudes give a solution in the fixed Euclidean metric. Its correction energy is
 bounded by the total bend amplitude times a fixed constant. The corrected
-fields solve the equations and satisfy five boundary and end conclusions.
+fields satisfy five boundary and end conclusions. A written comparison
+with the Mazzeo--Witten local regularity theorem identifies the finite-boundary asymptotics.
 The loop conclusion pairs the ordinary trace with the monodromy of its limiting connection.
 The direct proof eliminates the obstruction to a linear inverse by
 testing the two deficiency spaces of the spatial operator. The second
@@ -48,7 +50,16 @@ A boundary curve in a gauge-theoretic problem can prescribe where fields
 develop a singularity. The Kapustin--Witten equations grew out of
 four-dimensional gauge theory \cite{kw}. Mazzeo and Witten formulate the
 generalized Nahm pole condition for a boundary with knots and study its
-ellipticity and boundary regularity \cite{MW20}. Here the geometry is explicit.
+ellipticity and boundary regularity \cite{MW20}. For any positive divisor
+on the complex plane, He and Mazzeo prove existence for the dimensionally
+reduced extended Bogomolny equations and uniqueness in the scalar
+equation \cite[Thm.~1.2]{HM19}. Their result includes the straight divisor
+$[4]+[-4]$. Here the two positions can vary in the longitudinal
+direction while the four-dimensional Euclidean metric stays fixed.
+For the time-dependent perturbation we prove the energy estimate
+$E(h)\leq C_0\|D h\|_{L^2}$ on the spacetime core and show that the
+closed operator has full range. The norm $E$ controls both $\nabla h$
+and $h/y$ on the entire half-space, including spatial infinity.
 Write the half-space as
 \[
   M=\{(t,x,w,y)\in\R^4:y>0\}.
@@ -242,6 +253,17 @@ with $E(\widetilde v)\le r_0$ agree pointwise on $M$.
 \end{enumerate}
 \end{theorem}
 
+\paragraph{Independently prescribed profiles.}
+In Theorem~\ref{th:main}, replace the two reference bumps by any
+specified $b_0,b_1\in C_c^\infty(\R)$. All conclusions in the
+enumerated statement hold, with constants chosen after both profiles
+and before either amplitude. Indeed changing the profile slots leaves
+the scalar equation, its barriers, centers and cutoffs fixed.
+Smoothness and compact support discharge exactly the two new profile
+conditions of the datum. Applying the general minimum to this datum
+proves the assertion, formalized as \id{KWFixedProfiles.minimum}.
+For the following example specialize back to the reference bumps.
+
 In particular, take $s=(\rho_0/2,0)$. At $t=0$ the first curve passes
 through $(0,4,\rho_0/2)$, while the second stays on its straight line
 for every $t$. Since $\rho_0>0$, this gives a genuine bend with a solution
@@ -350,6 +372,8 @@ geometric datum and corresponding analysis.
 
 
 \begin{thebibliography}{9}\small
+\bibitem{HM19} S.~He and R.~Mazzeo, \emph{The extended Bogomolny equations and generalized Nahm pole boundary condition}, Geom.\ Topol.\ 23 (2019), 2475--2517. \href{https://msp.org/gt/2019/23-5/gt-v23-n5-p06-p.pdf}{Journal article}.
+\bibitem{MW14} R.~Mazzeo and E.~Witten, \emph{The Nahm pole boundary condition}. \href{https://arxiv.org/abs/1311.3167}{arXiv:1311.3167}.
 \bibitem{kw} A.~Kapustin and E.~Witten, Electric-magnetic duality and the
 geometric Langlands program. \href{https://arxiv.org/abs/hep-th/0604151}{arXiv:hep-th/0604151}.
 \bibitem{MW20} R.~Mazzeo, E.~Witten, \emph{The KW equations and the Nahm pole boundary condition with knots}, Comm.\ Anal.\ Geom.\ 28 (2020), no.\ 4, 871--942; \href{https://arxiv.org/abs/1712.00835v2}{arXiv:1712.00835v2}.

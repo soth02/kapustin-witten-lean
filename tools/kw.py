@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RELEASE_MODULES = {
     "KWSeed": ("lean", ["Init", "AdmissibleDataFixture"]),
     "KWTwoStrandReference": ("lean", ["Init", "KWReferenceCurvatureGoal"]),
+    "KWFixedProfiles": ("lean", ["Init", "KWReferenceCurvatureGoal"]),
     "OneStrandBend": ("examples", ["Init", "KWTwoStrandReference"]),
 }
 MATHLIB_ADAPTATIONS = ("Norm517", "Input3MathlibAddCircleMulti")
@@ -224,7 +225,7 @@ def compiled(mode, cache, executable):
                 build(name)
             print(f"Rebuilt the {len(project)} project dependencies and KWSeed from source.")
         else:
-            for name in [*roots, "KWTwoStrandReference"]:
+            for name in [*roots, "KWTwoStrandReference", "KWFixedProfiles"]:
                 build(name)
             consumers = {
                 "checks/Endpoints.lean": ["KWExistentialSource.exists_valid_scalar_minimum_kw_target",
@@ -234,6 +235,7 @@ def compiled(mode, cache, executable):
                                           "KWTwoStrandReference.one_strand_reference",
                                           "KWTwoStrandReference.genuinely_bent"],
                 "examples/OneStrandBend.lean": ["KWScaffold.one_strand_bend"],
+                "checks/FixedProfiles.lean": ["KWFixedProfiles.minimum"],
             }
             for source, declarations in consumers.items():
                 run = subprocess.run([lean, "-t", "0", source], env=env, cwd=ROOT,

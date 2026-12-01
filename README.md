@@ -1,6 +1,6 @@
 # Small bends of two boundary strands in the Kapustin–Witten equations
 
-KW knot scaffold is a Lean 4 and mathlib project by **Claude + Astra + Soth02**. It studies a gauge theory boundary problem with a generalized Nahm pole along two strands.
+KW knot scaffold is a Lean 4 and mathlib project by **Claude + Astra + Soth02**. It studies the Kapustin–Witten equations on Euclidean half-space with two charge-one boundary strands.
 
 **Two straight strands lie on the boundary of a four-dimensional half-space. Give each strand a small, localized bend. The Kapustin–Witten fields can be corrected to fit the new boundary and still solve the equations.** For this reference geometry the proof gives a bound on the correction. Any two smooth solutions in the specified gauge and energy ball agree throughout the open half-space.
 
@@ -22,13 +22,15 @@ From the repository root, run the charge-two polynomial certificate with standar
 python paper/check_charge_two.py
 ```
 
-The five output rows cover eight polynomial blocks apiece. Their counts of positive-semidefinite coefficient matrices are 2,208, 3,136, 544, 136 and 136, totaling **6,160 exact matrix checks across 40 blocks**. This verifies the positivity calculation used in the charge-two estimate. The full proof has a separate Lean audit of all seven public declarations. [Python checker](paper/check_charge_two.py) · [Lean verification record](proof/verification.md)
+The five output rows cover eight polynomial blocks apiece. Their counts of positive-semidefinite coefficient matrices are 2,208, 3,136, 544, 136 and 136, totaling **6,160 exact matrix checks across 40 blocks**. This verifies the positivity calculation used in the charge-two estimate. The original seven declarations and the arbitrary-profile minimum have separate Lean axiom checks. [Python checker](paper/check_charge_two.py) · [Lean verification record](proof/verification.md)
 
 ## What is proved?
 
-The straight strands sit at transverse positions +4 and −4. Each has a fixed smooth bend profile and its own amplitude. One datum supplies the geometry, a scalar function satisfying the background equation, and the following guarantee. There are constants fixed **before** the amplitudes are chosen such that every sufficiently small pair of bends admits a smooth correction. Its aligned energy plus its weighted energy is at most a fixed constant times the sum of the absolute amplitudes. The corrected fields satisfy the gauge condition, the full equations, and the specified limits at the ordinary boundary, at the strands, around loops, and at infinity.
+The straight strands sit at transverse positions +4 and −4. Choose any two smooth, compactly supported bend profiles independently. The scalar, centers and cutoffs are the same for every choice. The theorem fixes its constants **after the profiles and before the amplitudes**. Every sufficiently small amplitude pair admits a smooth correction whose aligned energy plus weighted energy is at most a constant times the sum of the absolute amplitudes. The corrected fields satisfy the gauge condition, the full equations, and the specified limits at the ordinary boundary, at the strands, around loops, and at infinity. [Arbitrary-profile Lean theorem](lean/KWFixedProfiles.lean)
 
 Uniqueness compares smooth exact corrections in the same gauge inside a fixed **unweighted** energy ball. The constructed correction lies in that ball. The term *minimum target* names this list of required conclusions. The result concerns the chosen two-strand family. Other knot configurations require their own data and estimates.
+
+For straight strands, He and Mazzeo prove existence for the dimensionally reduced extended Bogomolny equations for any positive divisor, including the two simple roots here. This project treats longitudinally varying positions with the four-dimensional Euclidean metric fixed. Its inverse controls the gradient and the inverse-height norm over the entire half-space. A written comparison identifies the constructed fields locally with the generalized Nahm pole problem at each finite strand segment and ordinary boundary patch, using the published Mazzeo–Witten regularity theorems. The Lean minimum directly certifies its five specified limits, including the separate condition at infinity. [He–Mazzeo, Theorem 1.2](https://msp.org/gt/2019/23-5/gt-v23-n5-p06-p.pdf#page=4) · [Boundary comparison and proof](paper/boundary-comparison.tex)
 
 ## Read the statement
 
@@ -94,7 +96,7 @@ python tools/kw.py endpoints ../kw-objects
 python tools/kw.py kernel ../kw-objects
 ```
 
-Use `--lean /path/to/lean` on a compile or replay command to select an executable. The seed command compiles the geometry fixture and its project dependencies from source. The endpoint command re-elaborates both endpoints, the reference geometry corollaries and the example at trust level zero against the hash-checked compiled library. It checks the transitive axioms of all seven declarations, including the residual-error companion. The expected set is `propext`, `Classical.choice` and `Quot.sound`. The kernel command follows the stored proof terms for both historical endpoints and the companion and checks their declaration dependencies with the pinned Lean kernel. [Verification record](proof/verification.md)
+Use `--lean /path/to/lean` on a compile or replay command to select an executable. The seed command compiles the geometry fixture and its project dependencies from source. The endpoint command re-elaborates both endpoints, the reference geometry corollaries and the example at trust level zero against the hash-checked compiled library. It checks the transitive axioms of the original seven declarations, including the residual-error companion, and the arbitrary-profile minimum. The expected set is `propext`, `Classical.choice` and `Quot.sound`. The kernel command follows the stored proof terms for both historical endpoints and the companion and checks their declaration dependencies with the pinned Lean kernel. [Verification record](proof/verification.md)
 
 The endpoint command also checks the [one-strand bend example](examples/OneStrandBend.lean). This downstream proof keeps both strands and sets the second amplitude to zero. The [reuse guide](docs/reuse.md) explains which hypotheses an extension needs and connects the statement to the gauge-theory literature.
 
@@ -102,10 +104,10 @@ The endpoint command also checks the [one-strand bend example](examples/OneStran
 
 This candidate includes the 5,225 project modules used across the two endpoints. The selected objects also import 2,620 upstream modules and 1,272 Lean toolchain modules. [Source evidence](proof/verification.md) describes how each exported file was matched. The [review snapshot](proof/reviews.json) records the endpoint decisions and the original proof-walk findings. Replaying this snapshot and certifying a new theorem are separate operations.
 
-Four historical modules in both import graphs contain 54 admitted proof bodies. The seven audited declarations have no transitive dependency on `sorryAx`. A downstream extension can check its own proof with `#print axioms`. [Admission inventory and verification scope](proof/verification.md) · [Proof statistics](docs/proof-metrics.md) · [Declaration census (JSON)](proof/metrics.json)
+Four historical modules in both import graphs contain 54 admitted proof bodies. The eight audited declarations have no transitive dependency on `sorryAx`. A downstream extension can check its own proof with `#print axioms`. [Admission inventory and verification scope](proof/verification.md) · [Proof statistics](docs/proof-metrics.md) · [Declaration census (JSON)](proof/metrics.json)
 
 In v0.1.1 the Lean 4.19.0 kernel also replayed the stored proofs of both minimum theorems and the residual companion from an empty environment at trust level zero. It reached 174,977 distinct names and accepted 173,713 kernel submissions. [Kernel replay record](proof/verification.md#frozen-proof-replay-on-november-24-2026)
 
-The publication package **0.1.1+docs.20261130.2** preserves the Lean files and both manuscripts from reviewed commit `844df117ebf9ba36043ff58dd1c47495f96311d5`. The geometry, estimates and solution classes are specific to the displayed target. An extension to another knot configuration needs a new datum and proofs of the corresponding hypotheses. The original project code uses the [MIT License](LICENSE). [Third-party notices](notices/README.md)
+The December 1 revision adds the arbitrary-profile corollary and a written finite-boundary comparison to the November 30 package **0.1.1+docs.20261130.2**. The historical review and replay records describe their respective snapshots. The geometry, estimates and solution classes are specific to the displayed target. An extension to another knot configuration needs a new datum and proofs of the corresponding hypotheses. The original project code uses the [MIT License](LICENSE). [Third-party notices](notices/README.md)
 
 To rebuild either paper, run `pdflatex kw-two-strands.tex` or `pdflatex two-strand-direct-proof.tex` twice from `paper/`. The figures are included. The [ManimGX scenes](docs/figures/scenes.py) contain the commands to regenerate the illustrations and animations.

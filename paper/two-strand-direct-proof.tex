@@ -21,13 +21,15 @@
 \numberwithin{equation}{section}
 \title{A small-bend theorem for two\\Kapustin--Witten boundary strands}
 \author{Claude \and Astra \and Soth02}
-\date{November 2026}
+\date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 We construct a scalar background for two parallel strands at distance eight
 and follow the direct spatial-domain proof of persistence under two independent
-small bends. The scalar barriers give a contraction on bounded domains, a
+small bends in the fixed Euclidean metric. Their profiles are any prescribed
+pair of smooth compactly supported functions, with a smallness threshold
+depending on the pair. The scalar barriers give a contraction on bounded domains, a
 global smooth limit, and quantitative control at both types of boundary point.
 The linear argument passes from model estimates to a closed, surjective
 spacetime graph. A quadratic contraction gives a correction with norm
@@ -35,7 +37,8 @@ linear in the bend, and a separate unweighted estimate compares it with
 every smooth competitor in a fixed ball. We give the mathematical
 arguments and identify the precise local operator and regularity results
 taken from the companion formal proof. The last section records the extent
-of the written derivations.
+of the written derivations. A separate local comparison applies the
+Mazzeo--Witten boundary regularity theorem to the constructed fields.
 \end{abstract}
 {\small\tableofcontents}
 \section{The boundary-value problem}\label{sec:target}
@@ -45,7 +48,8 @@ $P(z)=(z-a_0)(z-a_1)$, and prescribe the two curves
 \[
  (t,a_j,s_j b_j(t))\quad(j=0,1),\qquad \amp=|s_0|+|s_1|.
 \]
-Both $b_j$ are the same fixed smooth bump centered at zero, equal to
+Take any $b_0,b_1\in C_c^\infty(\R)$. In the named example they are
+the same smooth bump centered at zero, equal to
 one on $[-1/2,1/2]$ and zero for $|t|\ge1$. The planar cutoffs have
 inner and outer radii $1/4$ and $1/2$. The field interpolation drops
 from one to zero over heights $[1,2]$ and the alignment cutoff over
@@ -86,9 +90,19 @@ monodromy, and far-field limit specified in Section~\ref{sec:trace}.
 Any two smooth corrections in this gauge solving \eqref{eq:kw} and
 satisfying $E(\tilde v)\le r_0$ agree pointwise on $M$.
 \end{theorem}
-The constants are chosen before either amplitude. The uniqueness statement
+The constants are chosen for the prescribed profiles before either amplitude.
+For straight strands, He and Mazzeo's existence theorem for the
+dimensionally reduced equations already includes the divisor $[4]+[-4]$
+\cite[Thm.~1.2]{HM19}. For varying strand positions the estimate
+$E(h)\leq C_0\|D h\|_2$ on the spacetime core and surjectivity on its
+energy completion give the inverse needed on the noncompact half-space.
+The uniqueness statement
 imposes no weighted norm or boundary trace on a competitor. The theorem
-concerns one datum and these two profiles.
+uses the same scalar and cutoffs for every fixed pair of profiles.
+Replacing the profiles in the reference datum changes only the
+smoothness and compact-support clauses in its validity proof.
+The direct minimum applies to these data; the public Lean corollary
+\src{KWFixedProfiles.minimum} uses the curvature minimum.
 \src{KWExistentialSource.exists_valid_scalar_minimum_kw_target} packages
 the datum existentially. Its proof supplies \src{KWDataExist212.withScalar}
 applied to the constructed reference scalar. The centers and profile
@@ -104,6 +118,7 @@ the curvature proof of the minimum.
 \input{direct-domains}
 \input{direct-bends}
 \input{direct-boundary}
+\input{boundary-comparison}
 \input{direct-green}
 \input{direct-conclusion}
 \end{document}

@@ -26,6 +26,27 @@ def scalar_barrier():
     assert_zero("coincident-root model", claimed.subs({a: sp.Rational(1, 3), v: u, separation: 0}))
 
 
+def local_knot_model():
+    x, w, y = sp.symbols("x w y", real=True)
+    x0, x1 = sp.symbols("x0 x1", real=True)
+    normal = (x-x0)**2 + w**2
+    other = (x-x1)**2 + w**2
+    model = sp.log(y) + (sp.log(normal + y**2) + sp.log(other))/2
+    residual = sum(model.diff(t, 2) for t in (x, w, y)) + normal/(y**2*(normal+y**2))
+    assert_zero("local charge-one scalar with the other polynomial factor", residual)
+    hlog = sp.log(other)/2
+    # d arg((x-x1)+iw) = (-w dx + (x-x1) dw)/other.
+    assert_zero("smooth other-root connection equals minus the phase differential",
+                sp.Matrix([hlog.diff(w)-w/other, -hlog.diff(x)+(x-x1)/other]))
+    change = sp.Matrix([[0, sp.I], [sp.I, 0]])
+    t = sp.diag(-sp.I, sp.I)/2
+    e1 = sp.Matrix([[0, -1], [1, 0]])/2
+    e2 = sp.Matrix([[0, sp.I], [sp.I, 0]])/2
+    assert_zero("diagonal model generator in the literature basis", change*t*change.H+t)
+    assert_zero("holomorphic Higgs slot in the literature basis",
+                change*(e1-sp.I*e2)*change.H-sp.Matrix([[0, 1], [0, 0]]))
+
+
 def angular_blocks():
     # Half-angle coordinates keep all calculations in a rational-function field.
     t, k, lam = sp.symbols("t k lam")
@@ -175,6 +196,7 @@ def physical_fibers():
 
 if __name__ == "__main__":
     scalar_barrier()
+    local_knot_model()
     physical_fibers()
     angular_blocks()
     green_lift()
