@@ -4,7 +4,7 @@
   ".gitignore": "6594338ddd8d4d0a98df8a0ad3e1661d53dedfed9ac0cbeae74cdd44c98c6c05",
   "AGENTS.md": "1b2293489098af305a6769dfa2043c79904a3a2cf9b3236d80d1f38d266c020f",
   "checks/Endpoints.lean": "b84d68c0d53400e14ee6a6380cbf9c6642dc67a4dd531957558ca0a05b5ea980",
-  "checks/FixedProfiles.lean": "a0cc4849b54137b1c239da90ee3050eb3ae29c1bdc082b349228cb85b209a898",
+  "checks/FixedProfiles.lean": "371115459838a4658b3ef69be34ec6abcbc02df2ff117435d17b35142736db5d",
   "checks/Imports.lean": "124d435fb6de0f32ecaef0ffbdbcfb89d301e20f04f88b66ba9dcd4b325b9e4b",
   "checks/KernelReplay.lean": "19c78f7122f3a91e619c81168520fb999976c5ea35b4fcbbc14839115bcb294c",
   "CITATION.cff": "021d97711fdd9e4d12c26e870abbb405d6aec9f019e84edfb876e976d9a87bf9",
