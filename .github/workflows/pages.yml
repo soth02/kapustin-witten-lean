@@ -1,0 +1,45 @@
+name: Theorem and papers
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kw-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify package and charge-two certificates
+        run: |
+          python3 tools/kw.py verify
+          python3 paper/check_charge_two.py
+      - name: Collect the public web pages
+        run: |
+          mkdir -p _site/paper _site/docs/figures
+          cp index.html _site/
+          cp docs/site.css _site/docs/
+          cp docs/figures/one-strand-bend.{mp4,png,vtt} docs/figures/one-strand-social.png _site/docs/figures/
+          cp paper/{annotated,direct}.html paper/{kw-two-strands,two-strand-direct-proof}.pdf _site/paper/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish theorem and papers
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,6 +1,9 @@
 cff-version: 1.2.0
 type: software
-version: "0.1.1+docs.20261129.2"
+version: "0.1.1+docs.20261130"
+license: MIT
+repository-code: "https://github.com/Soth02/kapustin-witten-lean"
+url: "https://soth02.github.io/kapustin-witten-lean/"
 message: "Cite this software when using the Lean proofs or the two-strand scaffold. Include the release identifier or Git commit you used."
 title: "KW knot scaffold: Small bends of two boundary strands in the Kapustin–Witten equations"
 authors:

@@ -13,4 +13,4 @@ The following files include code from the pinned mathlib revision `c44e0c8ee63ca
 
 ## KW project code
 
-This local release candidate has no selected license for the KW project code. The owner can choose redistribution and contribution terms when preparing a public release.
+The original KW project code is available under the [MIT License](../LICENSE). The upstream packages and the two adapted mathlib files retain the licenses identified above.

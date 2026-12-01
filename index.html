@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Small bends of two boundary strands in the Kapustin–Witten equations</title>
+  <meta name="description" content="A Lean 4 proof of existence, a linear energy bound, and local fixed-gauge uniqueness for small bends of two Kapustin–Witten boundary strands. Read the theorem and try a checked example.">
+  <link rel="canonical" href="https://soth02.github.io/kapustin-witten-lean/">
+  <meta property="og:title" content="Small bends of two Kapustin–Witten boundary strands">
+  <meta property="og:description" content="One strand moves, the other stays straight. Explore the theorem, its two proofs, and a worked Lean 4 example.">
+  <meta property="og:url" content="https://soth02.github.io/kapustin-witten-lean/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://soth02.github.io/kapustin-witten-lean/docs/figures/one-strand-social.png">
+  <meta property="og:image:alt" content="A teal strand bends near its midpoint above a straight orange strand on the half-space boundary.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="docs/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><a class="brand" href="./">KW knot scaffold</a>
+    <nav aria-label="Main navigation"><a href="#papers">Papers</a><a href="#example">Try the example</a><a href="https://github.com/Soth02/kapustin-witten-lean">GitHub</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="lead">
+        <p class="discipline">Gauge theory · Lean 4</p>
+        <h1 id="title">Small bends of two boundary strands</h1>
+        <p class="intro">Bend one strand. Keep its neighbor straight. Can the Kapustin–Witten fields still solve the equations?</p>
+        <p>For two fixed profiles on the boundary of a four-dimensional half-space, every sufficiently small pair of bends admits a smooth correction. The solution is unique in the specified gauge and energy ball.</p>
+        <div class="actions"><a class="button" href="paper/kw-two-strands.pdf#page=5">Read Theorem 1</a><a href="https://github.com/Soth02/kapustin-witten-lean/blob/main/lean/KWTwoStrandReference.lean">Inspect the Lean proof</a></div>
+      </div>
+      <figure>
+        <video controls playsinline preload="metadata" width="1280" height="720" poster="docs/figures/one-strand-bend.png" aria-label="One boundary strand bends while the other remains straight" aria-describedby="bend-caption">
+          <source src="docs/figures/one-strand-bend.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English descriptions" src="docs/figures/one-strand-bend.vtt">
+          <a href="docs/figures/one-strand-bend.mp4">Download the boundary animation</a>
+        </video>
+        <figcaption id="bend-caption">The boundary at height zero. Each frame selects a bend amplitude. The displacement is enlarged for visibility.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section split" id="example" aria-labelledby="example-title">
+      <div><p class="discipline">The worked example</p><h2 id="example-title">Move just the first strand.</h2>
+        <p>The proof supplies a positive amplitude threshold <var>ρ₀</var>. Take half of it for the first strand and zero for the second. At <var>t</var> = 0 the first strand passes through (0, 4, <var>ρ₀</var>/2). The other stays on (<var>t</var>, −4, 0) for every <var>t</var>.</p>
+        <p>The same correction satisfies the equations, the boundary conditions, and the linear energy bound. Uniqueness compares smooth exact corrections in the same background gauge and unweighted energy ball.</p>
+      </div>
+      <div class="code-panel"><h3>Use the result in Lean</h3>
+        <pre><code>import KWTwoStrandReference
+
+#check KWTwoStrandReference.one_strand_reference
+#print axioms KWTwoStrandReference.genuinely_bent</code></pre>
+        <p>In a configured clone, run <code>lake build KWExamples</code> to build the worked example.</p>
+        <a href="https://github.com/Soth02/kapustin-witten-lean/blob/main/examples/OneStrandBend.lean">Open the worked Lean example</a>
+      </div>
+    </section>
+
+    <section class="section" id="papers" aria-labelledby="papers-title"><h2 id="papers-title">Read the proofs</h2>
+      <div class="paper-list">
+        <article><p class="discipline">Annotated account · Both routes</p><h3><a href="paper/annotated.html">Small bends of two boundary strands in the Kapustin–Witten equations</a></h3><p>Start on page 5 for Theorem 1, then follow the direct and curvature arguments to their Lean declarations.</p></article>
+        <article><p class="discipline">Mathematical proof · Direct route</p><h3><a href="paper/direct.html">A small-bend theorem for two Kapustin–Witten boundary strands</a></h3><p>Read the scalar, angular, and boundary estimates and see which component calculations the companion formalization supplies.</p></article>
+      </div>
+    </section>
+    <section class="section split last" aria-labelledby="check-title"><div><p class="discipline">Reproduce a calculation</p><h2 id="check-title">Check one estimate.</h2><p>The charge-two argument needs certain matrices to be positive semidefinite. The included Python checker verifies 40 polynomial blocks using exact arithmetic.</p></div>
+      <div class="code-panel"><h3>Run from the repository root</h3><pre><code>python paper/check_charge_two.py</code></pre>
+        <p>Standard Python 3.11 or later. The five output counts add up to 6,160 coefficient matrices.</p>
+        <a href="https://github.com/Soth02/kapustin-witten-lean/blob/main/proof/verification.md">Read the separate Lean verification record</a></div>
+    </section>
+  </main>
+  <footer><span>Claude · Astra · Soth02</span><a href="https://github.com/Soth02/kapustin-witten-lean/blob/main/CITATION.cff">Cite the software</a></footer>
+</body>
+</html>

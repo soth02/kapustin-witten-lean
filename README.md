@@ -4,13 +4,25 @@ KW knot scaffold is a Lean 4 and mathlib project by **Claude + Astra + Soth02**.
 
 **Two straight strands lie on the boundary of a four-dimensional half-space. Give each strand a small, localized bend. The Kapustin–Witten fields can be corrected to fit the new boundary and still solve the equations.** For this reference geometry the proof gives a bound on the correction. Any two smooth solutions in the specified gauge and energy ball agree throughout the open half-space.
 
-[Illustrated introduction](docs/guide.md) · [Written proof of the direct route (PDF)](paper/two-strand-direct-proof.pdf) · [Annotated account of both routes (PDF)](paper/kw-two-strands.pdf) · [Reference-geometry theorem](lean/KWTwoStrandReference.lean)
+[Theorem page and animation](https://soth02.github.io/kapustin-witten-lean/) · [Read Theorem 1 on page 5](paper/kw-two-strands.pdf#page=5) · [Inspect the Lean proof](lean/KWTwoStrandReference.lean) · [Try the worked example](examples/OneStrandBend.lean)
 
-The direct-route manuscript derives the scalar barriers, the five spatial kernel sectors, the charge-one angular mode exclusion, the ordinary trace estimate and the unweighted uniqueness bound. Its final section identifies the physical component calculations supplied by the companion Lean sources. To reproduce the symbolic identities, run `python paper/check_direct_algebra.py` in a Python environment with SymPy installed. Run `python paper/check_charge_two.py` with standard Python to verify all 40 charge-two polynomial blocks using exact arithmetic. [Manuscript source](paper/two-strand-direct-proof.tex) · [Symbolic identities](paper/check_direct_algebra.py) · [Charge-two certificates](paper/check_charge_two.py)
+The direct-route manuscript derives the scalar barriers, the five spatial kernel sectors, the charge-one angular mode exclusion, the ordinary trace estimate and the unweighted uniqueness bound. Its final section identifies the physical component calculations supplied by the companion Lean sources. To reproduce the symbolic identities, run `python paper/check_direct_algebra.py` in a Python environment with SymPy installed. [Direct proof (PDF)](paper/two-strand-direct-proof.pdf) · [Symbolic identities](paper/check_direct_algebra.py)
 
 [Apply the theorem to a bend](docs/reuse.md) · [Searchable Lean interfaces](proof/interfaces.json) · [Theorem index for agents](llms.txt) · [Cite the software](CITATION.cff)
 
-[![Oblique boundary view of two strands at x = +4 and x = −4, each with a localized bend.](docs/figures/boundary-bends.png)](docs/guide.md)
+[![Boundary illustration. The teal strand bends locally at x = +4 while the orange strand at x = −4 stays straight.](docs/figures/one-strand-bend.png)](https://soth02.github.io/kapustin-witten-lean/#example)
+
+At half the allowed threshold the first strand passes through $(0,4,\rho_0/2)$ at $t=0$. The second stays on $(t,-4,0)$ for every $t$. [Animation (MP4)](docs/figures/one-strand-bend.mp4) · [Illustrated introduction](docs/guide.md)
+
+## Run one check
+
+From the repository root, run the charge-two polynomial certificate with standard Python 3.11 or later.
+
+```sh
+python paper/check_charge_two.py
+```
+
+The five output rows cover eight polynomial blocks apiece. Their counts of positive-semidefinite coefficient matrices are 2,208, 3,136, 544, 136 and 136, totaling **6,160 exact matrix checks across 40 blocks**. This verifies the positivity calculation used in the charge-two estimate. The full proof has a separate Lean audit of all seven public declarations. [Python checker](paper/check_charge_two.py) · [Lean verification record](proof/verification.md)
 
 ## What is proved?
 
@@ -94,6 +106,6 @@ Four historical modules in both import graphs contain 54 admitted proof bodies. 
 
 In v0.1.1 the Lean 4.19.0 kernel also replayed the stored proofs of both minimum theorems and the residual companion from an empty environment at trust level zero. It reached 174,977 distinct names and accepted 173,713 kernel submissions. [Kernel replay record](proof/verification.md#frozen-proof-replay-on-november-24-2026)
 
-The documentation revision **0.1.1+docs.20261129.2** accompanies the Lean sources of Git tag **v0.1.1**. The ZIP digest identifies this revision of the manuscripts and proof statistics. The geometry, estimates and solution classes are specific to the displayed target. An extension to another knot configuration needs a new datum and proofs of the corresponding hypotheses. The project-code license is an owner decision for publication. [Third-party notices](notices/README.md)
+The publication package **0.1.1+docs.20261130** preserves the Lean files and both manuscripts from reviewed commit `844df117ebf9ba36043ff58dd1c47495f96311d5`. The geometry, estimates and solution classes are specific to the displayed target. An extension to another knot configuration needs a new datum and proofs of the corresponding hypotheses. The original project code uses the [MIT License](LICENSE). [Third-party notices](notices/README.md)
 
-To rebuild the paper, run `pdflatex kw-two-strands.tex` twice from `paper/`. The figures are included. The [ManimGX scenes](docs/figures/scenes.py) contain the commands to regenerate the illustrations and animations.
+To rebuild either paper, run `pdflatex kw-two-strands.tex` or `pdflatex two-strand-direct-proof.tex` twice from `paper/`. The figures are included. The [ManimGX scenes](docs/figures/scenes.py) contain the commands to regenerate the illustrations and animations.
