@@ -5230,7 +5230,11 @@ roots = [
   "KWBoundaryGauge",
   "KWBoundaryField",
   "KWBoundaryCorner",
-  "KWBoundaryComparison"
+  "KWBoundaryComparison",
+  "KWBentCorner",
+  "KWBentTrace",
+  "KWChargeOneCorner",
+  "KWFiniteBoundary"
 ]
 
 [[lean_lib]]

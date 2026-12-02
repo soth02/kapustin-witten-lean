@@ -21,6 +21,10 @@ RELEASE_MODULES = {
     "KWBoundaryField": ("lean", ["Init", "KWBoundaryGauge"]),
     "KWBoundaryCorner": ("lean", ["Init", "KWBoundaryField"]),
     "KWBoundaryComparison": ("lean", ["Init", "KWFixedProfiles"]),
+    "KWBentCorner": ("lean", ["Init", "A3ApproximationKnotBound", "FermiConnectionJets", "KnotJetAssembly"]),
+    "KWBentTrace": ("lean", ["Init", "KWBoundaryComparison"]),
+    "KWChargeOneCorner": ("lean", ["Init", "KWBoundaryCorner", "KWBentCorner", "KWBentTrace"]),
+    "KWFiniteBoundary": ("lean", ["Init", "KWChargeOneCorner"]),
     "OneStrandBend": ("examples", ["Init", "KWTwoStrandReference"]),
 }
 MATHLIB_ADAPTATIONS = ("Norm517", "Input3MathlibAddCircleMulti")
@@ -232,7 +236,8 @@ def compiled(mode, cache, executable):
         else:
             for name in [*roots, "KWTwoStrandReference", "KWFixedProfiles",
                          "KWBoundaryModel", "KWBoundaryGauge", "KWBoundaryField", "KWBoundaryCorner",
-                         "KWBoundaryComparison"]:
+                         "KWBoundaryComparison", "KWBentCorner", "KWBentTrace", "KWChargeOneCorner",
+                         "KWFiniteBoundary"]:
                 build(name)
             consumers = {
                 "checks/Endpoints.lean": ["KWExistentialSource.exists_valid_scalar_minimum_kw_target",
@@ -251,6 +256,18 @@ def compiled(mode, cache, executable):
                 "checks/BoundaryCorner.lean": [
                     "KWBoundaryCorner.smooth_at_front", "KWBoundaryCorner.agrees",
                     "KWBoundaryCorner.static_transverse", "KWBoundaryCorner.static_trace"],
+                "checks/FiniteBoundary.lean": [
+                    "KWBentCorner.regularSet_open", "KWBentCorner.front_mem",
+                    "KWBentCorner.spin_smooth", "KWBentCorner.spin_agrees",
+                    "KWBentCorner.normal_analytic", "KWBentCorner.physical_series",
+                    "KWBentTrace.front_smooth", "KWBentTrace.model_agrees",
+                    "KWBentTrace.uniform_trace", "KWBentTrace.trace_of_good",
+                    "KWBentTrace.fixed_profiles", "KWChargeOneCorner.model_agrees",
+                    "KWChargeOneCorner.model_analytic", "KWChargeOneCorner.comparison_analytic",
+                    "KWChargeOneCorner.approximation_identity", "KWChargeOneCorner.comparison_smooth",
+                    "KWChargeOneCorner.comparison_front", "KWFiniteBoundary.fermi_norm",
+                    "KWFiniteBoundary.explicit_estimate", "KWFiniteBoundary.fixed_profiles",
+                    "KWFiniteBoundaryConsumer.genuinely_bent"],
             }
             for source, declarations in consumers.items():
                 run = subprocess.run([lean, "-t", "0", source], env=env, cwd=ROOT,

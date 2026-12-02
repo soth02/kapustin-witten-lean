@@ -4,7 +4,7 @@
 
 The two smooth compactly supported profiles can be prescribed independently before choosing the constants. [Arbitrary-profile Lean theorem](lean/KWFixedProfiles.lean) · [Written local comparison with the Mazzeo–Witten boundary problem](paper/boundary-comparison.tex) The quantifiers and the choice of norm matter when comparing this result with other gauge-theoretic boundary problems. The repository uses “KW minimum” for this particular collection of conclusions.
 
-Lean boundary estimates: `KWBoundaryModel.static_field` compares the straight fields with the exact local model in Euclidean norm. `KWBoundaryComparison.fixed_profiles` proves the mixed radial and angular remainder bound on the same bent solution that realizes the minimum. The all-order expansions are a written application of Mazzeo–Witten regularity. [Straight fields](lean/KWBoundaryField.lean) · [Bent fields](lean/KWBoundaryComparison.lean)
+For the finite boundary, `KWFiniteBoundary.fixed_profiles` gives the full height-scaled trace and Euclidean error against an explicit comparison pair for the actual bent solution. `KWChargeOneCorner.comparison_analytic` proves a convergent normal-variable expansion of that weighted pair. `KWBentCorner.physical_series` gives the expansion of the unscaled moving-frame correction. The solution’s all-order expansions use Mazzeo–Witten regularity in the written proof. [Bent fields and quantifiers](lean/KWFiniteBoundary.lean) · [Comparison pair](lean/KWChargeOneCorner.lean) · [Frame correction](lean/KWBentCorner.lean)
 
 ## Theorem and proofs
 
