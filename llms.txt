@@ -8,6 +8,8 @@ For the finite boundary, `KWFiniteBoundary.fixed_profiles` gives the full height
 
 For gauge conventions use `KWComparisonGauge.physical_comparison` for the physical representative, `KWComparisonGauge.full_gauge` for the exact relative gauge row of the nonlinear solution minus that representative, and `KWComparisonGauge.fixed_profiles` for the bound on the bracket term on the same solution branch. [Gauge comparison and hypotheses](lean/KWComparisonGauge.lean)
 
+For the ordinary boundary, `KWOrdinaryRates.thin_jets` and `KWOrdinaryRates.compact_jets` give the quadratic value, linear gradient and bounded Hessian of the straight scalar remainder. The two-sided estimate uses the planar distance to the nearer strand. The quadratic value order is attained at the midpoint of the named reference strands. [Ordinary rate theorems](lean/KWOrdinaryRates.lean) · [Midpoint and exclusion of a cubic rate](checks/OrdinaryRates.lean)
+
 ## Theorem and proofs
 
 - [Theorem page](https://soth02.github.io/kapustin-witten-lean/) presents the one-strand example and both papers. The [annotated paper](https://soth02.github.io/kapustin-witten-lean/paper/annotated.html) states Theorem 1 on PDF page 5. The [direct-route paper](https://soth02.github.io/kapustin-witten-lean/paper/direct.html) identifies the formal component estimates used by its written argument.

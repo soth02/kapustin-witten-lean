@@ -24,6 +24,8 @@ There is also an explicit comparison field built from the charge-one model, the 
 
 The nonlinear solution satisfies a gauge condition relative to the constructed approximation. Lean also computes what happens when the explicit comparison field is used as the reference. The change includes a Lie bracket, and Lean bounds that term uniformly up to grazing angles. [Gauge equation for the full field difference](lean/KWComparisonGauge.lean)
 
+Away from the strands, write $e=u-\log(y|P|)$ for the error in the straight reference scalar. On each compact ordinary patch, Lean proves $e=O(y^2)$, $\nabla e=O(y)$ and a bounded Hessian. At the midpoint between the strands, $y^2/64\leq e\leq y^2/12$ for $0<y\leq4$, so no cubic upper bound holds there. [Ordinary estimates](lean/KWOrdinaryRates.lean) · [Midpoint example](checks/OrdinaryRates.lean)
+
 ## Run one check
 
 From the repository root, run the charge-two polynomial certificate with standard Python 3.11 or later.

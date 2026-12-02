@@ -17,6 +17,7 @@ RELEASE_MODULES = {
     "KWTwoStrandReference": ("lean", ["Init", "KWReferenceCurvatureGoal"]),
     "KWFixedProfiles": ("lean", ["Init", "KWReferenceCurvatureGoal"]),
     "KWBoundaryModel": ("lean", ["Init", "KWFixedProfiles"]),
+    "KWOrdinaryRates": ("lean", ["Init", "KWBoundaryModel"]),
     "KWBoundaryGauge": ("lean", ["Init", "KWBoundaryModel"]),
     "KWBoundaryField": ("lean", ["Init", "KWBoundaryGauge"]),
     "KWBoundaryCorner": ("lean", ["Init", "KWBoundaryField"]),
@@ -238,7 +239,7 @@ def compiled(mode, cache, executable):
             for name in [*roots, "KWTwoStrandReference", "KWFixedProfiles",
                          "KWBoundaryModel", "KWBoundaryGauge", "KWBoundaryField", "KWBoundaryCorner",
                          "KWBoundaryComparison", "KWBentCorner", "KWBentTrace", "KWChargeOneCorner",
-                         "KWFiniteBoundary", "KWComparisonGauge"]:
+                         "KWFiniteBoundary", "KWComparisonGauge", "KWOrdinaryRates"]:
                 build(name)
             consumers = {
                 "checks/Endpoints.lean": ["KWExistentialSource.exists_valid_scalar_minimum_kw_target",
@@ -274,6 +275,10 @@ def compiled(mode, cache, executable):
                     "KWComparisonGauge.change_background", "KWComparisonGauge.correction_gauge",
                     "KWComparisonGauge.full_gauge", "KWComparisonGauge.full_defect",
                     "KWComparisonGauge.fixed_profiles", "KWComparisonGaugeConsumer.genuinely_bent"],
+                "checks/OrdinaryRates.lean": [
+                    "KWOrdinaryRates.scalar_barrier", "KWOrdinaryRates.quadratic_lower",
+                    "KWOrdinaryRates.thin_jets", "KWOrdinaryRates.compact_jets",
+                    "KWOrdinaryRatesConsumer.midpoint", "KWOrdinaryRatesConsumer.no_cubic"],
             }
             for source, declarations in consumers.items():
                 run = subprocess.run([lean, "-t", "0", source], env=env, cwd=ROOT,
