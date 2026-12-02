@@ -14,6 +14,12 @@ The direct-route manuscript derives the scalar barriers, the five spatial kernel
 
 At half the allowed threshold the first strand passes through $(0,4,\rho_0/2)$ at $t=0$. The second stays on $(t,-4,0)$ for every $t$. [Animation (MP4)](docs/figures/one-strand-bend.mp4) · [Illustrated introduction](docs/guide.md)
 
+## Which boundary estimates does Lean prove?
+
+Near either strand let $R$ be the normal radius and $b=y/R$ the height on its unit hemisphere. For the straight solution, Lean proves that the explicit local model solves the KW equations, that the difference is in background gauge, and that its Euclidean norm is at most $C b$. For the bent solution it proves $|F-F^{\rm app}|\le C R^{\nu-1}b^{\nu-1}$ on each compact strand interval, including simultaneous limits $R,b\to0$. The expansion in powers and logarithms to every order at both boundary faces and their corner uses published regularity theorems in the written proof. [Straight comparison](lean/KWBoundaryField.lean) · [Bent estimate](lean/KWBoundaryComparison.lean) · [Written proof](paper/boundary-comparison.tex)
+
+For the straight solution, two transverse Higgs coefficients multiplied by height have an explicit leading value at the knot. Lean proves convergence to it along any sequence of normal directions approaching a point on the closed hemisphere, including its equator. [Corner trace](lean/KWBoundaryCorner.lean) · [Verification record](proof/verification.md)
+
 ## Run one check
 
 From the repository root, run the charge-two polynomial certificate with standard Python 3.11 or later.

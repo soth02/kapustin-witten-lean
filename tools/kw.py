@@ -16,6 +16,11 @@ RELEASE_MODULES = {
     "KWSeed": ("lean", ["Init", "AdmissibleDataFixture"]),
     "KWTwoStrandReference": ("lean", ["Init", "KWReferenceCurvatureGoal"]),
     "KWFixedProfiles": ("lean", ["Init", "KWReferenceCurvatureGoal"]),
+    "KWBoundaryModel": ("lean", ["Init", "KWFixedProfiles"]),
+    "KWBoundaryGauge": ("lean", ["Init", "KWBoundaryModel"]),
+    "KWBoundaryField": ("lean", ["Init", "KWBoundaryGauge"]),
+    "KWBoundaryCorner": ("lean", ["Init", "KWBoundaryField"]),
+    "KWBoundaryComparison": ("lean", ["Init", "KWFixedProfiles"]),
     "OneStrandBend": ("examples", ["Init", "KWTwoStrandReference"]),
 }
 MATHLIB_ADAPTATIONS = ("Norm517", "Input3MathlibAddCircleMulti")
@@ -225,7 +230,9 @@ def compiled(mode, cache, executable):
                 build(name)
             print(f"Rebuilt the {len(project)} project dependencies and KWSeed from source.")
         else:
-            for name in [*roots, "KWTwoStrandReference", "KWFixedProfiles"]:
+            for name in [*roots, "KWTwoStrandReference", "KWFixedProfiles",
+                         "KWBoundaryModel", "KWBoundaryGauge", "KWBoundaryField", "KWBoundaryCorner",
+                         "KWBoundaryComparison"]:
                 build(name)
             consumers = {
                 "checks/Endpoints.lean": ["KWExistentialSource.exists_valid_scalar_minimum_kw_target",
@@ -236,6 +243,14 @@ def compiled(mode, cache, executable):
                                           "KWTwoStrandReference.genuinely_bent"],
                 "examples/OneStrandBend.lean": ["KWScaffold.one_strand_bend"],
                 "checks/FixedProfiles.lean": ["KWFixedProfiles.minimum"],
+                "checks/BoundaryComparison.lean": [
+                    "KWBoundaryModel.model_equations", "KWBoundaryModel.static_gauge",
+                    "KWBoundaryModel.scalar_barrier", "KWBoundaryModel.scalar_gradient",
+                    "KWBoundaryModel.static_field", "KWBoundaryComparison.fixed_profiles",
+                    "KWBoundaryConsumer.genuinely_bent"],
+                "checks/BoundaryCorner.lean": [
+                    "KWBoundaryCorner.smooth_at_front", "KWBoundaryCorner.agrees",
+                    "KWBoundaryCorner.static_transverse", "KWBoundaryCorner.static_trace"],
             }
             for source, declarations in consumers.items():
                 run = subprocess.run([lean, "-t", "0", source], env=env, cwd=ROOT,
