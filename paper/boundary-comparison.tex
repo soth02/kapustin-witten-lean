@@ -1,124 +1,106 @@
-\subsection{Comparison with the generalized Nahm pole}\label{sec:mwcompare}
-Write $F=(A,\Phi)$ for the constructed solution. Here we compare its
-local boundary behavior with the charge-one problem of Mazzeo
-and Witten \cite{MW20}. We use the adjoint group $\mathrm{SO}(3)$
-for this comparison and $\mathrm{SU}(2)$ matrices for its local Lie
-algebra and smooth local changes of frame. The comparison uses a published regularity
-theorem in addition to the estimates for the branch. It is a written
-consequence of the construction.
+\section{Discussion of the local boundary behavior}\label{sec:mwcompare}
 
-\begin{proposition}[Local boundary comparison]
-Fix the two profiles and a sufficiently small bend. Near either strand
-use Fermi coordinates, let $R$ be the normal distance to the strand,
-and write $b=y/R$. On each compact strand interval there is an
-approximate pair with the ordinary principal Nahm pole and the
-charge-one knot model, polyhomogeneous on the space obtained by
-replacing the strand with its inward unit normal hemispheres. In the
-background gauge for this pair the actual solution has remainder
+How much of the field can one see from its boundary values? The five
+boundary and end conditions in the minimum already determine a leading
+field near each strand. A local comparison makes that field explicit
+and gives a scale for the error. The further question of an expansion
+to every order belongs to the regularity theory of Mazzeo and Witten.
+
+\paragraph{The leading field at a strand.}
+Fix the two smooth profiles and a sufficiently small bend. Write
+$F=(A,\Phi)=B+v$ for the solution, where $B=F^{\rm app}$ is the
+constructed approximation and $v$ satisfies the gauge condition
+relative to $B$. Use the physical orthonormal Fermi frame. At distance
+$R$ from strand $j$, let $n=(n_x,n_w,b)$ be the inward unit normal
+direction, with $y=Rb$ and $b>0$. Set $\sigma_j=\operatorname{sign}(a_j)$
+at the root $a_j=\pm4$. In the Lie algebra basis $(e_0,e_1,e_2)$
+the limits of the height-scaled components are
 \[
-             |F-F^{\rm app}|\ \leq\ C R^{-1+\nu}b^{-1+\nu},
-             \qquad 0<b\leq1,\quad 0<R<R_* ,
+\begin{array}{c|cc}
+ & yA & y\Phi\\ \hline
+ t & 0 & (1+b^2)e_0\\
+ x & b n_w e_0 & \sigma_j(n_xe_1+n_we_2)\\
+ w & -b n_x e_0 & \sigma_j(-n_we_1+n_xe_2)\\
+ y & 0 & 0 .
+\end{array}
 \]
-for the positive branch exponent $\nu$. The local regularity theorem
-of Mazzeo and Witten gives a polyhomogeneous solution at these finite
-boundary faces. On compact ordinary patches its leading Higgs triple
-and tangential connection are the prescribed $\tau_s/y$ and $B_s$.
-Here polyhomogeneity means expansions in powers and logarithms of
-boundary defining functions with compatible coefficient expansions at
-their intersection.
-\end{proposition}
+Lean proves uniform convergence to this angular profile as $R\to0$ on
+each compact strand interval over the entire open hemisphere. The
+polynomial entries extend to $b=0$, so the same limit holds along
+sequences with $R\to0$ whose directions approach the equator. In particular,
+$yA$ then tends to zero. The unscaled tangential connection on an
+ordinary patch has its own trace $B_s$, supplied by condition O2.
 
-\begin{proof}
-First identify an exact comparison field for the straight background.
-Set $\zeta=z-a_j$, $h=z-a_{1-j}$, $R=(|\zeta|^2+y^2)^{1/2}$ and
-$R'=(|h|^2+y^2)^{1/2}$. On a fixed small disk about $a_j$, $h$ is
-nonvanishing. The charge-one scalar is $\log(yR)$ for polynomial
-$\zeta$. Indeed the denominator in \cite[(2.8)]{MW20} at charge one is
-$(R+y)^2-(R-y)^2=4Ry$. To check the convention, conjugate the
-release's matrices by $\left(\begin{smallmatrix}0&i\\i&0\end{smallmatrix}\right)$.
-Then $e_0$ becomes $\operatorname{diag}(i,-i)/2$ and
-$\Phi_x-i\Phi_w=e^{-u}P E_{12}$, where $E_{12}$ is the upper
-matrix unit. For $g=\operatorname{diag}(e^{-u/2},e^{u/2})$ the
-connection coefficients $A_x+iA_w$ and $-i\Phi_t$ are respectively
-$-((\partial_x+i\partial_w)g)g^{-1}$ and $-(\partial_y g)g^{-1}$.
-These are the three operators of \cite[(2.1)--(2.8)]{MW20}.
-
-For the actual polynomial $P=\zeta h$ take $u_m=\log(yR|h|)$.
-Choose a smooth argument $\theta$ of $h$ on the disk. The corresponding
-model $F_m$ is the preceding one in the smooth gauge
-$\operatorname{diag}(e^{i\theta/2},e^{-i\theta/2})$ in the conjugated
-basis. The transverse Higgs coefficient picks up $h/|h|$, and the
-extra connection is $-e_0\,d\theta$ by the Cauchy--Riemann equations.
-This uses only the nonvanishing \emph{other} factor, even at the negative
-root. A meridional circuit around the chosen root still has the
-odd-charge lift described in \cite[\S2]{MW20}.
-
-For the chosen reference scalar the two barriers give, for $e=u-u_m$,
+\paragraph{What controls the error.}
+For the straight strand write $\zeta=z-a_j$, $h=z-a_{1-j}$ and
+$P=\zeta h$. In a disk avoiding the other root, the charge-one scalar
+is $u_m=\log(yR|h|)$. Relative to the model for $\zeta$, the factor
+$h/|h|$ rotates the transverse Higgs coefficients and contributes
+$-e_0\,d\arg h$ to the connection. The barriers for the chosen scalar
+$u$ and an interior gradient estimate give
 \[
-  0\leq e\leq \tfrac12\log(1+y^2/|h|^2)+
-          \log(1+y^2/(3RR'))\leq C y^2/R .
+ 0\le u-u_m\le C y^2/R,\qquad
+ |\nabla(u-u_m)|\le C y/R,\qquad |F_0-F_m|\le C y/R .
 \]
-The scalar equation gives
-$\Delta e=|\zeta|^2(1-e^{-2e})/(y^2R^2)$.
-On the ball of radius $y/4$ around an evaluation point, both height
-and radial distance are comparable to their values at the center.
-Rescale that ball by $y$ and apply the interior gradient estimate for
-the Laplacian to get $|\nabla e|\leq Cy/R$. In the transverse Higgs
-slots $|P|e^{-u_m}\leq1/y$ and $|1-e^{-e}|\leq e$, hence
-$|F_0-F_m|\leq Cy/R$. This bound is uniform as $b$ tends to zero.
-The static difference is in the background gauge (3.2) of \cite{MW20}
-relative to $F_m$. Its connection is
-$(0,e_w e_0,-e_x e_0,0)$ with zero divergence, both connections are
-diagonal, and each Higgs difference commutes with its model component.
-The exact KW equation, this gauge, the explicit model and the displayed
-bound verify the hypotheses of \cite[Thm.~9.6]{MW20} locally for
-$F_0$: a bounded error is $O(y^{-1+\nu})$ for $0<\nu<1$.
-Thus the \emph{static} coefficients have compatible expansions before
-we use them to form the bent approximation.
+Here $F_0$ and $F_m$ are the straight field and its local model; their
+difference satisfies the background gauge relative to $F_m$.
 
-In the core of a bent collar the physical orthonormal Fermi read of
-$F^{\rm app}$ is $F_0$ plus the connection term from the rotating
-frame. Its norm is bounded by the curvature coefficient; its entries
-are smooth frame factors times components of $P/(RR')$. On the blown-up
-space $\zeta/R$ is a smooth hemisphere coordinate and $h/R'$ is smooth
-near the strand. These terms therefore extend smoothly there.
-The Fermi map preserves height and identifies the normal hemispheres
-by the orthonormal normal frame. Its smooth lift, change of coframe,
-and multiplication by these coefficients preserve polyhomogeneity.
-Consequently $F^{\rm app}$ has the transplanted charge-one leading
-field in the phase frame just identified. At the ordinary face its
-leading triple is the phase-rotated triple in the moving coframe.
-The connection there includes the derivatives of that frame and
-phase, precisely the prescribed $B_s$. Equivalently the normalized
-phase and the moving tangent frame transport the flat boundary
-connection along with the triple. Away from the core the smooth
-cutoffs and changes of frame are taken off the roots. Locally there,
-$u_m=\log(y|P|)$ gives a smooth phase rotation of the ordinary pole,
-and the ordinary scalar estimate gives $e=O(y^2)$ and
-$|\nabla e|=O(y)$. The same commuting-component gauge calculation
-and the ordinary regularity result \cite[Prop.~5.9]{MW14} give the
-static expansion on these patches.
+Let $M$ be the bent comparison field built from this model, including the
+connection term produced by rotation of the Fermi frame. At fixed strand
+parameter the components of $yM$ have a convergent power series in radius
+and direction near each point of the face $R=0$. Dependence on the
+strand parameter is smooth. For the nonlinear solution Lean gives
+\[
+       \lVert y(F-M)\rVert_2\le C_1(Rb)^\nu+C_2 R b^2,
+       \qquad 0<\nu<\tfrac14 .
+\]
+The Euclidean norm includes all 24 components. On a fixed compact strand
+interval the constants and the small radius can be chosen uniformly in
+$b$. The first term bounds $y v$ and the second comes from $y(B-M)$.
+At fixed $b>0$, $R^\nu$ decays more slowly than $R$. The estimate
+therefore identifies the trace while leaving the next coefficient of
+$F$ undetermined.
 
-Finally the physical correction on the constructed branch satisfies
-$y|v|\leq C y^\nu$ on compact boundary windows, including those
-meeting either strand. This is the height-scaled interior estimate
-for the smooth representative; the Fermi read preserves the
-Euclidean norm. Since $y=Rb$, division gives the asserted bound on
-the whole open hemisphere, including joint limits $R,b\downarrow0$.
-The angular variable measuring distance from the equator is
-$\arcsin b$ on the unit hemisphere. Its ratio to $b$ is smooth and
-positive at the equator, so either defining function gives the same
-weight there.
-The equation uses the fixed Euclidean metric, and its additional row
-is exactly (3.2) of \cite{MW20} relative to the polyhomogeneous
-$F^{\rm app}$ just constructed. A second application of
-\cite[Thm.~9.6]{MW20} gives the expansion at the strand and its corner.
-On ordinary patches the same height estimate gives a strictly
-lower-order remainder for the principal pole, whose Lie algebra
-centralizer is zero; \cite[Prop.~5.9]{MW14} applies there.
-These are local regularity applications: shrink the interval along the
-strand while retaining the entire normal hemisphere over each point,
-as in the construction in \cite[\S9]{MW20}.
-The far-field assertion for the two noncompact strands remains the
-height-weighted limit E1 in the theorem.
-\end{proof}
+Changing the reference in the gauge condition changes its equation.
+Writing $E=B-M$ and $G_M$ for the gauge row relative to $M$, Lean gives
+$G_M(F-M)=G_M(E)-Q(E,v)$, where $Q$ sums the connection and Higgs Lie
+brackets over the four directions. On the inner collar the largest absolute
+component of $Q(E,v)$ is bounded by $L b\lVert v\rVert_2$. The background
+term $G_M(E)$ remains in the equation. The construction supplies $G_B(v)=0$.
+
+\paragraph{The ordinary boundary.}
+Away from the roots, let $D$ be the planar distance to the nearer root
+and put $e=u-\log(y|P|)$ for the straight reference scalar. The barriers
+give
+\[
+       \tfrac14(y/D)^2\le e\le\tfrac43(y/D)^2,\qquad 0<y\le D .
+\]
+On compact ordinary patches the first spatial derivatives of $e$ are
+$O(y)$ and its second spatial derivatives are bounded. At the midpoint
+$D=4$, so $y^2/64\le e\le y^2/12$ for $0<y\le4$. These inequalities
+determine the order of the scalar error. Determining a leading
+coefficient would require identifying the limit of $e/y^2$.
+
+\paragraph{Relation to boundary regularity.}
+Mazzeo and Witten study expansions in powers and logarithms of the
+boundary variables. At a knot the coefficients in the radial expansion
+themselves have expansions towards the equator. Their knot theorem
+uses a solution in the gauge-fixed boundary problem, a polyhomogeneous
+approximate solution asymptotic to the knot model, and a remainder
+bounded by $C R^{-1+\nu}b^{-1+\nu}$
+\cite[Thm.~9.6]{MW20}. The branch estimate for $F-B$ has exactly this
+weight. The published setting has a closed knot or link. Applying its
+regularity argument to these noncompact strands calls for localization
+along each strand while retaining the whole normal hemisphere. It also
+requires a compatible gauge when improving the approximate solution to
+one whose residual vanishes to every order.
+
+At an ordinary boundary point the analogous theorem treats the
+gauge-fixed Nahm pole problem \cite[Prop.~5.9]{MW14}. Its proof starts
+with a weighted first-derivative H\"older estimate for the remainder.
+Here one would have to supply that regularity and account for the
+approximate background in the gauge equation. With those identifications
+the published theory describes compatible higher terms. For the bent
+solution the conclusion established here is the trace and its quantitative
+error bound. The minimum retains its separate height-weighted limit at
+infinity.
