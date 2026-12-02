@@ -22,6 +22,8 @@ In the physical Fermi frame, Lean identifies the leading values of all 24 height
 
 There is also an explicit comparison field built from the charge-one model, the phase of the other root and the rotation of the frame. After multiplication by height it is smooth through the corner and real analytic in radius and direction at fixed strand parameter. The Euclidean error between this comparison and the height-scaled solution is at most $A(Rb)^\nu+B Rb^2$. The actual nonlinear solution is known to have an all-order expansion through the written regularity argument. [Comparison field](lean/KWChargeOneCorner.lean) · [Error estimate](lean/KWFiniteBoundary.lean) · [Verification record](proof/verification.md)
 
+The nonlinear solution satisfies a gauge condition relative to the constructed approximation. Lean also computes what happens when the explicit comparison field is used as the reference. The change includes a Lie bracket, and Lean bounds that term uniformly up to grazing angles. [Gauge equation for the full field difference](lean/KWComparisonGauge.lean)
+
 ## Run one check
 
 From the repository root, run the charge-two polynomial certificate with standard Python 3.11 or later.

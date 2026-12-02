@@ -24,6 +24,7 @@ RELEASE_MODULES = {
     "KWBentCorner": ("lean", ["Init", "A3ApproximationKnotBound", "FermiConnectionJets", "KnotJetAssembly"]),
     "KWBentTrace": ("lean", ["Init", "KWBoundaryComparison"]),
     "KWChargeOneCorner": ("lean", ["Init", "KWBoundaryCorner", "KWBentCorner", "KWBentTrace"]),
+    "KWComparisonGauge": ("lean", ["Init", "KWFiniteBoundary"]),
     "KWFiniteBoundary": ("lean", ["Init", "KWChargeOneCorner"]),
     "OneStrandBend": ("examples", ["Init", "KWTwoStrandReference"]),
 }
@@ -237,7 +238,7 @@ def compiled(mode, cache, executable):
             for name in [*roots, "KWTwoStrandReference", "KWFixedProfiles",
                          "KWBoundaryModel", "KWBoundaryGauge", "KWBoundaryField", "KWBoundaryCorner",
                          "KWBoundaryComparison", "KWBentCorner", "KWBentTrace", "KWChargeOneCorner",
-                         "KWFiniteBoundary"]:
+                         "KWFiniteBoundary", "KWComparisonGauge"]:
                 build(name)
             consumers = {
                 "checks/Endpoints.lean": ["KWExistentialSource.exists_valid_scalar_minimum_kw_target",
@@ -268,6 +269,11 @@ def compiled(mode, cache, executable):
                     "KWChargeOneCorner.comparison_front", "KWFiniteBoundary.fermi_norm",
                     "KWFiniteBoundary.explicit_estimate", "KWFiniteBoundary.fixed_profiles",
                     "KWFiniteBoundaryConsumer.genuinely_bent"],
+                "checks/ComparisonGauge.lean": [
+                    "KWComparisonGauge.physical_comparison", "KWComparisonGauge.background_error",
+                    "KWComparisonGauge.change_background", "KWComparisonGauge.correction_gauge",
+                    "KWComparisonGauge.full_gauge", "KWComparisonGauge.full_defect",
+                    "KWComparisonGauge.fixed_profiles", "KWComparisonGaugeConsumer.genuinely_bent"],
             }
             for source, declarations in consumers.items():
                 run = subprocess.run([lean, "-t", "0", source], env=env, cwd=ROOT,

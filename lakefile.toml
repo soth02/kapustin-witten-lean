@@ -5234,7 +5234,8 @@ roots = [
   "KWBentCorner",
   "KWBentTrace",
   "KWChargeOneCorner",
-  "KWFiniteBoundary"
+  "KWFiniteBoundary",
+  "KWComparisonGauge"
 ]
 
 [[lean_lib]]

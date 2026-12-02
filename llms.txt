@@ -6,6 +6,8 @@ The two smooth compactly supported profiles can be prescribed independently befo
 
 For the finite boundary, `KWFiniteBoundary.fixed_profiles` gives the full height-scaled trace and Euclidean error against an explicit comparison pair for the actual bent solution. `KWChargeOneCorner.comparison_analytic` proves a convergent normal-variable expansion of that weighted pair. `KWBentCorner.physical_series` gives the expansion of the unscaled moving-frame correction. The solution’s all-order expansions use Mazzeo–Witten regularity in the written proof. [Bent fields and quantifiers](lean/KWFiniteBoundary.lean) · [Comparison pair](lean/KWChargeOneCorner.lean) · [Frame correction](lean/KWBentCorner.lean)
 
+For gauge conventions use `KWComparisonGauge.physical_comparison` for the physical representative, `KWComparisonGauge.full_gauge` for the exact relative gauge row of the nonlinear solution minus that representative, and `KWComparisonGauge.fixed_profiles` for the bound on the bracket term on the same solution branch. [Gauge comparison and hypotheses](lean/KWComparisonGauge.lean)
+
 ## Theorem and proofs
 
 - [Theorem page](https://soth02.github.io/kapustin-witten-lean/) presents the one-strand example and both papers. The [annotated paper](https://soth02.github.io/kapustin-witten-lean/paper/annotated.html) states Theorem 1 on PDF page 5. The [direct-route paper](https://soth02.github.io/kapustin-witten-lean/paper/direct.html) identifies the formal component estimates used by its written argument.
